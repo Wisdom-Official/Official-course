@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Student Account — Islamic Learning Academy</title>
+  <meta name="description" content="Register for a student account to explore structured Malayalam Islamic Studies courses." />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23145A40'/%3E%3Crect x='18' y='18' width='28' height='28' fill='none' stroke='%23D6A641' stroke-width='3'/%3E%3Crect x='18' y='18' width='28' height='28' transform='rotate(45 32 32)' fill='none' stroke='%23D6A641' stroke-width='3'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emeraldDeep: '#145A40',
+            forestGreen: '#1B5E20',
+            ivoryWarm: '#FAF9F6',
+            goldMuted: '#D6A641',
+            charcoal: '#292929',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            malayalam: ['Noto Sans Malayalam', 'sans-serif'],
+          },
+          boxShadow: {
+            card: '0 2px 10px rgba(20, 90, 64, 0.06)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF9F6;
+      color: #292929;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+    h1, h2, h3 {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+    .font-ml {
+      font-family: 'Noto Sans Malayalam', 'Inter', sans-serif;
+    }
+    :focus-visible {
+      outline: 2px solid #D6A641;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-white border-b border-[#E4E2DA]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="../index.html" class="flex items-center gap-2.5 rounded-lg">
+        <div class="w-9 h-9 rounded-xl bg-emeraldDeep flex items-center justify-center text-goldMuted">
+          <svg class="w-5 h-5" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect x="7" y="7" width="18" height="18" stroke="currentColor" stroke-width="1.8" />
+            <rect x="7" y="7" width="18" height="18" transform="rotate(45 16 16)" stroke="currentColor" stroke-width="1.8" />
+          </svg>
+        </div>
+        <span data-brand-name class="font-display font-bold text-base sm:text-lg text-charcoal">Islamic Learning Academy</span>
+      </a>
+
+      <div class="flex items-center gap-3">
+        <a href="../index.html" class="text-sm font-medium text-[#4A4F4D] hover:text-emeraldDeep hidden sm:inline">Home</a>
+        <a href="./login.html" class="px-4 py-2 rounded-xl border border-emeraldDeep text-emeraldDeep hover:bg-emeraldDeep/5 text-sm font-semibold transition-colors">
+          Login
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 py-10 sm:py-14 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-xl mx-auto">
+
+      <div class="text-center mb-8">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emeraldDeep/10 text-emeraldDeep text-xs font-semibold">
+          <span class="w-2 h-2 rounded-full bg-goldMuted"></span>
+          <span>Student Registration</span>
+        </span>
+        <h1 class="mt-3 text-2xl sm:text-3xl font-bold text-charcoal">Create Your Student Account</h1>
+        <p class="mt-2 text-sm sm:text-base text-[#4A4F4D]">
+          Register with Firebase Authentication to create your profile and apply for courses.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-[#E4E2DA] p-6 sm:p-8 shadow-card">
+
+        <!-- Status / Error / Recovery Banner -->
+        <div id="form-feedback" class="hidden mb-6 p-4 rounded-xl text-sm border" role="alert" aria-live="polite"></div>
+
+        <!-- Recoverable Profile Retry Box (shown only if Auth user succeeded but Firestore write failed) -->
+        <div id="profile-retry-box" class="hidden mb-6 p-4 rounded-xl bg-[#FFF8E6] border border-goldMuted/60 space-y-3">
+          <p class="text-sm font-semibold text-[#5C410C]">
+            Authentication account created, but saving your Firestore student profile encountered an issue.
+          </p>
+          <p class="text-xs text-[#5C410C]">
+            Your login account already exists—click below to retry saving your profile without creating a duplicate account.
+          </p>
+          <button
+            id="retry-profile-btn"
+            type="button"
+            class="px-4 py-2 rounded-xl bg-emeraldDeep hover:bg-forestGreen text-white text-xs font-semibold transition-colors"
+          >
+            Retry Saving Student Profile
+          </button>
+        </div>
+
+        <!-- Success Box -->
+        <div id="registration-success-box" class="hidden p-5 rounded-xl bg-[#EDF7F2] border border-[#A8D5BE] space-y-3">
+          <h2 class="text-base font-bold text-[#0F5132]">Account &amp; Profile Created Successfully</h2>
+          <p id="success-details" class="text-sm text-[#1E4632] leading-relaxed"></p>
+          <div class="pt-2 flex flex-wrap gap-3">
+            <a href="./login.html" class="px-5 py-2.5 rounded-xl bg-emeraldDeep hover:bg-forestGreen text-white text-sm font-semibold transition-colors">
+              Proceed to Login
+            </a>
+            <a href="../index.html" class="px-4 py-2.5 rounded-xl bg-white border border-[#C6DFD2] text-[#0F5132] text-sm font-semibold hover:bg-[#F5FBF8] transition-colors">
+              Back to Home
+            </a>
+          </div>
+        </div>
+
+        <form id="register-form" class="space-y-5" novalidate>
+
+          <!-- Full Name -->
+          <div>
+            <label for="fullName" class="block text-sm font-semibold text-charcoal mb-1.5">
+              Full Name <span class="text-[#842029]">*</span>
+            </label>
+            <input
+              id="fullName"
+              name="fullName"
+              type="text"
+              required
+              autocomplete="name"
+              placeholder="Enter your full name"
+              class="w-full px-4 py-2.5 rounded-xl border border-[#D4D1C7] bg-ivoryWarm/50 text-sm text-charcoal focus:bg-white focus:border-emeraldDeep focus:outline-none"
+            />
+          </div>
+
+          <!-- Email Address -->
+          <div>
+            <label for="email" class="block text-sm font-semibold text-charcoal mb-1.5">
+              Email Address <span class="text-[#842029]">*</span>
+            </label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              required
+              autocomplete="email"
+              placeholder="name@example.com"
+              class="w-full px-4 py-2.5 rounded-xl border border-[#D4D1C7] bg-ivoryWarm/50 text-sm text-charcoal focus:bg-white focus:border-emeraldDeep focus:outline-none"
+            />
+          </div>
+
+          <!-- Mobile Number -->
+          <div>
+            <label for="mobile" class="block text-sm font-semibold text-charcoal mb-1.5">
+              Mobile Number <span class="text-[#842029]">*</span>
+            </label>
+            <input
+              id="mobile"
+              name="mobile"
+              type="tel"
+              required
+              autocomplete="tel"
+              placeholder="+91 98765 43210"
+              class="w-full px-4 py-2.5 rounded-xl border border-[#D4D1C7] bg-ivoryWarm/50 text-sm text-charcoal focus:bg-white focus:border-emeraldDeep focus:outline-none"
+            />
+          </div>
+
+          <!-- Optional Place / City & Preferred Language -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="place" class="block text-sm font-semibold text-charcoal mb-1.5">
+                Place / City <span class="text-xs font-normal text-[#5A605D]">(Optional)</span>
+              </label>
+              <input
+                id="place"
+                name="place"
+                type="text"
+                autocomplete="address-level2"
+                placeholder="e.g., Kozhikode"
+                class="w-full px-4 py-2.5 rounded-xl border border-[#D4D1C7] bg-ivoryWarm/50 text-sm text-charcoal focus:bg-white focus:border-emeraldDeep focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="preferredLanguage" class="block text-sm font-semibold text-charcoal mb-1.5">
+                Preferred Language <span class="text-xs font-normal text-[#5A605D]">(Optional)</span>
+              </label>
+              <select
+                id="preferredLanguage"
+                name="preferredLanguage"
+                class="w-full px-4 py-2.5 rounded-xl border border-[#D4D1C7] bg-ivoryWarm/50 text-sm text-charcoal focus:bg-white focus:border-emeraldDeep focus:outline-none"
+              >
+                <option value="Malayalam" selected>Malayalam (Lessons Medium)</option>
+                <option value="English">English (UI Preference)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Password -->
+          <div>
+            <label for="password" class="block text-sm font-semibold text-charcoal mb-1.5">
+              Password <span class="text-[#842029]">*</span>
+            </label>
+            <div class="relative">
+              <input
+                id="password"
+                name="password"
+                type="password"
+                required
+                minlength="6"
+                autocomplete="new-password"
+                placeholder="At least 6 characters"
+                class="w-full px-4 py-2.5 pr-12 rounded-xl border border-[#D4D1C7] bg-ivoryWarm/50 text-sm text-charcoal focus:bg-white focus:border-emeraldDeep focus:outline-none"
+              />
+              <button
+                type="button"
+                data-toggle-password="password"
+                class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-[#5A605D] hover:text-emeraldDeep px-1.5 py-1"
+              >
+                Show
+              </button>
+            </div>
+          </div>
+
+          <!-- Confirm Password -->
+          <div>
+            <label for="confirmPassword" class="block text-sm font-semibold text-charcoal mb-1.5">
+              Confirm Password <span class="text-[#842029]">*</span>
+            </label>
+            <div class="relative">
+              <input
+                id="confirmPassword"
+                name="confirmPassword"
+                type="password"
+                required
+                minlength="6"
+                autocomplete="new-password"
+                placeholder="Re-enter your password"
+                class="w-full px-4 py-2.5 pr-12 rounded-xl border border-[#D4D1C7] bg-ivoryWarm/50 text-sm text-charcoal focus:bg-white focus:border-emeraldDeep focus:outline-none"
+              />
+              <button
+                type="button"
+                data-toggle-password="confirmPassword"
+                class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-[#5A605D] hover:text-emeraldDeep px-1.5 py-1"
+              >
+                Show
+              </button>
+            </div>
+          </div>
+
+          <!-- Terms & Privacy Policy -->
+          <div class="pt-1">
+            <label class="flex items-start gap-3 cursor-pointer">
+              <input
+                id="acceptTerms"
+                name="acceptTerms"
+                type="checkbox"
+                required
+                class="mt-1 w-4 h-4 rounded border-[#C6C2B6] text-emeraldDeep focus:ring-emeraldDeep"
+              />
+              <span class="text-xs sm:text-sm text-[#4A4F4D] leading-relaxed">
+                I agree to the <a href="../pages/terms.html" onclick="event.preventDefault(); alert('Terms & Conditions page will be added in an upcoming step.');" class="text-emeraldDeep font-semibold underline">Terms and Conditions</a> and <a href="../pages/privacy.html" onclick="event.preventDefault(); alert('Privacy Policy page will be added in an upcoming step.');" class="text-emeraldDeep font-semibold underline">Privacy Policy</a>. <span class="text-[#842029]">*</span>
+              </span>
+            </label>
+          </div>
+
+          <!-- Submit Button -->
+          <button
+            id="submit-btn"
+            type="submit"
+            class="w-full py-3 px-6 rounded-xl bg-emeraldDeep hover:bg-forestGreen text-white font-semibold text-sm sm:text-base shadow-sm transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+          >
+            Create Student Account
+          </button>
+
+          <p class="text-center text-sm text-[#4A4F4D] pt-2">
+            Already have an account?
+            <a href="./login.html" class="font-semibold text-emeraldDeep hover:underline">Sign In</a>
+          </p>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-white border-t border-[#E4E2DA] py-6 text-center text-xs text-[#5A605D]">
+    <p>&copy; <span id="year"></span> <span data-brand-name>Islamic Learning Academy</span> • Interface in English • Lessons in Malayalam</p>
+  </footer>
+
+  <script type="module">
+    import { SITE_SETTINGS } from "../assets/js/firebase-config.js";
+    import { registerStudentAccount, mapAuthError } from "../assets/js/services/auth-service.js";
+    import { createOrEnsureStudentProfile } from "../assets/js/services/user-service.js";
+
+    document.querySelectorAll("[data-brand-name]").forEach((el) => {
+      el.textContent = SITE_SETTINGS.academyName;
+    });
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Show / Hide Password toggles
+    document.querySelectorAll("[data-toggle-password]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const input = document.getElementById(btn.getAttribute("data-toggle-password"));
+        if (!input) return;
+        const isHidden = input.type === "password";
+        input.type = isHidden ? "text" : "password";
+        btn.textContent = isHidden ? "Hide" : "Show";
+      });
+    });
+
+    const form = document.getElementById("register-form");
+    const submitBtn = document.getElementById("submit-btn");
+    const feedbackEl = document.getElementById("form-feedback");
+    const retryBox = document.getElementById("profile-retry-box");
+    const retryBtn = document.getElementById("retry-profile-btn");
+    const successBox = document.getElementById("registration-success-box");
+    const successDetails = document.getElementById("success-details");
+
+    let pendingProfileRecovery = null;
+
+    function showError(message) {
+      feedbackEl.className = "mb-6 p-4 rounded-xl text-sm border bg-[#FDF4F4] border-[#E5B8B8] text-[#7A2020]";
+      feedbackEl.textContent = message;
+      feedbackEl.classList.remove("hidden");
+    }
+
+    function hideFeedback() {
+      feedbackEl.classList.add("hidden");
+      feedbackEl.textContent = "";
+    }
+
+    function validateForm() {
+      const fullName = form.fullName.value.trim();
+      const email = form.email.value.trim();
+      const mobile = form.mobile.value.trim();
+      const password = form.password.value;
+      const confirmPassword = form.confirmPassword.value;
+      const accepted = form.acceptTerms.checked;
+
+      if (!fullName || fullName.length < 2) {
+        return "Please enter your full name.";
+      }
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        return "Please enter a valid email address.";
+      }
+      const digitsOnly = mobile.replace(/\D/g, "");
+      if (!mobile || digitsOnly.length < 7) {
+        return "Please enter a valid mobile number.";
+      }
+      if (password.length < 6) {
+        return "Password must be at least 6 characters.";
+      }
+      if (password !== confirmPassword) {
+        return "Password and Confirm Password do not match.";
+      }
+      if (!accepted) {
+        return "You must accept the Terms and Conditions and Privacy Policy to register.";
+      }
+      return null;
+    }
+
+    retryBtn.addEventListener("click", async () => {
+      if (!pendingProfileRecovery) return;
+      retryBtn.disabled = true;
+      retryBtn.textContent = "Retrying Profile Save...";
+      hideFeedback();
+
+      try {
+        await createOrEnsureStudentProfile(
+          pendingProfileRecovery.uid,
+          pendingProfileRecovery.payload
+        );
+        retryBox.classList.add("hidden");
+        form.classList.add("hidden");
+        successBox.classList.remove("hidden");
+        successDetails.textContent = `Your student profile for ${pendingProfileRecovery.payload.email} has been saved in Firestore with role "student". Please verify your email address before signing in.`;
+        pendingProfileRecovery = null;
+      } catch (retryErr) {
+        showError(mapAuthError(retryErr));
+      } finally {
+        retryBtn.disabled = false;
+        retryBtn.textContent = "Retry Saving Student Profile";
+      }
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      hideFeedback();
+      retryBox.classList.add("hidden");
+
+      const validationError = validateForm();
+      if (validationError) {
+        showError(validationError);
+        return;
+      }
+
+      const payload = {
+        fullName: form.fullName.value.trim(),
+        email: form.email.value.trim(),
+        mobile: form.mobile.value.trim(),
+        place: form.place.value.trim(),
+        preferredLanguage: form.preferredLanguage.value,
+        password: form.password.value
+      };
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Creating Account...";
+
+      try {
+        const result = await registerStudentAccount(payload);
+
+        if (!result.profileCreated) {
+          pendingProfileRecovery = {
+            uid: result.user.uid,
+            payload: {
+              fullName: payload.fullName,
+              email: payload.email,
+              mobile: payload.mobile,
+              place: payload.place,
+              preferredLanguage: payload.preferredLanguage,
+              emailVerified: result.user.emailVerified
+            }
+          };
+          retryBox.classList.remove("hidden");
+          showError(mapAuthError(result.profileError));
+          return;
+        }
+
+        form.classList.add("hidden");
+        successBox.classList.remove("hidden");
+        successDetails.textContent = result.verificationSent
+          ? `Your account for ${payload.email} has been created and your student profile is stored in Firestore. A verification email has been sent—please check your inbox (and spam folder) before signing in.`
+          : `Your account for ${payload.email} has been created and your student profile is stored in Firestore. You can now sign in with your credentials.`;
+      } catch (err) {
+        showError(mapAuthError(err));
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Create Student Account";
+      }
+    });
+  </script>
+</body>
+</html>
