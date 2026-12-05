@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Islamic Learning Academy — Structured Islamic Studies in Malayalam</title>
+  <meta name="description" content="Explore structured Islamic Studies courses with Malayalam lessons designed to help you learn step by step at your own pace." />
+  <link rel="canonical" href="https://example.github.io/islamic-learning-academy/" />
+
+  <!-- Open Graph Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Islamic Learning Academy — Structured Islamic Studies in Malayalam" />
+  <meta property="og:description" content="Structured Islamic Studies courses delivered primarily in Malayalam with step-by-step modules and study materials." />
+
+  <!-- SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23145A40'/%3E%3Crect x='18' y='18' width='28' height='28' fill='none' stroke='%23D6A641' stroke-width='3'/%3E%3Crect x='18' y='18' width='28' height='28' transform='rotate(45 32 32)' fill='none' stroke='%23D6A641' stroke-width='3'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter, and Noto Sans Malayalam -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emeraldDeep: '#145A40',
+            forestGreen: '#1B5E20',
+            ivoryWarm: '#FAF9F6',
+            goldMuted: '#D6A641',
+            charcoal: '#292929',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            malayalam: ['Noto Sans Malayalam', 'sans-serif'],
+          },
+          boxShadow: {
+            card: '0 2px 10px rgba(20, 90, 64, 0.06)',
+            cardHover: '0 8px 24px rgba(20, 90, 64, 0.10)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --color-primary: #145A40;
+      --color-secondary: #1B5E20;
+      --color-bg-page: #FAF9F6;
+      --color-bg-surface: #FFFFFF;
+      --color-accent: #D6A641;
+      --color-text-primary: #292929;
+      --color-text-muted: #525855;
+      --color-border: #E4E2DA;
+    }
+
+    body {
+      background-color: var(--color-bg-page);
+      color: var(--color-text-primary);
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    .font-ml {
+      font-family: 'Noto Sans Malayalam', 'Inter', sans-serif;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+
+    .islamic-geo-bg {
+      background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23145A40' stroke-opacity='0.045' stroke-width='1'%3E%3Crect x='22' y='22' width='36' height='36'/%3E%3Crect x='22' y='22' width='36' height='36' transform='rotate(45 40 40)'/%3E%3Ccircle cx='40' cy='40' r='10'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emeraldDeep selection:text-white">
+
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-emeraldDeep focus:text-white focus:px-4 focus:py-2 focus:rounded-lg focus:font-medium">
+    Skip to main content
+  </a>
+
+  <!-- ========================================================================
+       SHARED PUBLIC HEADER & NAVIGATION
+       ======================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-[#E4E2DA]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-18 py-3.5">
+
+        <!-- Brand Logo -->
+        <a href="./index.html" class="flex items-center gap-3 group rounded-lg" aria-label="Islamic Learning Academy Home">
+          <div class="w-10 h-10 rounded-xl bg-emeraldDeep flex items-center justify-center shrink-0 shadow-sm group-hover:bg-forestGreen transition-colors">
+            <svg class="w-6 h-6 text-goldMuted" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <rect x="7" y="7" width="18" height="18" stroke="currentColor" stroke-width="1.8" />
+              <rect x="7" y="7" width="18" height="18" transform="rotate(45 16 16)" stroke="currentColor" stroke-width="1.8" />
+              <circle cx="16" cy="16" r="3.5" stroke="currentColor" stroke-width="1.5" />
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span data-brand-name class="font-display font-bold text-base sm:text-lg text-charcoal leading-tight tracking-tight">
+              Islamic Learning Academy
+            </span>
+            <span class="text-[11px] font-medium text-emeraldDeep tracking-wide uppercase">
+              Malayalam Islamic Studies
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-7" aria-label="Primary Navigation">
+          <a href="#home" class="text-sm font-medium text-charcoal hover:text-emeraldDeep transition-colors">Home</a>
+          <a href="#courses" class="text-sm font-medium text-charcoal hover:text-emeraldDeep transition-colors">Courses</a>
+          <a href="#about" class="text-sm font-medium text-charcoal hover:text-emeraldDeep transition-colors">About</a>
+          <a href="#how-it-works" class="text-sm font-medium text-charcoal hover:text-emeraldDeep transition-colors">How It Works</a>
+          <a href="#faq" class="text-sm font-medium text-charcoal hover:text-emeraldDeep transition-colors">FAQ</a>
+          <a href="#contact" class="text-sm font-medium text-charcoal hover:text-emeraldDeep transition-colors">Contact</a>
+        </nav>
+
+        <!-- Desktop Auth Actions (Updates dynamically if user is already logged in via Firebase Auth) -->
+        <div id="desktop-auth-actions" class="hidden lg:flex items-center gap-3">
+          <a href="./auth/login.html" data-route-pending="Login Page (Next Step)" class="px-4 py-2.5 text-sm font-semibold text-emeraldDeep hover:bg-emeraldDeep/5 rounded-xl transition-colors">
+            Login
+          </a>
+          <a href="./auth/register.html" data-route-pending="Sign Up Page (Next Step)" class="px-5 py-2.5 text-sm font-semibold text-white bg-emeraldDeep hover:bg-forestGreen rounded-xl shadow-sm transition-colors">
+            Get Started
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="lg:hidden inline-flex items-center justify-center p-2.5 rounded-xl text-charcoal hover:bg-ivoryWarm border border-[#E4E2DA] transition-colors"
+          aria-controls="mobile-nav-drawer"
+          aria-expanded="false"
+          aria-label="Open navigation menu"
+        >
+          <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-nav-drawer" class="hidden lg:hidden bg-white border-b border-[#E4E2DA] px-4 pt-3 pb-6 space-y-1 shadow-lg">
+      <nav class="flex flex-col space-y-1" aria-label="Mobile Navigation">
+        <a href="#home" class="mobile-nav-link px-3 py-2.5 rounded-lg text-base font-medium text-charcoal hover:bg-ivoryWarm hover:text-emeraldDeep">Home</a>
+        <a href="#courses" class="mobile-nav-link px-3 py-2.5 rounded-lg text-base font-medium text-charcoal hover:bg-ivoryWarm hover:text-emeraldDeep">Courses</a>
+        <a href="#about" class="mobile-nav-link px-3 py-2.5 rounded-lg text-base font-medium text-charcoal hover:bg-ivoryWarm hover:text-emeraldDeep">About</a>
+        <a href="#how-it-works" class="mobile-nav-link px-3 py-2.5 rounded-lg text-base font-medium text-charcoal hover:bg-ivoryWarm hover:text-emeraldDeep">How It Works</a>
+        <a href="#faq" class="mobile-nav-link px-3 py-2.5 rounded-lg text-base font-medium text-charcoal hover:bg-ivoryWarm hover:text-emeraldDeep">FAQ</a>
+        <a href="#contact" class="mobile-nav-link px-3 py-2.5 rounded-lg text-base font-medium text-charcoal hover:bg-ivoryWarm hover:text-emeraldDeep">Contact</a>
+      </nav>
+      <div id="mobile-auth-actions" class="pt-4 mt-3 border-t border-[#E4E2DA] grid grid-cols-2 gap-3">
+        <a href="./auth/login.html" data-route-pending="Login Page (Next Step)" class="text-center py-2.5 px-4 rounded-xl border border-emeraldDeep text-emeraldDeep font-semibold text-sm hover:bg-emeraldDeep/5">
+          Login
+        </a>
+        <a href="./auth/register.html" data-route-pending="Sign Up Page (Next Step)" class="text-center py-2.5 px-4 rounded-xl bg-emeraldDeep text-white font-semibold text-sm hover:bg-forestGreen">
+          Get Started
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- ======================================================================
+         HERO SECTION
+         ====================================================================== -->
+    <section id="home" class="relative islamic-geo-bg border-b border-[#E4E2DA] py-14 sm:py-20 lg:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emeraldDeep/10 border border-emeraldDeep/20 text-emeraldDeep text-xs sm:text-sm font-semibold">
+              <span class="w-2 h-2 rounded-full bg-goldMuted"></span>
+              <span>Structured Online Learning • Malayalam Medium</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-charcoal tracking-tight leading-[1.18]">
+              Learn Islamic Knowledge with Confidence
+            </h1>
+
+            <p class="text-base sm:text-lg text-[#4A4F4D] max-w-2xl leading-relaxed">
+              Explore structured Islamic Studies courses with Malayalam lessons designed to help you learn step by step.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+              <a href="#courses" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-emeraldDeep hover:bg-forestGreen text-white font-semibold text-base shadow-sm transition-colors">
+                <span>Explore Courses</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </a>
+              <a href="./auth/register.html" data-route-pending="Sign Up Page (Next Step)" class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-white hover:bg-ivoryWarm text-charcoal border border-[#D4D1C7] font-semibold text-base transition-colors">
+                Create Your Account
+              </a>
+            </div>
+
+            <p class="text-xs sm:text-sm text-[#5A605D] pt-1">
+              Course enrollment is activated following application review and payment or scholarship verification.
+            </p>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="relative bg-white rounded-2xl border border-[#E4E2DA] p-6 sm:p-8 shadow-card">
+              <div class="w-16 h-1 bg-goldMuted rounded-full mb-6"></div>
+
+              <div class="aspect-[4/3] rounded-xl bg-gradient-to-br from-emeraldDeep to-[#0E432F] p-6 flex flex-col items-center justify-center text-center relative overflow-hidden">
+                <svg class="w-44 h-44 sm:w-52 sm:h-52 text-goldMuted/90" viewBox="0 0 200 200" fill="none" role="img" aria-label="Decorative geometric arch and open book emblem">
+                  <rect x="42" y="42" width="116" height="116" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.45" />
+                  <rect x="42" y="42" width="116" height="116" transform="rotate(45 100 100)" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.45" />
+                  <circle cx="100" cy="100" r="64" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" stroke-opacity="0.5" />
+                  <path d="M56 122V76C72 72 88 76 100 84C112 76 128 72 144 76V122C128 118 112 122 100 130C88 122 72 118 56 122Z" fill="#145A40" stroke="#FAF9F6" stroke-width="2.2" stroke-linejoin="round" />
+                  <path d="M100 84V130" stroke="#D6A641" stroke-width="2" />
+                  <path d="M68 89C77 88 85 90 92 93" stroke="#FAF9F6" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.8" />
+                  <path d="M68 100C77 99 85 101 92 104" stroke="#FAF9F6" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.8" />
+                  <path d="M68 111C77 110 85 112 92 115" stroke="#FAF9F6" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.8" />
+                  <path d="M132 89C123 88 115 90 108 93" stroke="#FAF9F6" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.8" />
+                  <path d="M132 100C123 99 115 101 108 104" stroke="#FAF9F6" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.8" />
+                  <path d="M132 111C123 110 115 112 108 115" stroke="#FAF9F6" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.8" />
+                </svg>
+
+                <p class="mt-3 text-xs tracking-widest uppercase text-goldMuted font-semibold">
+                  Step-by-Step Curriculum
+                </p>
+                <p class="font-ml text-sm text-white/90 mt-1">
+                  മലയാളത്തിൽ ലളിതവും ക്രമബദ്ധവുമായ പഠനം
+                </p>
+              </div>
+
+              <div class="mt-5 grid grid-cols-3 gap-3 text-center pt-4 border-t border-[#ECEAE3]">
+                <div>
+                  <span class="block text-xs text-[#5A605D]">Curriculum</span>
+                  <span class="text-sm font-semibold text-charcoal">Modules &amp; Lessons</span>
+                </div>
+                <div class="border-x border-[#ECEAE3]">
+                  <span class="block text-xs text-[#5A605D]">Instruction</span>
+                  <span class="text-sm font-semibold text-charcoal">Malayalam</span>
+                </div>
+                <div>
+                  <span class="block text-xs text-[#5A605D]">Resources</span>
+                  <span class="text-sm font-semibold text-charcoal">Video &amp; PDFs</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TRUST & LEARNING BENEFITS ("Why Learn With Us?")
+         ====================================================================== -->
+    <section class="py-16 sm:py-20 bg-ivoryWarm border-b border-[#E4E2DA]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl">
+          <span class="text-xs font-bold uppercase tracking-wider text-emeraldDeep">Platform Design</span>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-charcoal">Why Learn With Us?</h2>
+          <p class="mt-3 text-base text-[#4A4F4D]">
+            Planned educational capabilities designed to support clear, organized, and accessible Islamic studies online.
+          </p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <article class="bg-white rounded-2xl border border-[#E4E2DA] p-6 shadow-card">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-11 h-11 rounded-xl bg-emeraldDeep/10 text-emeraldDeep flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+                </svg>
+              </div>
+              <span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-ivoryWarm border border-[#E4E2DA] text-[#525855]">Planned Capability</span>
+            </div>
+            <h3 class="text-lg font-bold text-charcoal">Malayalam Lessons</h3>
+            <p class="mt-2 text-sm text-[#4A4F4D] leading-relaxed">
+              Educational lessons delivered primarily in Malayalam so learners can follow concepts clearly in their own language.
+            </p>
+          </article>
+
+          <article class="bg-white rounded-2xl border border-[#E4E2DA] p-6 shadow-card">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-11 h-11 rounded-xl bg-emeraldDeep/10 text-emeraldDeep flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h10M4 18h10" />
+                </svg>
+              </div>
+              <span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-ivoryWarm border border-[#E4E2DA] text-[#525855]">Planned Capability</span>
+            </div>
+            <h3 class="text-lg font-bold text-charcoal">Structured Learning</h3>
+            <p class="mt-2 text-sm text-[#4A4F4D] leading-relaxed">
+              Courses are organized sequentially into clear modules and individual lessons rather than scattered videos.
+            </p>
+          </article>
+
+          <article class="bg-white rounded-2xl border border-[#E4E2DA] p-6 shadow-card">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-11 h-11 rounded-xl bg-emeraldDeep/10 text-emeraldDeep flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-ivoryWarm border border-[#E4E2DA] text-[#525855]">Planned Capability</span>
+            </div>
+            <h3 class="text-lg font-bold text-charcoal">Learn at Your Own Pace</h3>
+            <p class="mt-2 text-sm text-[#4A4F4D] leading-relaxed">
+              Once enrolled, access your approved course materials on mobile, tablet, or desktop whenever your schedule permits.
+            </p>
+          </article>
+
+          <article class="bg-white rounded-2xl border border-[#E4E2DA] p-6 shadow-card">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-11 h-11 rounded-xl bg-emeraldDeep/10 text-emeraldDeep flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+              </div>
+              <span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-ivoryWarm border border-[#E4E2DA] text-[#525855]">Planned Capability</span>
+            </div>
+            <h3 class="text-lg font-bold text-charcoal">Accessible Course Materials</h3>
+            <p class="mt-2 text-sm text-[#4A4F4D] leading-relaxed">
+              Lessons pair video instruction with accompanying study notes and PDF reference documents inside the student portal.
+            </p>
+          </article>
+
+          <article class="bg-white rounded-2xl border border-[#E4E2DA] p-6 shadow-card">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-11 h-11 rounded-xl bg-emeraldDeep/10 text-emeraldDeep flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                </svg>
+              </div>
+              <span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-ivoryWarm border border-[#E4E2DA] text-[#525855]">Planned Capability</span>
+            </div>
+            <h3 class="text-lg font-bold text-charcoal">Learning Progress Tracking</h3>
+            <p class="mt-2 text-sm text-[#4A4F4D] leading-relaxed">
+              Keep track of completed lessons and resume where you left off across modules in your personal dashboard.
+            </p>
+          </article>
+
+          <article class="bg-white rounded-2xl border border-[#E4E2DA] p-6 shadow-card">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-11 h-11 rounded-xl bg-emeraldDeep/10 text-emeraldDeep flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z" />
+                </svg>
+              </div>
+              <span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-ivoryWarm border border-[#E4E2DA] text-[#525855]">Planned Capability</span>
+            </div>
+            <h3 class="text-lg font-bold text-charcoal">Student Support</h3>
+            <p class="mt-2 text-sm text-[#4A4F4D] leading-relaxed">
+              Transparent application tracking for enrollment, payment verification, and scholarship review requests.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         FEATURED COURSES ("Explore Our Courses" — Live Cloud Firestore Query)
+         ====================================================================== -->
+    <section id="courses" class="py-16 sm:py-20 bg-white border-b border-[#E4E2DA]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emeraldDeep">Course Catalogue</span>
+            <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-charcoal">Explore Our Courses</h2>
+            <p class="mt-2 text-base text-[#4A4F4D]">
+              Published courses loaded from Cloud Firestore (<code class="text-xs bg-ivoryWarm px-1.5 py-0.5 rounded border border-[#E4E2DA]">course-958a1</code>).
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button
+              id="toggle-demo-courses-btn"
+              type="button"
+              class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold border border-[#D4D1C7] bg-ivoryWarm hover:bg-[#F2EFE7] text-charcoal transition-colors"
+              aria-pressed="false"
+            >
+              <span class="w-2 h-2 rounded-full bg-goldMuted"></span>
+              <span id="demo-toggle-label">Preview Sample Course Layout (Demo)</span>
+            </button>
+
+            <a href="./courses/index.html" data-route-pending="Full Course Catalogue Page" class="inline-flex items-center gap-1.5 text-sm font-semibold text-emeraldDeep hover:text-forestGreen px-3 py-2 rounded-xl hover:bg-emeraldDeep/5 transition-colors">
+              <span>View All Courses</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Explicit Demo Mode Warning Banner -->
+        <div id="demo-mode-banner" class="hidden mt-6 p-4 rounded-xl bg-[#FFF8E6] border border-goldMuted/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-start gap-3">
+            <svg class="w-5 h-5 text-[#8A6314] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <div class="text-xs sm:text-sm text-[#5C410C]">
+              <strong>Development Demo Mode Active:</strong> The cards below are placeholder templates to preview layout responsiveness. Live published documents in your Firestore <code class="font-mono">courses</code> collection will appear automatically once added.
+            </div>
+          </div>
+          <button id="exit-demo-btn" type="button" class="text-xs font-semibold text-[#5C410C] underline hover:no-underline shrink-0 self-end sm:self-center">
+            Exit Demo Preview
+          </button>
+        </div>
+
+        <!-- Dynamic Firestore Course Container -->
+        <div id="courses-container" class="mt-8" aria-live="polite">
+          <!-- Loading Skeleton initially shown while querying Firestore -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6" aria-label="Loading courses from Firestore">
+            <div class="rounded-2xl border border-[#E4E2DA] bg-ivoryWarm p-6 animate-pulse space-y-4">
+              <div class="h-36 rounded-xl bg-[#E4E2DA]/70"></div>
+              <div class="h-4 w-24 rounded bg-[#E4E2DA]"></div>
+              <div class="h-6 w-3/4 rounded bg-[#E4E2DA]"></div>
+              <div class="h-12 w-full rounded bg-[#E4E2DA]/70"></div>
+            </div>
+            <div class="rounded-2xl border border-[#E4E2DA] bg-ivoryWarm p-6 animate-pulse space-y-4 hidden md:block">
+              <div class="h-36 rounded-xl bg-[#E4E2DA]/70"></div>
+              <div class="h-4 w-24 rounded bg-[#E4E2DA]"></div>
+              <div class="h-6 w-3/4 rounded bg-[#E4E2DA]"></div>
+              <div class="h-12 w-full rounded bg-[#E4E2DA]/70"></div>
+            </div>
+            <div class="rounded-2xl border border-[#E4E2DA] bg-ivoryWarm p-6 animate-pulse space-y-4 hidden md:block">
+              <div class="h-36 rounded-xl bg-[#E4E2DA]/70"></div>
+              <div class="h-4 w-24 rounded bg-[#E4E2DA]"></div>
+              <div class="h-6 w-3/4 rounded bg-[#E4E2DA]"></div>
+              <div class="h-12 w-full rounded bg-[#E4E2DA]/70"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         HOW IT WORKS
+         ====================================================================== -->
+    <section id="how-it-works" class="py-16 sm:py-20 bg-ivoryWarm border-b border-[#E4E2DA]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl">
+          <span class="text-xs font-bold uppercase tracking-wider text-emeraldDeep">Enrollment Process</span>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-charcoal">How It Works</h2>
+          <p class="mt-3 text-base text-[#4A4F4D]">
+            Every enrollment follows a verified four-step process to ensure accurate record keeping and fair scholarship review.
+          </p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="bg-white rounded-2xl border border-[#E4E2DA] p-6 shadow-card flex flex-col">
+            <div class="w-9 h-9 rounded-xl bg-emeraldDeep text-white font-bold text-sm flex items-center justify-center mb-4">1</div>
+            <h3 class="text-base font-bold text-charcoal">Create Your Account</h3>
+            <p class="mt-2 text-sm text-[#4A4F4D] leading-relaxed">
+              Register with your name and email address and complete email verification to activate your student profile.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-[#E4E2DA] p-6 shadow-card flex flex-col">
+            <div class="w-9 h-9 rounded-xl bg-emeraldDeep text-white font-bold text-sm flex items-center justify-center mb-4">2</div>
+            <h3 class="text-base font-bold text-charcoal">Choose a Course</h3>
+            <p class="mt-2 text-sm text-[#4A4F4D] leading-relaxed">
+              Browse published courses, review module outlines and lesson languages, and submit an enrollment application.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-[#E4E2DA] p-6 shadow-card flex flex-col">
+            <div class="w-9 h-9 rounded-xl bg-emeraldDeep text-white font-bold text-sm flex items-center justify-center mb-4">3</div>
+            <h3 class="text-base font-bold text-charcoal">Complete Payment or Apply for a Scholarship</h3>
+            <p class="mt-2 text-sm text-[#4A4F4D] leading-relaxed">
+              Submit your UPI payment reference details or apply for a scholarship where available. Submitting a payment reference does not itself confirm payment, and scholarship applications require administrative review.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-[#E4E2DA] p-6 shadow-card flex flex-col">
+            <div class="w-9 h-9 rounded-xl bg-goldMuted text-charcoal font-bold text-sm flex items-center justify-center mb-4">4</div>
+            <h3 class="text-base font-bold text-charcoal">Start Learning After Approval</h3>
+            <p class="mt-2 text-sm text-[#4A4F4D] leading-relaxed">
+              Course access is granted only after your payment is verified or your scholarship application is officially approved.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-6 rounded-2xl bg-white border border-[#E4E2DA]">
+          <p class="text-sm text-[#4A4F4D]">
+            Ready to register your student profile and explore available enrollment paths?
+          </p>
+          <a href="./auth/register.html" data-route-pending="Sign Up Page (Next Step)" class="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-emeraldDeep hover:bg-forestGreen text-white font-semibold text-sm transition-colors shrink-0">
+            Get Started
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SCHOLARSHIP INFORMATION SECTION
+         ====================================================================== -->
+    <section id="scholarships" class="py-16 sm:py-20 bg-white border-b border-[#E4E2DA]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-2xl bg-emeraldDeep text-white p-8 sm:p-12 relative overflow-hidden">
+          <svg class="hidden sm:block absolute -right-10 -bottom-10 w-64 h-64 text-goldMuted/15 pointer-events-none" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+            <rect x="35" y="35" width="130" height="130" stroke="currentColor" stroke-width="2" />
+            <rect x="35" y="35" width="130" height="130" transform="rotate(45 100 100)" stroke="currentColor" stroke-width="2" />
+          </svg>
+
+          <div class="relative z-10 max-w-3xl space-y-5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-goldMuted text-xs font-semibold tracking-wide uppercase">
+              Student Support
+            </div>
+
+            <h2 class="text-2xl sm:text-3xl font-bold text-white">
+              Scholarship Opportunities
+            </h2>
+
+            <p class="text-base text-white/90 leading-relaxed">
+              Eligible students may apply for scholarship support, subject to the academy's eligibility criteria and application review.
+            </p>
+
+            <div class="p-4 rounded-xl bg-black/20 border border-white/15 text-sm text-white/90">
+              <strong class="text-goldMuted">Notice:</strong> Detailed scholarship information and eligibility criteria will be announced soon. All scholarship requests are subject to document review and approval.
+            </div>
+
+            <div class="pt-2">
+              <button
+                id="scholarship-info-btn"
+                type="button"
+                class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-goldMuted hover:bg-[#c59635] text-charcoal font-semibold text-sm transition-colors"
+              >
+                <span>Learn About Scholarships</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ABOUT SECTION
+         ====================================================================== -->
+    <section id="about" class="py-16 sm:py-20 bg-ivoryWarm border-b border-[#E4E2DA]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-5">
+            <span class="text-xs font-bold uppercase tracking-wider text-emeraldDeep">About the Platform</span>
+            <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-charcoal">
+              Accessible Islamic Learning in Malayalam
+            </h2>
+            <div class="w-14 h-1 bg-goldMuted rounded-full mt-4"></div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-4 text-base text-[#4A4F4D] leading-relaxed bg-white p-6 sm:p-8 rounded-2xl border border-[#E4E2DA] shadow-card">
+            <p>
+              <strong class="text-charcoal" data-brand-name>Islamic Learning Academy</strong> is an online educational initiative dedicated to making structured Islamic Studies accessible to Malayalam-speaking learners.
+            </p>
+            <p>
+              Our curriculum approach focuses on clear, module-by-module instruction paired with organized study materials so learners can build foundational understanding systematically from anywhere.
+            </p>
+            <p class="text-sm text-[#5A605D] pt-2 border-t border-[#ECEAE3]">
+              Official institutional details, faculty profiles, and syllabus specifics will be published here once finalized by the academy administration.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         FAQ SECTION
+         ====================================================================== -->
+    <section id="faq" class="py-16 sm:py-20 bg-white border-b border-[#E4E2DA]">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto">
+          <span class="text-xs font-bold uppercase tracking-wider text-emeraldDeep">Common Questions</span>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-charcoal">Frequently Asked Questions</h2>
+          <p class="mt-3 text-base text-[#4A4F4D]">
+            Clear answers regarding course delivery, registration, payment verification, and scholarships.
+          </p>
+        </div>
+
+        <div class="mt-10 space-y-3" id="faq-accordion">
+
+          <div class="rounded-2xl border border-[#E4E2DA] bg-ivoryWarm overflow-hidden">
+            <h3>
+              <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 p-5 text-left font-semibold text-charcoal hover:bg-[#F3F0E8] transition-colors" aria-expanded="false">
+                <span>1. What language are the lessons taught in?</span>
+                <svg class="faq-icon w-5 h-5 text-emeraldDeep shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+            </h3>
+            <div class="faq-panel hidden px-5 pb-5 text-sm text-[#4A4F4D] leading-relaxed border-t border-[#E4E2DA]/60 pt-3">
+              The educational lessons and study explanations are delivered primarily in Malayalam, while the website navigation and student portal interface are provided in English.
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-[#E4E2DA] bg-ivoryWarm overflow-hidden">
+            <h3>
+              <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 p-5 text-left font-semibold text-charcoal hover:bg-[#F3F0E8] transition-colors" aria-expanded="false">
+                <span>2. How do I create a student account?</span>
+                <svg class="faq-icon w-5 h-5 text-emeraldDeep shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+            </h3>
+            <div class="faq-panel hidden px-5 pb-5 text-sm text-[#4A4F4D] leading-relaxed border-t border-[#E4E2DA]/60 pt-3">
+              Select "Get Started" or "Create Your Account" to open the student registration form. After submitting your details, you will verify your email address to activate your account.
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-[#E4E2DA] bg-ivoryWarm overflow-hidden">
+            <h3>
+              <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 p-5 text-left font-semibold text-charcoal hover:bg-[#F3F0E8] transition-colors" aria-expanded="false">
+                <span>3. How do I enroll in a course?</span>
+                <svg class="faq-icon w-5 h-5 text-emeraldDeep shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+            </h3>
+            <div class="faq-panel hidden px-5 pb-5 text-sm text-[#4A4F4D] leading-relaxed border-t border-[#E4E2DA]/60 pt-3">
+              Once logged in to your active student account, choose a published course and submit an enrollment application through either the standard payment path or, if eligible and available for that course, the scholarship application path.
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-[#E4E2DA] bg-ivoryWarm overflow-hidden">
+            <h3>
+              <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 p-5 text-left font-semibold text-charcoal hover:bg-[#F3F0E8] transition-colors" aria-expanded="false">
+                <span>4. How does payment verification work?</span>
+                <svg class="faq-icon w-5 h-5 text-emeraldDeep shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+            </h3>
+            <div class="faq-panel hidden px-5 pb-5 text-sm text-[#4A4F4D] leading-relaxed border-t border-[#E4E2DA]/60 pt-3">
+              After completing the payment using the official instructions provided for your selected course, you submit your UPI transaction reference number, amount, and transaction date in the portal. Your application remains in "Pending verification" until an authorized administrator verifies the transaction.
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-[#E4E2DA] bg-ivoryWarm overflow-hidden">
+            <h3>
+              <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 p-5 text-left font-semibold text-charcoal hover:bg-[#F3F0E8] transition-colors" aria-expanded="false">
+                <span>5. How can I apply for a scholarship?</span>
+                <svg class="faq-icon w-5 h-5 text-emeraldDeep shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+            </h3>
+            <div class="faq-panel hidden px-5 pb-5 text-sm text-[#4A4F4D] leading-relaxed border-t border-[#E4E2DA]/60 pt-3">
+              For courses where scholarship applications are enabled, you can select the scholarship option during application and upload the requested supporting documents through our private document upload workflow. Applications are reviewed individually by the administration.
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-[#E4E2DA] bg-ivoryWarm overflow-hidden">
+            <h3>
+              <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 p-5 text-left font-semibold text-charcoal hover:bg-[#F3F0E8] transition-colors" aria-expanded="false">
+                <span>6. When will I receive course access?</span>
+                <svg class="faq-icon w-5 h-5 text-emeraldDeep shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+            </h3>
+            <div class="faq-panel hidden px-5 pb-5 text-sm text-[#4A4F4D] leading-relaxed border-t border-[#E4E2DA]/60 pt-3">
+              Course lessons and downloadable study PDFs become accessible in your Student Portal only after an administrator verifies your payment or approves your scholarship application and activates your enrollment.
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-[#E4E2DA] bg-ivoryWarm overflow-hidden">
+            <h3>
+              <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 p-5 text-left font-semibold text-charcoal hover:bg-[#F3F0E8] transition-colors" aria-expanded="false">
+                <span>7. How can I contact support?</span>
+                <svg class="faq-icon w-5 h-5 text-emeraldDeep shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+            </h3>
+            <div class="faq-panel hidden px-5 pb-5 text-sm text-[#4A4F4D] leading-relaxed border-t border-[#E4E2DA]/60 pt-3">
+              You can reach our administrative support team using the official contact channels listed in the Contact section below, or through the support section inside the Student Portal once registered.
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         CONTACT SECTION
+         ====================================================================== -->
+    <section id="contact" class="py-16 sm:py-20 bg-ivoryWarm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+          <div class="lg:col-span-5 space-y-4">
+            <span class="text-xs font-bold uppercase tracking-wider text-emeraldDeep">Get in Touch</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-charcoal">Contact Support</h2>
+            <p class="text-base text-[#4A4F4D] leading-relaxed">
+              Have questions about course structure, registration, or enrollment verification? Reach out using our official support channels.
+            </p>
+
+            <div class="pt-2 space-y-3">
+              <div class="p-4 rounded-xl bg-white border border-[#E4E2DA] flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-lg bg-emeraldDeep/10 text-emeraldDeep flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="block text-xs font-semibold uppercase tracking-wide text-[#5A605D]">Support Email</span>
+                  <span id="contact-email-display" class="text-sm font-medium text-charcoal">
+                    [Official support email to be configured]
+                  </span>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-xl bg-white border border-[#E4E2DA] flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-lg bg-emeraldDeep/10 text-emeraldDeep flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="block text-xs font-semibold uppercase tracking-wide text-[#5A605D]">Phone / WhatsApp (Optional)</span>
+                  <span id="contact-phone-display" class="text-sm font-medium text-charcoal">
+                    [Optional phone / WhatsApp link to be configured]
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div class="bg-white rounded-2xl border border-[#E4E2DA] p-6 sm:p-8 shadow-card">
+              <div class="flex items-center gap-3 pb-4 border-b border-[#ECEAE3]">
+                <span class="w-2.5 h-2.5 rounded-full bg-goldMuted"></span>
+                <h3 class="text-lg font-bold text-charcoal">Direct Inquiry Form</h3>
+              </div>
+
+              <div class="mt-5 p-5 rounded-xl bg-ivoryWarm border border-[#E4E2DA] space-y-3">
+                <p class="text-sm font-semibold text-charcoal">
+                  Public Contact Endpoint Pending Configuration
+                </p>
+                <p class="text-sm text-[#4A4F4D] leading-relaxed">
+                  Registered students can submit support requests directly from their Student Portal once signed in. Public contact inquiries can be directed to the official support channels once configured.
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       SHARED PUBLIC FOOTER
+       ======================================================================== -->
+  <footer class="bg-emeraldDeep text-white border-t border-forestGreen">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
+
+        <div class="sm:col-span-2 lg:col-span-1 space-y-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center text-goldMuted">
+              <svg class="w-5 h-5" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <rect x="7" y="7" width="18" height="18" stroke="currentColor" stroke-width="2" />
+                <rect x="7" y="7" width="18" height="18" transform="rotate(45 16 16)" stroke="currentColor" stroke-width="2" />
+              </svg>
+            </div>
+            <span data-brand-name class="font-display font-bold text-base text-white">
+              Islamic Learning Academy
+            </span>
+          </div>
+          <p class="text-sm text-white/80 leading-relaxed">
+            Structured online Islamic Studies platform delivering step-by-step lessons primarily in Malayalam.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-goldMuted mb-3.5">Explore</h3>
+          <ul class="space-y-2.5 text-sm text-white/85">
+            <li><a href="#courses" class="hover:text-white transition-colors">Explore Courses</a></li>
+            <li><a href="#scholarships" class="hover:text-white transition-colors">Scholarships</a></li>
+            <li><a href="#how-it-works" class="hover:text-white transition-colors">How It Works</a></li>
+            <li><a href="#faq" class="hover:text-white transition-colors">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-goldMuted mb-3.5">Student Access</h3>
+          <ul class="space-y-2.5 text-sm text-white/85">
+            <li>
+              <a href="./auth/login.html" data-route-pending="Login Page (Next Step)" class="hover:text-white transition-colors">
+                Student Login
+              </a>
+            </li>
+            <li>
+              <a href="./auth/register.html" data-route-pending="Sign Up Page (Next Step)" class="hover:text-white transition-colors">
+                Create Account
+              </a>
+            </li>
+            <li><a href="#contact" class="hover:text-white transition-colors">Contact Support</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-goldMuted mb-3.5">Policies</h3>
+          <ul class="space-y-2.5 text-sm text-white/85">
+            <li>
+              <a href="./pages/privacy.html" data-route-pending="Privacy Policy Page" class="hover:text-white transition-colors inline-flex items-center gap-1.5">
+                <span>Privacy Policy</span>
+                <span class="text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-white/75">Pending</span>
+              </a>
+            </li>
+            <li>
+              <a href="./pages/terms.html" data-route-pending="Terms & Conditions Page" class="hover:text-white transition-colors inline-flex items-center gap-1.5">
+                <span>Terms &amp; Conditions</span>
+                <span class="text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-white/75">Pending</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/75">
+        <p>&copy; <span id="current-year"></span> <span data-brand-name>Islamic Learning Academy</span>. All rights reserved.</p>
+        <p>Interface in English • Lessons in Malayalam</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       SHARED ACCESSIBLE DIALOG MODAL
+       ======================================================================== -->
+  <div id="info-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="info-modal-title">
+    <div class="bg-white rounded-2xl border border-[#E4E2DA] max-w-md w-full p-6 shadow-xl">
+      <div class="flex items-start justify-between gap-4">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-goldMuted"></span>
+          <h3 id="info-modal-title" class="text-lg font-bold text-charcoal">Notice</h3>
+        </div>
+        <button id="info-modal-close-x" type="button" class="p-1.5 rounded-lg text-[#5A605D] hover:bg-ivoryWarm" aria-label="Close dialog">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <p id="info-modal-body" class="mt-3 text-sm text-[#4A4F4D] leading-relaxed"></p>
+      <div class="mt-6 flex justify-end">
+        <button id="info-modal-ok" type="button" class="px-5 py-2.5 rounded-xl bg-emeraldDeep hover:bg-forestGreen text-white text-sm font-semibold transition-colors">
+          Understood
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODULAR FIREBASE & LANDING PAGE CONTROLLER
+       ======================================================================== -->
+  <script type="module">
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+    import { SITE_SETTINGS } from "./assets/js/firebase-config.js";
+    import { auth } from "./assets/js/firebase.js";
+    import { fetchPublishedCourses } from "./assets/js/services/course-service.js";
+
+    // Apply Brand & Contact Settings
+    document.querySelectorAll('[data-brand-name]').forEach((el) => {
+      el.textContent = SITE_SETTINGS.academyName;
+    });
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    if (SITE_SETTINGS.supportEmail) {
+      document.getElementById('contact-email-display').innerHTML =
+        `<a href="mailto:${SITE_SETTINGS.supportEmail}" class="text-emeraldDeep underline">${SITE_SETTINGS.supportEmail}</a>`;
+    }
+    if (SITE_SETTINGS.supportPhone) {
+      document.getElementById('contact-phone-display').textContent = SITE_SETTINGS.supportPhone;
+    }
+
+    // Observe Firebase Auth state so signed-in users see a quick link to Student Portal
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        const desktopActions = document.getElementById('desktop-auth-actions');
+        const mobileActions = document.getElementById('mobile-auth-actions');
+        if (desktopActions) {
+          desktopActions.innerHTML = `
+            <a href="./student/index.html" data-route-pending="Student Dashboard" class="px-5 py-2.5 text-sm font-semibold text-white bg-emeraldDeep hover:bg-forestGreen rounded-xl shadow-sm transition-colors">
+              Student Dashboard
+            </a>
+          `;
+        }
+        if (mobileActions) {
+          mobileActions.innerHTML = `
+            <a href="./student/index.html" data-route-pending="Student Dashboard" class="col-span-2 text-center py-2.5 px-4 rounded-xl bg-emeraldDeep text-white font-semibold text-sm hover:bg-forestGreen">
+              Student Dashboard
+            </a>
+          `;
+        }
+        bindPendingRouteLinks();
+      }
+    });
+
+    // Accessible Modal Controller
+    const InfoModal = (() => {
+      const modal = document.getElementById('info-modal');
+      const titleEl = document.getElementById('info-modal-title');
+      const bodyEl = document.getElementById('info-modal-body');
+      const closeBtns = [
+        document.getElementById('info-modal-close-x'),
+        document.getElementById('info-modal-ok')
+      ];
+      let lastTrigger = null;
+
+      function open(title, message) {
+        lastTrigger = document.activeElement;
+        titleEl.textContent = title;
+        bodyEl.textContent = message;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.getElementById('info-modal-ok').focus();
+      }
+
+      function close() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        if (lastTrigger) lastTrigger.focus();
+      }
+
+      closeBtns.forEach((btn) => btn.addEventListener('click', close));
+      modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) close();
+      });
+
+      return { open, close };
+    })();
+    window.InfoModal = InfoModal;
+
+    function bindPendingRouteLinks() {
+      document.querySelectorAll('[data-route-pending]').forEach((link) => {
+        if (link.dataset.bound === 'true') return;
+        link.dataset.bound = 'true';
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const targetLabel = link.getAttribute('data-route-pending');
+          const routePath = link.getAttribute('href');
+          InfoModal.open(
+            'Page Scheduled in Next Step',
+            `Route "${routePath}" (${targetLabel}) will be created in our upcoming step.`
+          );
+        });
+      });
+    }
+    bindPendingRouteLinks();
+
+    document.getElementById('scholarship-info-btn').addEventListener('click', () => {
+      InfoModal.open(
+        'Scholarship Information',
+        'Scholarship policies, eligibility requirements, and supporting document guidelines will be published here once configured by the academy administration.'
+      );
+    });
+
+    // Mobile Menu Toggle
+    (() => {
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const drawer = document.getElementById('mobile-nav-drawer');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+
+      function setMenuState(isOpen) {
+        menuBtn.setAttribute('aria-expanded', String(isOpen));
+        drawer.classList.toggle('hidden', !isOpen);
+        iconOpen.classList.toggle('hidden', isOpen);
+        iconClose.classList.toggle('hidden', !isOpen);
+      }
+
+      menuBtn.addEventListener('click', () => {
+        const currentlyOpen = menuBtn.getAttribute('aria-expanded') === 'true';
+        setMenuState(!currentlyOpen);
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => setMenuState(false));
+      });
+    })();
+
+    // Accessible FAQ Accordion
+    document.querySelectorAll('.faq-trigger').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
+        const panel = trigger.parentElement.nextElementSibling;
+        const icon = trigger.querySelector('.faq-icon');
+
+        trigger.setAttribute('aria-expanded', String(!isExpanded));
+        panel.classList.toggle('hidden', isExpanded);
+        icon.style.transform = isExpanded ? 'rotate(0deg)' : 'rotate(180deg)';
+      });
+    });
+
+    // Featured Courses Renderer (Connected to Cloud Firestore)
+    const CourseCatalogue = (() => {
+      const container = document.getElementById('courses-container');
+      const banner = document.getElementById('demo-mode-banner');
+      const toggleBtn = document.getElementById('toggle-demo-courses-btn');
+      const toggleLabel = document.getElementById('demo-toggle-label');
+      const exitDemoBtn = document.getElementById('exit-demo-btn');
+      let isDemoActive = SITE_SETTINGS.demoMode;
+
+      const DEMO_SAMPLE_COURSES = [
+        {
+          courseId: 'DEMO_CRS_01',
+          title: 'Sample Course Template A (Placeholder)',
+          titleMl: 'മാതൃകാ കോഴ്‌സ് ഘടന (ഡെമോ)',
+          description: 'Placeholder layout demonstrating how a published Malayalam course with structured modules will appear from Firestore.',
+          language: 'Malayalam',
+          duration: null,
+          fee: null,
+          scholarshipAvailable: null,
+          published: true
+        },
+        {
+          courseId: 'DEMO_CRS_02',
+          title: 'Sample Course Template B (Placeholder)',
+          titleMl: 'രണ്ടാമത്തെ മാതൃകാ കോഴ്‌സ് (ഡെമോ)',
+          description: 'Demonstrates optional metadata display when fee and scholarship fields are configured in Firestore.',
+          language: 'Malayalam',
+          duration: '8 Modules (Sample)',
+          fee: 500,
+          scholarshipAvailable: true,
+          published: true
+        },
+        {
+          courseId: 'DEMO_CRS_03',
+          title: 'Sample Course Template C (Placeholder)',
+          titleMl: 'മൂന്നാമത്തെ മാതൃകാ കോഴ്‌സ് (ഡെമോ)',
+          description: 'Demonstrates a course card where scholarship support is not enabled and fee details are configured.',
+          language: 'Malayalam',
+          duration: '6 Modules (Sample)',
+          fee: 350,
+          scholarshipAvailable: false,
+          published: true
+        }
+      ];
+
+      function renderEmpty() {
+        container.innerHTML = `
+          <div class="rounded-2xl border border-[#E4E2DA] bg-ivoryWarm p-8 sm:p-12 text-center max-w-2xl mx-auto">
+            <div class="w-12 h-12 rounded-2xl bg-emeraldDeep/10 text-emeraldDeep flex items-center justify-center mx-auto mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-charcoal">No Published Courses Available Yet</h3>
+            <p class="mt-2 text-sm text-[#4A4F4D] leading-relaxed">
+              Connected to Cloud Firestore (<code class="text-xs">course-958a1</code>). Published courses will appear here automatically once added in the Admin Portal.
+            </p>
+            <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
+              <button type="button" id="btn-empty-demo" class="px-4 py-2 rounded-xl bg-emeraldDeep text-white text-xs font-semibold hover:bg-forestGreen transition-colors">
+                Preview Card Layout (Demo)
+              </button>
+            </div>
+          </div>
+        `;
+        document.getElementById('btn-empty-demo')?.addEventListener('click', enableDemo);
+      }
+
+      function renderError(message) {
+        container.innerHTML = `
+          <div class="rounded-2xl border border-[#E5B8B8] bg-[#FDF4F4] p-8 text-center max-w-2xl mx-auto">
+            <h3 class="text-base font-bold text-[#7A2020]">Unable to Load Courses</h3>
+            <p class="mt-2 text-sm text-[#5E2626]">
+              ${message || 'Could not retrieve courses from Cloud Firestore. Please verify Firestore is enabled and security rules are published.'}
+            </p>
+            <div class="mt-4 flex justify-center gap-3">
+              <button type="button" id="btn-retry-courses" class="px-4 py-2 rounded-xl bg-white border border-[#D8A3A3] text-[#7A2020] text-xs font-semibold hover:bg-[#FAF0F0] transition-colors">
+                Retry Loading
+              </button>
+              <button type="button" id="btn-err-demo" class="px-4 py-2 rounded-xl bg-emeraldDeep text-white text-xs font-semibold hover:bg-forestGreen transition-colors">
+                Preview Demo Layout
+              </button>
+            </div>
+          </div>
+        `;
+        document.getElementById('btn-retry-courses')?.addEventListener('click', init);
+        document.getElementById('btn-err-demo')?.addEventListener('click', enableDemo);
+      }
+
+      function renderCards(courses, isDemo = false) {
+        const visibleCourses = courses.filter((c) => c.published === true);
+        if (!visibleCourses.length) {
+          renderEmpty();
+          return;
+        }
+
+        container.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            ${visibleCourses.map((course) => `
+              <article class="bg-white rounded-2xl border border-[#E4E2DA] overflow-hidden shadow-card hover:shadow-cardHover transition-shadow flex flex-col">
+                <div class="h-40 bg-gradient-to-br from-emeraldDeep to-[#0E432F] p-5 flex flex-col justify-between relative">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="px-2.5 py-1 rounded-full bg-white/15 text-white text-xs font-medium">
+                      ${course.language || 'Malayalam'}
+                    </span>
+                    ${isDemo ? `<span class="px-2.5 py-1 rounded-full bg-goldMuted text-charcoal text-[11px] font-bold uppercase">Demo Sample</span>` : ''}
+                  </div>
+                  <p class="font-ml text-base text-white/95 font-semibold line-clamp-1">
+                    ${course.titleMl || ''}
+                  </p>
+                </div>
+
+                <div class="p-6 flex-1 flex flex-col">
+                  <h3 class="text-lg font-bold text-charcoal leading-snug">
+                    ${course.title}
+                  </h3>
+                  <p class="mt-2 text-sm text-[#4A4F4D] leading-relaxed flex-1">
+                    ${course.description || ''}
+                  </p>
+
+                  <div class="mt-4 pt-4 border-t border-[#ECEAE3] space-y-2 text-xs text-[#4A4F4D]">
+                    ${course.duration ? `
+                      <div class="flex items-center justify-between">
+                        <span>Structure:</span>
+                        <span class="font-semibold text-charcoal">${course.duration}</span>
+                      </div>
+                    ` : ''}
+                    ${typeof course.fee === 'number' ? `
+                      <div class="flex items-center justify-between">
+                        <span>Course Fee:</span>
+                        <span class="font-semibold text-charcoal">₹${course.fee}</span>
+                      </div>
+                    ` : ''}
+                    ${course.scholarshipAvailable === true ? `
+                      <div class="flex items-center justify-between">
+                        <span>Scholarship:</span>
+                        <span class="font-semibold text-emeraldDeep">Available (Subject to Review)</span>
+                      </div>
+                    ` : ''}
+                  </div>
+
+                  <div class="mt-5">
+                    <button
+                      type="button"
+                      data-course-id="${course.courseId}"
+                      class="view-course-btn w-full py-2.5 px-4 rounded-xl bg-emeraldDeep hover:bg-forestGreen text-white text-sm font-semibold transition-colors"
+                    >
+                      View Course
+                    </button>
+                  </div>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        `;
+
+        container.querySelectorAll('.view-course-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const cid = btn.getAttribute('data-course-id');
+            InfoModal.open(
+              'Course Details Page Scheduled',
+              `The Course Details page (/courses/detail.html?id=${cid}) will be created in our upcoming step.`
+            );
+          });
+        });
+      }
+
+      function enableDemo() {
+        isDemoActive = true;
+        banner.classList.remove('hidden');
+        toggleBtn.setAttribute('aria-pressed', 'true');
+        toggleLabel.textContent = 'Demo Preview Active';
+        renderCards(DEMO_SAMPLE_COURSES, true);
+      }
+
+      function disableDemo() {
+        isDemoActive = false;
+        banner.classList.add('hidden');
+        toggleBtn.setAttribute('aria-pressed', 'false');
+        toggleLabel.textContent = 'Preview Sample Course Layout (Demo)';
+        init();
+      }
+
+      async function init() {
+        if (isDemoActive) {
+          enableDemo();
+          return;
+        }
+
+        try {
+          const courses = await fetchPublishedCourses(6);
+          renderCards(courses, false);
+        } catch (err) {
+          console.warn('Firestore courses query notice:', err);
+          if (err.code === 'permission-denied') {
+            renderError('Firestore permission denied. Please publish the Firestore Security Rules (we will provide the complete rules file after building all pages).');
+          } else {
+            renderError('Could not load courses from Cloud Firestore yet. You can preview the card layout using Demo Mode.');
+          }
+        }
+      }
+
+      toggleBtn.addEventListener('click', () => {
+        if (isDemoActive) disableDemo();
+        else enableDemo();
+      });
+
+      exitDemoBtn.addEventListener('click', disableDemo);
+
+      return { init, enableDemo, disableDemo };
+    })();
+
+    CourseCatalogue.init();
+  </script>
+</body>
+</html>
