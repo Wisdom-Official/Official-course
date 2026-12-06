@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Certificates — Islamic Learning Academy</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23145A40'/%3E%3Crect x='18' y='18' width='28' height='28' fill='none' stroke='%23D6A641' stroke-width='3'/%3E%3Crect x='18' y='18' width='28' height='28' transform='rotate(45 32 32)' fill='none' stroke='%23D6A641' stroke-width='3'/%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emeraldDeep: '#145A40',
+            forestGreen: '#1B5E20',
+            ivoryWarm: '#FAF9F6',
+            goldMuted: '#D6A641',
+            charcoal: '#292929',
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-ivoryWarm text-charcoal antialiased min-h-screen flex flex-col">
+
+  <header class="bg-white border-b border-[#E4E2DA]">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="./index.html" class="text-sm font-semibold text-emeraldDeep hover:underline">&larr; Back to Dashboard</a>
+      <button id="logout-btn" type="button" class="px-3.5 py-1.5 rounded-xl border border-[#D4D1C7] text-xs font-semibold">Logout</button>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-10 space-y-6">
+    <div>
+      <h1 class="text-2xl font-bold">My Course Certificates</h1>
+      <p class="text-sm text-[#4A4F4D] mt-1">Official certificates issued upon verified course completion.</p>
+    </div>
+
+    <div id="certs-container" class="space-y-4">
+      <p class="text-sm text-[#5A605D]">Loading certificates...</p>
+    </div>
+  </main>
+
+  <script type="module">
+    import { observeAuthState, logoutAccount } from "../assets/js/services/auth-service.js";
+    import { fetchStudentCertificates } from "../assets/js/services/progress-service.js";
+    import { fetchPublishedCourses } from "../assets/js/services/course-service.js";
+
+    document.getElementById("logout-btn").addEventListener("click", async () => {
+      await logoutAccount();
+      window.location.href = "../auth/login.html";
+    });
+
+    const container = document.getElementById("certs-container");
+
+    observeAuthState(async (user) => {
+      if (!user) {
+        window.location.href = "../auth/login.html";
+        return;
+      }
+
+      try {
+        const [certs, courses] = await Promise.all([
+          fetchStudentCertificates(user.uid),
+          fetchPublishedCourses()
+        ]);
+        const courseMap = new Map(courses.map((c) => [c.courseId, c]));
+
+        if (certs.length === 0) {
+          container.innerHTML = `
+            <div class="bg-white rounded-2xl border border-[#E4E2DA] p-8 text-center">
+              <h2 class="text-base font-bold">No Certificates Issued Yet</h2>
+              <p class="text-sm text-[#4A4F4D] mt-2">
+                Certificates issued by the academy administration after course completion will appear here with a unique verification code.
+              </p>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = certs.map((cert) => {
+          const course = courseMap.get(cert.courseId);
+          return `
+            <div class="bg-white rounded-2xl border border-[#E4E2DA] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <span class="text-xs font-bold uppercase text-emeraldDeep">Verified Certificate</span>
+                <h2 class="text-lg font-bold mt-1">${course ? course.title : cert.courseId}</h2>
+                <p class="text-xs text-[#5A605D] mt-1">Verification Code: <strong class="font-mono text-charcoal">${cert.verificationCode}</strong></p>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-[#D1E7DD] text-[#0F5132] capitalize self-start sm:self-center">
+                ${cert.status || "issued"}
+              </span>
+            </div>
+          `;
+        }).join("");
+      } catch (err) {
+        container.innerHTML = `<p class="text-sm text-[#7A2020]">Unable to load certificates: ${err.message}</p>`;
+      }
+    });
+  </script>
+</body>
+</html>
