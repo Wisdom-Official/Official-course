@@ -84,6 +84,43 @@
     let progressMap = new Map();
     let activeLesson = null;
 
+    // Anti-cheat YouTube Player state
+    let ytPlayer = null;
+    let monitorInterval = null;
+    let maxWatchedSeconds = 0;
+
+    function loadYouTubeIframeAPI() {
+      return new Promise((resolve) => {
+        if (window.YT && window.YT.Player) {
+          resolve(window.YT);
+          return;
+        }
+        const existing = document.getElementById("yt-iframe-api");
+        if (!existing) {
+          const tag = document.createElement("script");
+          tag.id = "yt-iframe-api";
+          tag.src = "https://www.youtube.com/iframe_api";
+          document.head.appendChild(tag);
+        }
+        const prevReady = window.onYouTubeIframeAPIReady;
+        window.onYouTubeIframeAPIReady = () => {
+          if (typeof prevReady === "function") prevReady();
+          resolve(window.YT);
+        };
+      });
+    }
+
+    function cleanupPlayerMonitor() {
+      if (monitorInterval) {
+        clearInterval(monitorInterval);
+        monitorInterval = null;
+      }
+      if (ytPlayer && typeof ytPlayer.destroy === "function") {
+        try { ytPlayer.destroy(); } catch (e) {}
+        ytPlayer = null;
+      }
+    }
+
     function extractYouTubeId(input) {
       const raw = String(input || "").trim();
       if (!raw) return "";
@@ -93,7 +130,155 @@
       return raw;
     }
 
-    function buildVideoEmbed(lesson) {
+    function showPlayerNotice(text, type = "warning") {
+      const banner = document.getElementById("player-guard-notice");
+      if (!banner) return;
+      banner.className = type === "success"
+        ? "p-3 rounded-xl bg-[#D1E7DD] border border-[#A8D5BE] text-xs font-semibold text-[#0F5132]"
+        : "p-3 rounded-xl bg-[#FFF3CD] border border-goldMuted text-xs font-semibold text-[#664D03]";
+      banner.textContent = text;
+      banner.classList.remove("hidden");
+    }
+
+    function updateWatchProgressUI(currentSec, durationSec) {
+      const bar = document.getElementById("watch-progress-bar");
+      const label = document.getElementById("watch-progress-text");
+      if (!bar || !label || !durationSec || durationSec <= 0) return;
+
+      const pct = Math.min(100, Math.round((maxWatchedSeconds / durationSec) * 100));
+      bar.style.width = `${pct}%`;
+      label.textContent = `Verified Watch Progress: ${pct}% (1.0x Speed Locked • Forward Skip Disabled)`;
+    }
+
+    async function autoCompleteCurrentLesson() {
+      if (!activeLesson || !currentUser) return;
+      if (progressMap.get(activeLesson.lessonId)?.completed) return;
+
+      try {
+        await markLessonProgress({
+          studentUid: currentUser.uid,
+          courseId,
+          lessonId: activeLesson.lessonId,
+          completed: true,
+          lastPosition: Math.floor(maxWatchedSeconds)
+        });
+        progressMap.set(activeLesson.lessonId, {
+          completed: true,
+          lastPosition: Math.floor(maxWatchedSeconds)
+        });
+        updateProgressHeader();
+
+        const statusBtn = document.getElementById("lesson-status-badge");
+        if (statusBtn) {
+          statusBtn.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#D1E7DD] text-[#0F5132]";
+          statusBtn.textContent = "✓ Lesson Completed & Submitted";
+        }
+
+        // Update sidebar check icon
+        const sideCheck = document.querySelector(`[data-check-lesson="${activeLesson.lessonId}"]`);
+        if (sideCheck) {
+          sideCheck.className = "shrink-0 mt-0.5 w-4 h-4 rounded-full flex items-center justify-center text-[10px] bg-emeraldDeep text-white";
+        }
+
+        showPlayerNotice("Alhamdulillah! You have watched the full lesson. Progress has been automatically submitted.", "success");
+      } catch (err) {
+        showPlayerNotice("Video finished, but saving progress failed: " + err.message, "warning");
+      }
+    }
+
+    async function initProtectedYouTubePlayer(lesson) {
+      cleanupPlayerMonitor();
+
+      const provider = (lesson.videoProvider || "youtube").toLowerCase();
+      const rawAsset = (lesson.videoAssetId || "").trim();
+      const mountEl = document.getElementById("video-mount-area");
+      if (!mountEl || !rawAsset) return;
+
+      if (provider !== "youtube" && !rawAsset.includes("youtu")) {
+        return;
+      }
+
+      const videoId = extractYouTubeId(rawAsset);
+      const savedProgress = progressMap.get(lesson.lessonId);
+      const alreadyCompleted = Boolean(savedProgress?.completed);
+      maxWatchedSeconds = alreadyCompleted ? 999999 : (Number(savedProgress?.lastPosition) || 0);
+
+      const YT = await loadYouTubeIframeAPI();
+
+      ytPlayer = new YT.Player("yt-player-frame", {
+        videoId,
+        playerVars: {
+          rel: 0,
+          modestbranding: 1,
+          playsinline: 1,
+          disablekb: 1 // Disables keyboard arrow fast-forwarding
+        },
+        events: {
+          onReady: (event) => {
+            event.target.setPlaybackRate(1);
+            if (!alreadyCompleted && maxWatchedSeconds > 2) {
+              event.target.seekTo(maxWatchedSeconds, true);
+            }
+          },
+          onPlaybackRateChange: (event) => {
+            if (event.data !== 1) {
+              event.target.setPlaybackRate(1);
+              showPlayerNotice("Playback speed is locked to 1x so the lesson is studied properly.");
+            }
+          },
+          onStateChange: async (event) => {
+            if (event.data === YT.PlayerState.PLAYING) {
+              if (event.target.getPlaybackRate() !== 1) {
+                event.target.setPlaybackRate(1);
+              }
+              if (!monitorInterval) {
+                monitorInterval = setInterval(() => {
+                  if (!ytPlayer || typeof ytPlayer.getCurrentTime !== "function") return;
+                  const state = ytPlayer.getPlayerState();
+                  if (state !== YT.PlayerState.PLAYING) return;
+
+                  // 1. Enforce 1x speed continuously
+                  if (ytPlayer.getPlaybackRate() !== 1) {
+                    ytPlayer.setPlaybackRate(1);
+                    showPlayerNotice("2x / Fast playback is disabled for this course.");
+                  }
+
+                  const current = ytPlayer.getCurrentTime();
+                  const duration = ytPlayer.getDuration();
+
+                  // 2. Block forward seeking beyond watched point (allow 2.5s buffer for normal playback)
+                  if (!alreadyCompleted && current > maxWatchedSeconds + 2.5) {
+                    ytPlayer.seekTo(maxWatchedSeconds, true);
+                    showPlayerNotice("Forward skipping is disabled. Please watch the full lesson in sequence.");
+                    return;
+                  }
+
+                  // 3. Advance verified watched watermark
+                  if (current > maxWatchedSeconds) {
+                    maxWatchedSeconds = current;
+                  }
+
+                  updateWatchProgressUI(current, duration);
+                }, 700);
+              }
+            } else if (event.data === YT.PlayerState.ENDED) {
+              const duration = ytPlayer.getDuration();
+              if (alreadyCompleted || maxWatchedSeconds >= duration - 4) {
+                maxWatchedSeconds = duration;
+                updateWatchProgressUI(duration, duration);
+                await autoCompleteCurrentLesson();
+              } else {
+                ytPlayer.seekTo(maxWatchedSeconds, true);
+                ytPlayer.playVideo();
+                showPlayerNotice("Please watch the remaining unwatched portion of the lesson to complete it.");
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function buildVideoContainer(lesson) {
       const provider = (lesson.videoProvider || "youtube").toLowerCase();
       const rawAsset = (lesson.videoAssetId || "").trim();
 
@@ -107,18 +292,20 @@
       }
 
       if (provider === "youtube" || rawAsset.includes("youtu")) {
-        const videoId = extractYouTubeId(rawAsset);
         return `
-          <div class="aspect-video rounded-2xl overflow-hidden bg-black shadow-sm">
-            <iframe
-              class="w-full h-full"
-              src="https://www.youtube.com/embed/${encodeURIComponent(videoId)}?rel=0&modestbranding=1"
-              title="${lesson.title || "Video Lesson"}"
-              frameborder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allowfullscreen
-            ></iframe>
+          <div class="space-y-3">
+            <div class="aspect-video rounded-2xl overflow-hidden bg-black shadow-sm">
+              <div id="yt-player-frame" class="w-full h-full"></div>
+            </div>
+            <div class="bg-white rounded-xl border border-[#E4E2DA] p-3.5 space-y-2">
+              <div class="flex items-center justify-between text-xs text-[#4A4F4D]">
+                <span id="watch-progress-text" class="font-medium">1.0x Speed Locked • Forward Skip Disabled</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-ivoryWarm overflow-hidden border border-[#E4E2DA]">
+                <div id="watch-progress-bar" class="h-full bg-emeraldDeep transition-all duration-300" style="width: ${progressMap.get(lesson.lessonId)?.completed ? "100" : "0"}%"></div>
+              </div>
+            </div>
+            <div id="player-guard-notice" class="hidden"></div>
           </div>
         `;
       }
@@ -127,29 +314,7 @@
         const vimeoId = rawAsset.replace(/^.*vimeo\.com\//, "").split("?")[0];
         return `
           <div class="aspect-video rounded-2xl overflow-hidden bg-black shadow-sm">
-            <iframe
-              class="w-full h-full"
-              src="https://player.vimeo.com/video/${encodeURIComponent(vimeoId)}"
-              title="${lesson.title || "Video Lesson"}"
-              frameborder="0"
-              allow="autoplay; fullscreen; picture-in-picture"
-              allowfullscreen
-            ></iframe>
-          </div>
-        `;
-      }
-
-      if (provider === "bunny" && rawAsset.includes("/")) {
-        return `
-          <div class="aspect-video rounded-2xl overflow-hidden bg-black shadow-sm">
-            <iframe
-              class="w-full h-full"
-              src="https://iframe.mediadelivery.net/embed/${rawAsset}"
-              title="${lesson.title || "Video Lesson"}"
-              frameborder="0"
-              allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture"
-              allowfullscreen
-            ></iframe>
+            <iframe class="w-full h-full" src="https://player.vimeo.com/video/${encodeURIComponent(vimeoId)}" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
           </div>
         `;
       }
@@ -194,14 +359,14 @@
           class="w-full text-left px-4 py-3 flex items-start justify-between gap-2.5 transition-colors ${selected ? "bg-emeraldDeep/10 text-emeraldDeep font-semibold" : "hover:bg-ivoryWarm text-charcoal"}"
         >
           <span class="text-xs sm:text-sm leading-snug">${les.title}</span>
-          <span class="shrink-0 mt-0.5 w-4 h-4 rounded-full flex items-center justify-center text-[10px] ${done ? "bg-emeraldDeep text-white" : "border border-[#C6C2B6] text-transparent"}">
+          <span data-check-lesson="${les.lessonId}" class="shrink-0 mt-0.5 w-4 h-4 rounded-full flex items-center justify-center text-[10px] ${done ? "bg-emeraldDeep text-white" : "border border-[#C6C2B6] text-transparent"}">
             ✓
           </span>
         </button>
       `;
     }
 
-    function renderPlayer() {
+    async function renderPlayer() {
       updateProgressHeader();
 
       if (lessons.length === 0) {
@@ -220,6 +385,7 @@
       }
 
       const isCompleted = Boolean(progressMap.get(activeLesson.lessonId)?.completed);
+      const hasVideo = Boolean((activeLesson.videoAssetId || "").trim());
       const knownModIds = new Set(modules.map((m) => m.moduleId));
       const orphanLessons = lessons.filter((l) => !knownModIds.has(l.moduleId));
 
@@ -256,7 +422,9 @@
       root.innerHTML = `
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <div class="lg:col-span-8 space-y-5">
-            ${buildVideoEmbed(activeLesson)}
+            <div id="video-mount-area">
+              ${buildVideoContainer(activeLesson)}
+            </div>
 
             <div class="bg-white rounded-2xl border border-[#E4E2DA] p-6 space-y-4">
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ECEAE3]">
@@ -265,15 +433,26 @@
                   ${activeLesson.titleMl ? `<p class="font-ml text-sm text-emeraldDeep mt-1">${activeLesson.titleMl}</p>` : ""}
                 </div>
 
-                <button
-                  id="toggle-complete-btn"
-                  type="button"
-                  class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-colors shrink-0 ${isCompleted
-                    ? "bg-[#D1E7DD] text-[#0F5132]"
-                    : "bg-emeraldDeep hover:bg-forestGreen text-white"}"
-                >
-                  ${isCompleted ? "✓ Completed" : "Mark Lesson as Completed"}
-                </button>
+                ${hasVideo ? `
+                  <span
+                    id="lesson-status-badge"
+                    class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold shrink-0 ${isCompleted
+                      ? "bg-[#D1E7DD] text-[#0F5132]"
+                      : "bg-[#FFF8E6] text-[#664D03] border border-goldMuted/50"}"
+                  >
+                    ${isCompleted ? "✓ Lesson Completed & Submitted" : "Watch Full Video to Complete"}
+                  </span>
+                ` : `
+                  <button
+                    id="manual-text-complete-btn"
+                    type="button"
+                    class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold shrink-0 ${isCompleted
+                      ? "bg-[#D1E7DD] text-[#0F5132]"
+                      : "bg-emeraldDeep hover:bg-forestGreen text-white"}"
+                  >
+                    ${isCompleted ? "✓ Completed" : "Mark Reading Lesson Completed"}
+                  </button>
+                `}
               </div>
 
               ${activeLesson.description ? `
@@ -309,35 +488,25 @@
       `;
 
       root.querySelectorAll("[data-select-lesson]").forEach((btn) => {
-        btn.addEventListener("click", () => {
+        btn.addEventListener("click", async () => {
           const lid = btn.getAttribute("data-select-lesson");
           activeLesson = lessons.find((l) => l.lessonId === lid) || activeLesson;
-          renderPlayer();
+          await renderPlayer();
         });
       });
 
-      document.getElementById("toggle-complete-btn")?.addEventListener("click", async (e) => {
-        const btn = e.currentTarget;
-        btn.disabled = true;
-        const nextState = !Boolean(progressMap.get(activeLesson.lessonId)?.completed);
-        try {
-          await markLessonProgress({
-            studentUid: currentUser.uid,
-            courseId,
-            lessonId: activeLesson.lessonId,
-            completed: nextState
-          });
-          progressMap.set(activeLesson.lessonId, { completed: nextState });
-          renderPlayer();
-        } catch (err) {
-          alert("Could not save progress: " + err.message);
-          btn.disabled = false;
-        }
+      document.getElementById("manual-text-complete-btn")?.addEventListener("click", async () => {
+        await autoCompleteCurrentLesson();
+        await renderPlayer();
       });
 
       document.getElementById("open-pdf-btn")?.addEventListener("click", (e) => {
         openPrivatePdf(activeLesson.privateMaterialPath, e.currentTarget);
       });
+
+      if (hasVideo) {
+        await initProtectedYouTubePlayer(activeLesson);
+      }
     }
 
     observeAuthState(async (user) => {
@@ -355,7 +524,6 @@
 
       let step = "checking enrollment";
       try {
-        // 1. Check Active Enrollment via query (avoids getDoc permission fail if deterministic ID differs)
         let hasEnrollment = false;
         const enrQuery = await getDocs(query(
           collection(db, "enrollments"),
@@ -374,23 +542,16 @@
             <div class="max-w-lg mx-auto bg-white rounded-2xl border border-[#E5B8B8] p-8 text-center space-y-4">
               <span class="inline-block px-3 py-1 rounded-full bg-[#F8D7DA] text-[#842029] text-xs font-bold">Access Restricted</span>
               <h2 class="text-xl font-bold text-charcoal">Active Enrollment Required</h2>
-              <p class="text-sm text-[#4A4F4D]">
-                You do not have an active approved enrollment for this course yet.
-              </p>
+              <p class="text-sm text-[#4A4F4D]">You do not have an active approved enrollment for this course yet.</p>
               <div class="pt-2 flex justify-center gap-3">
-                <a href="./applications.html?applyCourse=${encodeURIComponent(courseId)}" class="px-5 py-2.5 rounded-xl bg-emeraldDeep text-white text-sm font-semibold">
-                  Check Application / Apply
-                </a>
-                <a href="./index.html" class="px-4 py-2.5 rounded-xl border border-[#D4D1C7] text-sm font-semibold">
-                  Dashboard
-                </a>
+                <a href="./applications.html?applyCourse=${encodeURIComponent(courseId)}" class="px-5 py-2.5 rounded-xl bg-emeraldDeep text-white text-sm font-semibold">Check Application / Apply</a>
+                <a href="./index.html" class="px-4 py-2.5 rounded-xl border border-[#D4D1C7] text-sm font-semibold">Dashboard</a>
               </div>
             </div>
           `;
           return;
         }
 
-        // 2. Fetch Course, Modules & Lessons individually with clear error diagnostics
         step = "loading course details";
         const courseSnap = await getDoc(doc(db, "courses", courseId));
         const courseData = courseSnap.exists() ? courseSnap.data() : null;
@@ -401,9 +562,7 @@
         const fetchedMods = [];
         modsSnap.forEach((d) => {
           const data = d.data();
-          if (data.published !== false) {
-            fetchedMods.push({ moduleId: d.id, ...data });
-          }
+          if (data.published !== false) fetchedMods.push({ moduleId: d.id, ...data });
         });
         fetchedMods.sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
         modules = fetchedMods;
@@ -413,9 +572,7 @@
         const fetchedLessons = [];
         lessonsSnap.forEach((d) => {
           const data = d.data();
-          if (data.published !== false) {
-            fetchedLessons.push({ lessonId: d.id, ...data });
-          }
+          if (data.published !== false) fetchedLessons.push({ lessonId: d.id, ...data });
         });
         fetchedLessons.sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
         lessons = fetchedLessons;
@@ -424,14 +581,13 @@
         const progressList = await fetchCourseProgress(user.uid, courseId).catch(() => []);
         progressMap = new Map(progressList.map((p) => [p.lessonId, p]));
 
-        renderPlayer();
+        await renderPlayer();
       } catch (err) {
         console.error("Course player error during:", step, err);
         document.getElementById("header-course-title").textContent = "Error Loading Course";
         root.innerHTML = `
-          <div class="p-6 rounded-2xl bg-[#FDF4F4] border border-[#E5B8B8] text-sm text-[#7A2020] space-y-2">
-            <p><strong>Unable to load course content (while ${step}):</strong> ${err.message || "Permission denied."}</p>
-            <p class="text-xs">Please copy the updated <code>firestore.rules</code> file and click <strong>Publish</strong> in your Firebase Console &rarr; Firestore Database &rarr; Rules.</p>
+          <div class="p-6 rounded-2xl bg-[#FDF4F4] border border-[#E5B8B8] text-sm text-[#7A2020]">
+            <strong>Unable to load course content (while ${step}):</strong> ${err.message || "Permission denied."}
           </div>
         `;
       }
