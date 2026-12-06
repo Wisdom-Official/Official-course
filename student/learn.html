@@ -84,8 +84,37 @@
     let progressMap = new Map();
     let activeLesson = null;
 
+    // Accept either a YouTube video ID or a full YouTube URL from older lesson records.
+    function getYouTubeVideoId(value) {
+      const raw = (value || "").trim();
+      if (!raw) return "";
+
+      // A normal YouTube video ID is 11 characters.
+      if (/^[A-Za-z0-9_-]{11}$/.test(raw)) return raw;
+
+      try {
+        const url = new URL(raw.startsWith("www.") ? `https://${raw}` : raw);
+        const host = url.hostname.toLowerCase().replace(/^www\./, "");
+        let id = "";
+
+        if (host === "youtu.be") {
+          id = url.pathname.split("/").filter(Boolean)[0] || "";
+        } else if (["youtube.com", "m.youtube.com", "music.youtube.com", "youtube-nocookie.com"].includes(host)) {
+          if (url.pathname === "/watch") id = url.searchParams.get("v") || "";
+          else {
+            const parts = url.pathname.split("/").filter(Boolean);
+            if (["embed", "shorts", "live", "v"].includes(parts[0])) id = parts[1] || "";
+          }
+        }
+
+        return /^[A-Za-z0-9_-]{11}$/.test(id) ? id : "";
+      } catch (_) {
+        return "";
+      }
+    }
+
     function buildVideoEmbed(lesson) {
-      const provider = (lesson.videoProvider || "").toLowerCase();
+      const provider = (lesson.videoProvider || "").toLowerCase().trim();
       const assetId = (lesson.videoAssetId || "").trim();
 
       if (!assetId) {
@@ -98,13 +127,23 @@
       }
 
       if (provider === "youtube") {
+        const videoId = getYouTubeVideoId(assetId);
+        if (!videoId) {
+          return `
+            <div class="aspect-video rounded-2xl bg-[#102E23] text-white/90 flex flex-col items-center justify-center p-6 text-center">
+              <p class="text-sm font-semibold">Invalid YouTube Video ID or URL</p>
+              <p class="text-xs text-white/70 mt-2">In Admin → Content, enter the 11-character YouTube video ID or a standard YouTube video link, then publish the lesson again.</p>
+            </div>
+          `;
+        }
         return `
           <div class="aspect-video rounded-2xl overflow-hidden bg-black">
             <iframe
               class="w-full h-full"
-              src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(assetId)}?rel=0"
-              title="${lesson.title}"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?rel=0"
+              title="${String(lesson.title || "Course lesson").replace(/[&<>"']/g, "")}" 
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               allowfullscreen
             ></iframe>
           </div>
