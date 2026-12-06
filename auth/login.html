@@ -416,19 +416,59 @@
 
     document.getElementById("refresh-verification-btn").addEventListener("click", async () => {
       hideMessage();
-      const { auth } = await import("../assets/js/firebase.js");
-      if (!auth.currentUser) return;
-      const refreshed = await refreshCurrentUser(auth.currentUser);
-      await renderAuthenticatedUser(refreshed);
-      if (refreshed?.emailVerified) {
-        showMessage("Email verified! Your account is ready.", "success");
-      } else {
-        showMessage("Email still shows as unverified. Click the link in your email first.", "info");
+      const btn = document.getElementById("refresh-verification-btn");
+      const originalText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "Refreshing...";
+      try {
+        const { auth } = await import("../assets/js/firebase.js");
+        if (!auth.currentUser) {
+          showMessage("Your session has expired. Please sign in again.", "error");
+          return;
+        }
+        const refreshed = await refreshCurrentUser(auth.currentUser);
+        await renderAuthenticatedUser(refreshed);
+        if (refreshed?.emailVerified) {
+          showMessage("Email verified! You can now continue to the Student Portal.", "success");
+        } else {
+          showMessage("Email still shows as unverified. Open the verification link in your email first, then try again.", "info");
+        }
+      } catch (err) {
+        showMessage(mapAuthError(err) || "Could not refresh verification status. Please try again.", "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = originalText;
       }
     });
 
-    document.getElementById("go-dashboard-btn").addEventListener("click", () => {
-      showMessage("The Student Dashboard (/student/index.html) is scheduled for our next step after authentication is approved.", "info");
+    document.getElementById("go-dashboard-btn").addEventListener("click", async () => {
+      hideMessage();
+      const btn = document.getElementById("go-dashboard-btn");
+      const originalText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "Checking account...";
+      try {
+        const { auth } = await import("../assets/js/firebase.js");
+        const user = auth.currentUser;
+        if (!user) {
+          showMessage("Your session has expired. Please sign in again.", "error");
+          activePanel.classList.add("hidden");
+          loginForm.classList.remove("hidden");
+          return;
+        }
+        const refreshedUser = await refreshCurrentUser(user);
+        if (!refreshedUser?.emailVerified) {
+          unverifiedNotice.classList.remove("hidden");
+          showMessage("Please verify your email address before continuing to the Student Portal. Check your inbox, then tap ‘I've Verified — Refresh Status.’", "info");
+          return;
+        }
+        window.location.href = "../student/index.html";
+      } catch (err) {
+        showMessage(mapAuthError(err) || "Unable to open the Student Portal. Please try again.", "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = originalText;
+      }
     });
 
     document.getElementById("logout-btn").addEventListener("click", async () => {
