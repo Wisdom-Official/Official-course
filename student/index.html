@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Dashboard — Islamic Learning Academy</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23145A40'/%3E%3Crect x='18' y='18' width='28' height='28' fill='none' stroke='%23D6A641' stroke-width='3'/%3E%3Crect x='18' y='18' width='28' height='28' transform='rotate(45 32 32)' fill='none' stroke='%23D6A641' stroke-width='3'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emeraldDeep: '#145A40',
+            forestGreen: '#1B5E20',
+            ivoryWarm: '#FAF9F6',
+            goldMuted: '#D6A641',
+            charcoal: '#292929',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            malayalam: ['Noto Sans Malayalam', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background-color: #FAF9F6; color: #292929; font-family: 'Inter', system-ui, sans-serif; }
+    h1, h2, h3 { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+    .font-ml { font-family: 'Noto Sans Malayalam', 'Inter', sans-serif; }
+  </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+  <!-- Top Student Navigation -->
+  <header class="sticky top-0 z-40 bg-white border-b border-[#E4E2DA]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="../index.html" class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-emeraldDeep flex items-center justify-center text-goldMuted">
+          <svg class="w-5 h-5" viewBox="0 0 32 32" fill="none">
+            <rect x="7" y="7" width="18" height="18" stroke="currentColor" stroke-width="1.8" />
+            <rect x="7" y="7" width="18" height="18" transform="rotate(45 16 16)" stroke="currentColor" stroke-width="1.8" />
+          </svg>
+        </div>
+        <div>
+          <span data-brand-name class="font-display font-bold text-sm sm:text-base text-charcoal block leading-tight">Islamic Learning Academy</span>
+          <span class="text-[11px] font-semibold text-emeraldDeep uppercase tracking-wider">Student Portal</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6" aria-label="Student Navigation">
+        <a href="./index.html" class="text-sm font-semibold text-emeraldDeep">Dashboard</a>
+        <a href="./applications.html" class="text-sm font-medium text-charcoal hover:text-emeraldDeep">Applications &amp; Fees</a>
+        <a href="./certificates.html" class="text-sm font-medium text-charcoal hover:text-emeraldDeep">Certificates</a>
+        <a href="./profile.html" class="text-sm font-medium text-charcoal hover:text-emeraldDeep">Profile</a>
+        <a href="../courses/index.html" class="text-sm font-medium text-charcoal hover:text-emeraldDeep">Browse Courses</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button id="logout-btn" type="button" class="px-3.5 py-2 rounded-xl border border-[#D4D1C7] hover:bg-ivoryWarm text-xs sm:text-sm font-semibold text-charcoal">
+          Logout
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Sub-Nav -->
+    <div class="md:hidden border-t border-[#ECEAE3] bg-ivoryWarm px-4 py-2 flex items-center gap-4 overflow-x-auto text-xs font-semibold">
+      <a href="./index.html" class="text-emeraldDeep whitespace-nowrap">Dashboard</a>
+      <a href="./applications.html" class="text-[#4A4F4D] whitespace-nowrap">Applications</a>
+      <a href="./certificates.html" class="text-[#4A4F4D] whitespace-nowrap">Certificates</a>
+      <a href="./profile.html" class="text-[#4A4F4D] whitespace-nowrap">Profile</a>
+      <a href="../courses/index.html" class="text-[#4A4F4D] whitespace-nowrap">Catalogue</a>
+    </div>
+  </header>
+
+  <main id="dashboard-root" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+    <div class="p-8 rounded-2xl bg-white border border-[#E4E2DA] animate-pulse space-y-4">
+      <div class="h-6 w-48 bg-[#E4E2DA] rounded"></div>
+      <div class="h-4 w-72 bg-[#E4E2DA]/70 rounded"></div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { SITE_SETTINGS } from "../assets/js/firebase-config.js";
+    import { observeAuthState, logoutAccount } from "../assets/js/services/auth-service.js";
+    import { getUserProfile } from "../assets/js/services/user-service.js";
+    import { fetchPublishedCourses } from "../assets/js/services/course-service.js";
+    import { fetchStudentEnrollments, fetchStudentApplications } from "../assets/js/services/enrollment-service.js";
+    import { fetchAllStudentProgress, fetchPublishedAnnouncements } from "../assets/js/services/progress-service.js";
+
+    document.querySelectorAll("[data-brand-name]").forEach((el) => el.textContent = SITE_SETTINGS.academyName);
+
+    document.getElementById("logout-btn").addEventListener("click", async () => {
+      await logoutAccount();
+      window.location.href = "../auth/login.html";
+    });
+
+    const root = document.getElementById("dashboard-root");
+
+    function badgeForStatus(status) {
+      const s = String(status || "").toLowerCase();
+      if (["active", "approved", "completed"].includes(s)) {
+        return `<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#D1E7DD] text-[#0F5132] capitalize">${s.replace(/_/g, " ")}</span>`;
+      }
+      if (["more_info_required", "awaiting_approval"].includes(s)) {
+        return `<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#FFF3CD] text-[#664D03] capitalize">${s.replace(/_/g, " ")}</span>`;
+      }
+      if (["rejected", "suspended", "revoked", "disabled"].includes(s)) {
+        return `<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F8D7DA] text-[#842029] capitalize">${s.replace(/_/g, " ")}</span>`;
+      }
+      return `<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#CFE2FF] text-[#084298] capitalize">${s.replace(/_/g, " ") || "pending"}</span>`;
+    }
+
+    observeAuthState(async (user) => {
+      if (!user) {
+        window.location.href = "../auth/login.html";
+        return;
+      }
+
+      if (!user.emailVerified) {
+        root.innerHTML = `
+          <div class="max-w-lg mx-auto bg-white rounded-2xl border border-[#E4E2DA] p-8 text-center space-y-4">
+            <span class="inline-block px-3 py-1 rounded-full bg-[#FFF3CD] text-[#664D03] text-xs font-bold">Email Verification Required</span>
+            <h1 class="text-xl font-bold text-charcoal">Please Verify Your Email Address</h1>
+            <p class="text-sm text-[#4A4F4D]">
+              We sent a verification link to <strong>${user.email}</strong>. Verify your email to access your student dashboard and apply for courses.
+            </p>
+            <div class="pt-2">
+              <a href="../auth/login.html" class="inline-block px-5 py-2.5 rounded-xl bg-emeraldDeep text-white text-sm font-semibold">
+                Go to Verification &amp; Login Page
+              </a>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      try {
+        const [profile, enrollments, applications, courses, progressList, announcements] = await Promise.all([
+          getUserProfile(user.uid),
+          fetchStudentEnrollments(user.uid),
+          fetchStudentApplications(user.uid),
+          fetchPublishedCourses(),
+          fetchAllStudentProgress(user.uid),
+          fetchPublishedAnnouncements().catch(() => [])
+        ]);
+
+        const courseMap = new Map(courses.map((c) => [c.courseId, c]));
+        const activeEnrollments = enrollments.filter((e) => ["active", "completed"].includes(e.status));
+        const pendingApps = applications.filter((a) => ["pending", "under_review", "more_info_required"].includes(a.status));
+
+        const enrolledCardsHtml = activeEnrollments.length === 0
+          ? `
+            <div class="bg-white rounded-2xl border border-[#E4E2DA] p-8 text-center space-y-3">
+              <h3 class="text-base font-bold text-charcoal">No Active Course Enrollments Yet</h3>
+              <p class="text-sm text-[#4A4F4D] max-w-md mx-auto">
+                Browse our published courses and submit a payment reference or scholarship application. Courses unlock here once approved by an administrator.
+              </p>
+              <div class="pt-2 flex flex-wrap justify-center gap-3">
+                <a href="../courses/index.html" class="px-5 py-2.5 rounded-xl bg-emeraldDeep hover:bg-forestGreen text-white text-sm font-semibold">
+                  Explore Courses
+                </a>
+                <a href="./applications.html" class="px-5 py-2.5 rounded-xl border border-[#D4D1C7] hover:bg-ivoryWarm text-charcoal text-sm font-semibold">
+                  Check My Applications
+                </a>
+              </div>
+            </div>
+          `
+          : `
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              ${activeEnrollments.map((enr) => {
+                const course = courseMap.get(enr.courseId) || { title: enr.courseId, language: "Malayalam" };
+                const completedCount = progressList.filter((p) => p.courseId === enr.courseId && p.completed).length;
+                return `
+                  <article class="bg-white rounded-2xl border border-[#E4E2DA] overflow-hidden shadow-xs flex flex-col">
+                    <div class="bg-gradient-to-br from-emeraldDeep to-[#0E432F] p-5 text-white">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs px-2.5 py-0.5 rounded-full bg-white/15">${course.language || "Malayalam"}</span>
+                        ${badgeForStatus(enr.status)}
+                      </div>
+                      <h3 class="mt-3 text-base font-bold leading-snug">${course.title}</h3>
+                      ${course.titleMl ? `<p class="font-ml text-xs text-white/85 mt-1">${course.titleMl}</p>` : ""}
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+                      <div class="text-xs text-[#4A4F4D] flex items-center justify-between">
+                        <span>Lessons Completed:</span>
+                        <span class="font-bold text-charcoal">${completedCount}</span>
+                      </div>
+                      <a
+                        href="./learn.html?course=${encodeURIComponent(enr.courseId)}"
+                        class="block text-center w-full py-2.5 px-4 rounded-xl bg-emeraldDeep hover:bg-forestGreen text-white text-sm font-semibold transition-colors"
+                      >
+                        Open Course Player
+                      </a>
+                    </div>
+                  </article>
+                `;
+              }).join("")}
+            </div>
+          `;
+
+        const recentAppsHtml = applications.length === 0
+          ? `<p class="text-sm text-[#5A605D]">No applications submitted yet.</p>`
+          : `
+            <div class="divide-y divide-[#ECEAE3]">
+              ${applications.slice(0, 5).map((app) => {
+                const course = courseMap.get(app.courseId);
+                return `
+                  <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                      <p class="text-sm font-semibold text-charcoal">${course ? course.title : app.courseId}</p>
+                      <p class="text-xs text-[#5A605D] capitalize">Track: ${app.applicationType}</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                      ${badgeForStatus(app.status)}
+                      <a href="./applications.html" class="text-xs font-semibold text-emeraldDeep hover:underline">Details</a>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          `;
+
+        const announcementsHtml = announcements.length === 0
+          ? `<p class="text-sm text-[#5A605D]">No new announcements at this time.</p>`
+          : `
+            <div class="space-y-3">
+              ${announcements.slice(0, 3).map((ann) => `
+                <div class="p-4 rounded-xl bg-ivoryWarm border border-[#E4E2DA]">
+                  <h4 class="text-sm font-bold text-charcoal">${ann.title}</h4>
+                  <p class="mt-1 text-xs text-[#4A4F4D] leading-relaxed">${ann.body}</p>
+                </div>
+              `).join("")}
+            </div>
+          `;
+
+        root.innerHTML = `
+          <div class="space-y-8">
+            <!-- Welcome Header -->
+            <div class="bg-white rounded-2xl border border-[#E4E2DA] p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-emeraldDeep">Student Dashboard</span>
+                <h1 class="mt-1 text-2xl sm:text-3xl font-bold text-charcoal">
+                  Welcome, ${profile?.fullName || user.displayName || "Student"}
+                </h1>
+                <p class="mt-1 text-sm text-[#4A4F4D]">
+                  ${user.email} • Preferred Lesson Language: <strong>${profile?.preferredLanguage || "Malayalam"}</strong>
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-3">
+                <a href="./applications.html" class="px-4 py-2.5 rounded-xl bg-emeraldDeep hover:bg-forestGreen text-white text-sm font-semibold">
+                  Apply for a Course
+                </a>
+                <a href="./profile.html" class="px-4 py-2.5 rounded-xl border border-[#D4D1C7] hover:bg-ivoryWarm text-charcoal text-sm font-semibold">
+                  Account Settings
+                </a>
+              </div>
+            </div>
+
+            <!-- Summary Metrics -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+              <div class="bg-white rounded-2xl border border-[#E4E2DA] p-5">
+                <span class="text-xs font-semibold text-[#5A605D] uppercase">Active Enrollments</span>
+                <p class="mt-2 text-2xl font-bold text-emeraldDeep">${activeEnrollments.length}</p>
+              </div>
+              <div class="bg-white rounded-2xl border border-[#E4E2DA] p-5">
+                <span class="text-xs font-semibold text-[#5A605D] uppercase">Pending Applications</span>
+                <p class="mt-2 text-2xl font-bold text-charcoal">${pendingApps.length}</p>
+              </div>
+              <div class="bg-white rounded-2xl border border-[#E4E2DA] p-5">
+                <span class="text-xs font-semibold text-[#5A605D] uppercase">Completed Lessons</span>
+                <p class="mt-2 text-2xl font-bold text-charcoal">${progressList.filter((p) => p.completed).length}</p>
+              </div>
+            </div>
+
+            <!-- My Enrolled Courses -->
+            <section class="space-y-4">
+              <div class="flex items-center justify-between">
+                <h2 class="text-xl font-bold text-charcoal">My Enrolled Courses</h2>
+                <a href="../courses/index.html" class="text-xs font-semibold text-emeraldDeep hover:underline">Browse Catalogue</a>
+              </div>
+              ${enrolledCardsHtml}
+            </section>
+
+            <!-- Applications & Announcements -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <section class="lg:col-span-7 bg-white rounded-2xl border border-[#E4E2DA] p-6 space-y-4">
+                <div class="flex items-center justify-between">
+                  <h2 class="text-lg font-bold text-charcoal">Recent Applications</h2>
+                  <a href="./applications.html" class="text-xs font-semibold text-emeraldDeep hover:underline">View All</a>
+                </div>
+                ${recentAppsHtml}
+              </section>
+
+              <section class="lg:col-span-5 bg-white rounded-2xl border border-[#E4E2DA] p-6 space-y-4">
+                <h2 class="text-lg font-bold text-charcoal">Academy Announcements</h2>
+                ${announcementsHtml}
+              </section>
+            </div>
+          </div>
+        `;
+      } catch (err) {
+        console.error("Dashboard load error:", err);
+        root.innerHTML = `
+          <div class="p-6 rounded-2xl bg-[#FDF4F4] border border-[#E5B8B8] text-sm text-[#7A2020]">
+            <strong>Unable to load dashboard data:</strong> ${err.message || "Please check Firestore Security Rules."}
+          </div>
+        `;
+      }
+    });
+  </script>
+</body>
+</html>
