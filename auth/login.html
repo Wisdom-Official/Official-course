@@ -10,7 +10,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -19,17 +19,21 @@
         extend: {
           colors: {
             emeraldDeep: '#145A40',
+            emeraldDark: '#0D3F2C',
             forestGreen: '#1B5E20',
             ivoryWarm: '#FAF9F6',
             goldMuted: '#D6A641',
-            charcoal: '#292929',
+            goldLight: '#F3E5C3',
+            charcoal: '#1F2422',
           },
           fontFamily: {
             sans: ['Inter', 'system-ui', 'sans-serif'],
             display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            malayalam: ['Noto Sans Malayalam', 'sans-serif'],
           },
           boxShadow: {
-            card: '0 2px 10px rgba(20, 90, 64, 0.06)',
+            'soft-xl': '0 20px 40px -15px rgba(20, 90, 64, 0.08)',
+            'input-focus': '0 0 0 4px rgba(20, 90, 64, 0.12)',
           }
         }
       }
@@ -38,209 +42,323 @@
   <style>
     body {
       background-color: #FAF9F6;
-      color: #292929;
+      color: #1F2422;
       font-family: 'Inter', system-ui, sans-serif;
       overflow-x: hidden;
     }
     h1, h2, h3 {
       font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
     }
+    .font-ml {
+      font-family: 'Noto Sans Malayalam', 'Inter', sans-serif;
+    }
     :focus-visible {
       outline: 2px solid #D6A641;
       outline-offset: 2px;
     }
+    .islamic-pattern {
+      background-image: radial-gradient(rgba(214, 166, 65, 0.15) 1px, transparent 1px),
+                        radial-gradient(rgba(214, 166, 65, 0.1) 1px, #0D3F2C 1px);
+      background-size: 40px 40px;
+      background-position: 0 0, 20px 20px;
+    }
+    .custom-input {
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .custom-input:focus {
+      box-shadow: 0 0 0 4px rgba(20, 90, 64, 0.1);
+    }
   </style>
 </head>
-<body class="antialiased min-h-screen flex flex-col">
+<body class="antialiased min-h-screen flex flex-col selection:bg-emeraldDeep selection:text-white">
 
-  <!-- Header -->
-  <header class="bg-white border-b border-[#E4E2DA]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <a href="../index.html" class="flex items-center gap-2.5 rounded-lg">
-        <div class="w-9 h-9 rounded-xl bg-emeraldDeep flex items-center justify-center text-goldMuted">
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-[#E6E4DD]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between">
+      <a href="../index.html" aria-label="Home" class="group flex items-center rounded-xl focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emeraldDeep to-emeraldDark flex items-center justify-center text-goldMuted shadow-sm group-hover:scale-105 transition-transform duration-200">
           <svg class="w-5 h-5" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-            <rect x="7" y="7" width="18" height="18" stroke="currentColor" stroke-width="1.8" />
-            <rect x="7" y="7" width="18" height="18" transform="rotate(45 16 16)" stroke="currentColor" stroke-width="1.8" />
+            <rect x="7" y="7" width="18" height="18" stroke="currentColor" stroke-width="2" />
+            <rect x="7" y="7" width="18" height="18" transform="rotate(45 16 16)" stroke="currentColor" stroke-width="2" />
           </svg>
         </div>
-        <span data-brand-name class="font-display font-bold text-base sm:text-lg text-charcoal">Islamic Learning Academy</span>
       </a>
 
-      <div class="flex items-center gap-3">
-        <a href="../index.html" class="text-sm font-medium text-[#4A4F4D] hover:text-emeraldDeep hidden sm:inline">Home</a>
-        <a href="./register.html" class="px-4 py-2 rounded-xl bg-emeraldDeep hover:bg-forestGreen text-white text-sm font-semibold transition-colors">
-          Get Started
+      <div class="flex items-center gap-2 sm:gap-4">
+        <a href="../index.html" class="text-sm font-medium text-[#4A4F4D] hover:text-emeraldDeep px-3 py-2 rounded-lg hover:bg-ivoryWarm transition-colors hidden sm:inline-flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+          </svg>
+          Home
+        </a>
+        <a href="./register.html" class="px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-emeraldDeep hover:bg-emeraldDark text-white text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 shadow-sm hover:shadow transition-all duration-200 inline-flex items-center gap-1.5">
+          <span>Create Account</span>
+          <svg class="w-4 h-4 hidden sm:inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
         </a>
       </div>
     </div>
   </header>
 
   <!-- Main Content -->
-  <main class="flex-1 py-10 sm:py-14 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-md mx-auto">
+  <main class="flex-1 flex items-center justify-center py-8 sm:py-12 px-4 sm:px-6 lg:px-8">
+    <div class="w-full max-w-5xl bg-white rounded-3xl border border-[#E6E4DD] shadow-soft-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
 
-      <div class="text-center mb-8">
-        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emeraldDeep/10 text-emeraldDeep text-xs font-semibold">
-          <span class="w-2 h-2 rounded-full bg-goldMuted"></span>
-          <span>Firebase Authentication</span>
-        </span>
-        <h1 class="mt-3 text-2xl sm:text-3xl font-bold text-charcoal">Student Sign In</h1>
-        <p class="mt-2 text-sm text-[#4A4F4D]">
-          Sign in with your registered email and password.
-        </p>
-      </div>
+      <!-- Left Decorative Branding Panel -->
+      <div class="lg:col-span-5 bg-gradient-to-br from-emeraldDeep via-[#114D36] to-emeraldDark islamic-pattern text-white p-7 sm:p-10 flex flex-col justify-between relative overflow-hidden">
+        <div class="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-goldMuted/10 blur-2xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-emerald-400/10 blur-2xl pointer-events-none"></div>
 
-      <div class="bg-white rounded-2xl border border-[#E4E2DA] p-6 sm:p-8 shadow-card">
-
-        <!-- Feedback Alert -->
-        <div id="auth-feedback" class="hidden mb-5 p-4 rounded-xl text-sm border" role="alert" aria-live="polite"></div>
-
-        <!-- Active Session Panel (Shown when Firebase Auth has an active session) -->
-        <div id="active-session-panel" class="hidden space-y-4">
-          <div class="p-4 rounded-xl bg-ivoryWarm border border-[#E4E2DA] space-y-1.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-bold uppercase tracking-wider text-emeraldDeep">Authenticated Session</span>
-              <span id="verified-badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full"></span>
-            </div>
-            <p id="session-user-name" class="text-base font-bold text-charcoal"></p>
-            <p id="session-user-email" class="text-xs text-[#4A4F4D]"></p>
-            <p id="session-user-role" class="text-xs text-[#5A605D]"></p>
+        <div class="relative z-10">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-sm border border-white/15 text-goldLight text-xs font-semibold mb-6">
+            <span class="w-2 h-2 rounded-full bg-goldMuted animate-pulse"></span>
+            <span>Student Portal Access</span>
           </div>
 
-          <!-- Email Verification Prompt if unverified -->
-          <div id="unverified-notice" class="hidden p-4 rounded-xl bg-[#FFF8E6] border border-goldMuted/60 space-y-3">
-            <p class="text-xs sm:text-sm text-[#5C410C] leading-relaxed">
-              Your email address has not been verified yet. Please click the verification link sent to your email, then refresh your status.
-            </p>
-            <div class="flex flex-wrap gap-2">
-              <button id="refresh-verification-btn" type="button" class="px-3.5 py-2 rounded-xl bg-emeraldDeep text-white text-xs font-semibold hover:bg-forestGreen transition-colors">
-                I've Verified — Refresh Status
-              </button>
-              <button id="resend-verification-btn" type="button" class="px-3.5 py-2 rounded-xl bg-white border border-[#D4D1C7] text-charcoal text-xs font-semibold hover:bg-ivoryWarm transition-colors">
-                Resend Verification Email
-              </button>
-            </div>
-          </div>
-
-          <div class="flex flex-col sm:flex-row gap-3 pt-1">
-            <button
-              id="go-dashboard-btn"
-              type="button"
-              class="flex-1 py-2.5 px-4 rounded-xl bg-emeraldDeep hover:bg-forestGreen text-white text-sm font-semibold transition-colors"
-            >
-              Continue to Student Portal
-            </button>
-            <button
-              id="logout-btn"
-              type="button"
-              class="py-2.5 px-4 rounded-xl border border-[#D4D1C7] hover:bg-ivoryWarm text-charcoal text-sm font-semibold transition-colors"
-            >
-              Logout
-            </button>
-          </div>
+          <h2 class="text-2xl sm:text-3xl font-bold leading-snug tracking-tight text-white">
+            Welcome Back to Your Learning Journey
+          </h2>
+          <p class="mt-3 text-sm text-emerald-100/90 leading-relaxed">
+            Access structured Islamic studies courses, track your lesson progress, and continue learning in Malayalam with an intuitive English interface.
+          </p>
         </div>
 
-        <!-- Login Form -->
-        <form id="login-form" class="space-y-5" novalidate>
-          <div>
-            <label for="loginEmail" class="block text-sm font-semibold text-charcoal mb-1.5">
-              Email Address
-            </label>
-            <input
-              id="loginEmail"
-              name="email"
-              type="email"
-              required
-              autocomplete="email"
-              placeholder="name@example.com"
-              class="w-full px-4 py-2.5 rounded-xl border border-[#D4D1C7] bg-ivoryWarm/50 text-sm text-charcoal focus:bg-white focus:border-emeraldDeep focus:outline-none"
-            />
+        <!-- Feature Highlights -->
+        <div class="relative z-10 mt-8 pt-6 border-t border-white/15 hidden sm:block space-y-4">
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-lg bg-goldMuted/20 text-goldMuted flex items-center justify-center shrink-0 mt-0.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-sm font-semibold text-white">Structured Curriculum</h3>
+              <p class="text-xs text-emerald-100/80 mt-0.5">Step-by-step lessons designed for clarity and depth.</p>
+            </div>
           </div>
 
-          <div>
-            <div class="flex items-center justify-between mb-1.5">
-              <label for="loginPassword" class="block text-sm font-semibold text-charcoal">
-                Password
-              </label>
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-lg bg-goldMuted/20 text-goldMuted flex items-center justify-center shrink-0 mt-0.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-sm font-semibold text-white">Verified Student Sync</h3>
+              <p class="text-xs text-emerald-100/80 mt-0.5">Secure cloud authentication across all your devices.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Form Panel -->
+      <div class="lg:col-span-7 p-6 sm:p-10 lg:p-12 flex flex-col justify-center bg-white">
+        <div class="max-w-md w-full mx-auto">
+
+          <div class="mb-7">
+            <h1 class="text-2xl sm:text-3xl font-bold text-charcoal tracking-tight">Student Sign In</h1>
+            <p class="mt-1.5 text-sm text-[#5A605D]">
+              Enter your registered credentials to access your dashboard.
+            </p>
+          </div>
+
+          <!-- Feedback Alert -->
+          <div id="auth-feedback" class="hidden mb-6 p-4 rounded-xl text-sm border transition-all" role="alert" aria-live="polite"></div>
+
+          <!-- Active Session Panel -->
+          <div id="active-session-panel" class="hidden space-y-5">
+            <div class="p-5 rounded-2xl bg-ivoryWarm border border-[#E4E2DA] space-y-2.5 relative overflow-hidden">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emeraldDeep">
+                  <span class="w-2 h-2 rounded-full bg-emeraldDeep"></span>
+                  Authenticated Session
+                </span>
+                <span id="verified-badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full"></span>
+              </div>
+              <div class="pt-1">
+                <p id="session-user-name" class="text-lg font-bold text-charcoal"></p>
+                <p id="session-user-email" class="text-sm text-[#4A4F4D]"></p>
+                <p id="session-user-role" class="text-xs text-[#6E7572] mt-1 font-mono bg-white/70 inline-block px-2 py-0.5 rounded border border-[#E6E4DD]"></p>
+              </div>
+            </div>
+
+            <!-- Email Verification Prompt if unverified -->
+            <div id="unverified-notice" class="hidden p-4 sm:p-5 rounded-2xl bg-[#FFF9EB] border border-goldMuted/70 space-y-3.5">
+              <div class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-[#B7791F] shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                </svg>
+                <p class="text-xs sm:text-sm text-[#5C410C] leading-relaxed">
+                  Your email address has not been verified yet. Please click the verification link sent to your email, then refresh your status.
+                </p>
+              </div>
+              <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+                <button id="refresh-verification-btn" type="button" class="px-4 py-2.5 rounded-xl bg-emeraldDeep text-white text-xs font-semibold hover:bg-emeraldDark transition-colors shadow-sm">
+                  I've Verified — Refresh Status
+                </button>
+                <button id="resend-verification-btn" type="button" class="px-4 py-2.5 rounded-xl bg-white border border-[#D4D1C7] text-charcoal text-xs font-semibold hover:bg-ivoryWarm transition-colors">
+                  Resend Verification Email
+                </button>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 pt-2">
               <button
-                id="forgot-password-btn"
+                id="go-dashboard-btn"
                 type="button"
-                class="text-xs font-semibold text-emeraldDeep hover:underline"
+                class="flex-1 py-3 px-5 rounded-xl bg-emeraldDeep hover:bg-emeraldDark text-white text-sm font-semibold shadow-sm hover:shadow transition-all flex items-center justify-center gap-2"
               >
-                Forgot password?
+                <span>Continue to Student Portal</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </button>
+              <button
+                id="logout-btn"
+                type="button"
+                class="py-3 px-5 rounded-xl border border-[#D4D1C7] hover:bg-[#FDF4F4] hover:border-[#E5B8B8] hover:text-[#7A2020] text-charcoal text-sm font-semibold transition-colors"
+              >
+                Logout
               </button>
             </div>
-            <div class="relative">
+          </div>
+
+          <!-- Login Form -->
+          <form id="login-form" class="space-y-5" novalidate>
+            <div>
+              <label for="loginEmail" class="block text-sm font-semibold text-charcoal mb-1.5">
+                Email Address
+              </label>
+              <div class="relative">
+                <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#7A827E]">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207" />
+                  </svg>
+                </div>
+                <input
+                  id="loginEmail"
+                  name="email"
+                  type="email"
+                  required
+                  autocomplete="email"
+                  placeholder="name@example.com"
+                  class="custom-input w-full pl-11 pr-4 py-3 rounded-xl border border-[#D4D1C7] bg-ivoryWarm/60 text-sm text-charcoal placeholder-[#9AA09D] focus:bg-white focus:border-emeraldDeep focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="loginPassword" class="block text-sm font-semibold text-charcoal">
+                  Password
+                </label>
+                <button
+                  id="forgot-password-btn"
+                  type="button"
+                  class="text-xs font-semibold text-emeraldDeep hover:text-emeraldDark hover:underline transition-colors"
+                >
+                  Forgot password?
+                </button>
+              </div>
+              <div class="relative">
+                <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#7A827E]">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                  </svg>
+                </div>
+                <input
+                  id="loginPassword"
+                  name="password"
+                  type="password"
+                  required
+                  autocomplete="current-password"
+                  placeholder="Enter your password"
+                  class="custom-input w-full pl-11 pr-16 py-3 rounded-xl border border-[#D4D1C7] bg-ivoryWarm/60 text-sm text-charcoal placeholder-[#9AA09D] focus:bg-white focus:border-emeraldDeep focus:outline-none"
+                />
+                <button
+                  id="toggle-login-password"
+                  type="button"
+                  aria-label="Toggle password visibility"
+                  class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-[#5A605D] hover:text-emeraldDeep px-2 py-1 rounded-lg hover:bg-ivoryWarm transition-colors"
+                >
+                  Show
+                </button>
+              </div>
+            </div>
+
+            <button
+              id="login-submit-btn"
+              type="submit"
+              class="w-full py-3.5 px-6 rounded-xl bg-emeraldDeep hover:bg-emeraldDark active:scale-[0.99] text-white font-semibold text-sm sm:text-base shadow-sm hover:shadow transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
+            >
+              Sign In
+            </button>
+
+            <div class="relative py-2">
+              <div class="absolute inset-0 flex items-center">
+                <div class="w-full border-t border-[#E6E4DD]"></div>
+              </div>
+              <div class="relative flex justify-center text-xs">
+                <span class="px-3 bg-white text-[#7A827E]">New to the academy?</span>
+              </div>
+            </div>
+
+            <a
+              href="./register.html"
+              class="w-full py-3 px-6 rounded-xl border border-[#D4D1C7] hover:border-emeraldDeep bg-ivoryWarm/40 hover:bg-emeraldDeep/5 text-charcoal hover:text-emeraldDeep font-semibold text-sm text-center block transition-all duration-200"
+            >
+              Create a Student Account
+            </a>
+          </form>
+
+          <!-- Password Reset Drawer / Panel -->
+          <div id="reset-panel" class="hidden mt-6 p-5 rounded-2xl bg-ivoryWarm border border-[#E4E2DA] space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-goldMuted"></span>
+                <h2 class="text-base font-bold text-charcoal">Reset Password</h2>
+              </div>
+              <button id="close-reset-btn" type="button" class="text-xs font-semibold text-[#5A605D] hover:text-charcoal px-2 py-1 rounded-lg hover:bg-white transition-colors">
+                Cancel
+              </button>
+            </div>
+            <p class="text-xs text-[#4A4F4D] leading-relaxed">
+              Enter your registered email address and we will send a password reset link to your inbox.
+            </p>
+            <div class="space-y-3">
               <input
-                id="loginPassword"
-                name="password"
-                type="password"
-                required
-                autocomplete="current-password"
-                placeholder="Enter your password"
-                class="w-full px-4 py-2.5 pr-12 rounded-xl border border-[#D4D1C7] bg-ivoryWarm/50 text-sm text-charcoal focus:bg-white focus:border-emeraldDeep focus:outline-none"
+                id="resetEmail"
+                type="email"
+                autocomplete="email"
+                placeholder="Enter registered email address"
+                class="custom-input w-full px-4 py-2.5 rounded-xl border border-[#D4D1C7] bg-white text-sm text-charcoal focus:border-emeraldDeep focus:outline-none"
               />
               <button
-                id="toggle-login-password"
+                id="send-reset-btn"
                 type="button"
-                class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-[#5A605D] hover:text-emeraldDeep px-1.5 py-1"
+                class="w-full py-2.5 px-4 rounded-xl bg-goldMuted hover:bg-[#c59635] text-charcoal font-semibold text-sm shadow-sm transition-colors"
               >
-                Show
+                Send Reset Email
               </button>
             </div>
           </div>
 
-          <button
-            id="login-submit-btn"
-            type="submit"
-            class="w-full py-3 px-6 rounded-xl bg-emeraldDeep hover:bg-forestGreen text-white font-semibold text-sm sm:text-base shadow-sm transition-colors disabled:opacity-60"
-          >
-            Sign In
-          </button>
-
-          <p class="text-center text-sm text-[#4A4F4D] pt-2">
-            New to the academy?
-            <a href="./register.html" class="font-semibold text-emeraldDeep hover:underline">Create an Account</a>
-          </p>
-        </form>
-
-        <!-- Password Reset Drawer / Panel -->
-        <div id="reset-panel" class="hidden mt-6 pt-6 border-t border-[#E4E2DA] space-y-4">
-          <div class="flex items-center justify-between">
-            <h2 class="text-base font-bold text-charcoal">Reset Password</h2>
-            <button id="close-reset-btn" type="button" class="text-xs font-semibold text-[#5A605D] hover:text-charcoal">
-              Cancel
-            </button>
-          </div>
-          <p class="text-xs text-[#4A4F4D] leading-relaxed">
-            Enter your registered email address and Firebase will send a password reset link.
-          </p>
-          <div class="space-y-3">
-            <input
-              id="resetEmail"
-              type="email"
-              autocomplete="email"
-              placeholder="Enter registered email address"
-              class="w-full px-4 py-2.5 rounded-xl border border-[#D4D1C7] bg-ivoryWarm/50 text-sm text-charcoal focus:bg-white focus:border-emeraldDeep focus:outline-none"
-            />
-            <button
-              id="send-reset-btn"
-              type="button"
-              class="w-full py-2.5 px-4 rounded-xl bg-goldMuted hover:bg-[#c59635] text-charcoal font-semibold text-sm transition-colors"
-            >
-              Send Reset Email
-            </button>
-          </div>
         </div>
-
       </div>
+
     </div>
   </main>
 
-  <footer class="bg-white border-t border-[#E4E2DA] py-6 text-center text-xs text-[#5A605D]">
-    <p>&copy; <span id="year"></span> <span data-brand-name>Islamic Learning Academy</span> • Interface in English • Lessons in Malayalam</p>
+  <!-- Footer -->
+  <footer class="bg-white border-t border-[#E6E4DD] py-5 px-4 text-center text-xs text-[#5A605D]">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <p>&copy; <span id="year"></span> <span data-brand-name class="font-semibold text-charcoal">Islamic Learning Academy</span>. All rights reserved.</p>
+      <p class="text-[#7A827E]">Interface in English • Lessons in Malayalam</p>
+    </div>
   </footer>
 
+  <!-- Existing Firebase Logic (Preserved Intact) -->
   <script type="module">
     import { SITE_SETTINGS } from "../assets/js/firebase-config.js";
     import {
@@ -278,7 +396,7 @@
         success: "bg-[#EDF7F2] border-[#A8D5BE] text-[#0F5132]",
         info: "bg-[#FFF8E6] border-goldMuted/60 text-[#5C410C]"
       };
-      feedbackEl.className = `mb-5 p-4 rounded-xl text-sm border ${styles[type] || styles.error}`;
+      feedbackEl.className = `mb-6 p-4 rounded-xl text-sm border ${styles[type] || styles.error}`;
       feedbackEl.textContent = message;
       feedbackEl.classList.remove("hidden");
     }
@@ -288,7 +406,6 @@
       feedbackEl.textContent = "";
     }
 
-    // Show / Hide Password
     document.getElementById("toggle-login-password").addEventListener("click", (e) => {
       const input = document.getElementById("loginPassword");
       const hidden = input.type === "password";
@@ -296,7 +413,6 @@
       e.currentTarget.textContent = hidden ? "Hide" : "Show";
     });
 
-    // Toggle Reset Panel
     document.getElementById("forgot-password-btn").addEventListener("click", () => {
       resetPanel.classList.remove("hidden");
       if (loginForm.email.value.trim()) {
@@ -366,7 +482,6 @@
       }
     }
 
-    // Observe Firebase Auth state for session restoration
     observeAuthState((user) => {
       renderAuthenticatedUser(user);
     });
