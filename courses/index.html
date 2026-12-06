@@ -424,7 +424,6 @@
         courseId: "DEMO_CRS_01",
         title: "Sample Course Template A (Placeholder)",
         titleMl: "മാതൃകാ കോഴ്‌സ് ഘടന (ഡെമോ)",
-        introImageUrl: "",
         description: "Placeholder layout demonstrating how a published Malayalam course with structured modules will appear from Firestore.",
         language: "Malayalam",
         fee: null,
@@ -435,7 +434,6 @@
         courseId: "DEMO_CRS_02",
         title: "Sample Course Template B (Placeholder)",
         titleMl: "രണ്ടാമത്തെ മാതൃകാ കോഴ്‌സ് (ഡെമോ)",
-        introImageUrl: "",
         description: "Demonstrates optional metadata display when fee and scholarship fields are configured in Firestore.",
         language: "Malayalam",
         fee: 500,
@@ -446,7 +444,6 @@
         courseId: "DEMO_CRS_03",
         title: "Sample Course Template C (Placeholder)",
         titleMl: "മൂന്നാമത്തെ മാതൃകാ കോഴ്‌സ് (ഡെമോ)",
-        introImageUrl: "",
         description: "Demonstrates a course card where scholarship support is not enabled and fee details are configured.",
         language: "Malayalam",
         fee: 350,
@@ -498,24 +495,30 @@
       gridEl.innerHTML = `
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           ${filtered.map((course) => {
-            const hasPhoto = Boolean(course.introImageUrl && String(course.introImageUrl).trim());
+            const hasImage = Boolean(course.imageUrl && course.imageUrl.trim());
             return `
             <article class="bg-white rounded-2xl border border-[#E5E1D8] overflow-hidden shadow-soft hover:shadow-cardHover transition-all flex flex-col">
-              <div class="h-36 bg-gradient-to-br from-emeraldRich via-emeraldDeep to-emeraldDark p-5 flex flex-col justify-between relative overflow-hidden">
-                ${hasPhoto ? `
-                  <img src="${course.introImageUrl}" alt="${course.title}" class="absolute inset-0 w-full h-full object-cover" loading="lazy" />
-                  <div class="absolute inset-0 bg-gradient-to-t from-emeraldDark/90 via-emeraldDark/45 to-emeraldDark/30"></div>
+              <div class="${hasImage ? "h-44 bg-emeraldDark" : "h-36 bg-gradient-to-br from-emeraldRich via-emeraldDeep to-emeraldDark"} p-5 flex flex-col justify-between relative overflow-hidden">
+                ${hasImage ? `
+                  <img
+                    src="${course.imageUrl}"
+                    alt="${course.title || "Course cover"}"
+                    class="absolute inset-0 w-full h-full object-cover"
+                    loading="lazy"
+                    onerror="this.style.display='none'"
+                  />
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/35 pointer-events-none"></div>
                 ` : ""}
                 <div class="relative z-10 flex items-center justify-between gap-2">
-                  <span class="px-3 py-1 rounded-full bg-white/15 backdrop-blur-xs text-white text-xs font-medium">
+                  <span class="px-3 py-1 rounded-full ${hasImage ? "bg-black/45 backdrop-blur-xs" : "bg-white/15 backdrop-blur-xs"} text-white text-xs font-medium">
                     ${course.language || "Malayalam"}
                   </span>
                   ${demoMode
                     ? `<span class="px-2.5 py-0.5 rounded-full bg-goldBright text-charcoal text-[10px] font-bold uppercase tracking-wide">Demo</span>`
-                    : `<span class="px-2.5 py-0.5 rounded-full bg-[#E8F5EE] text-emeraldDeep text-[11px] font-semibold">Published</span>`
+                    : `<span class="px-2.5 py-0.5 rounded-full bg-[#E8F5EE] text-emeraldDeep text-[11px] font-semibold shadow-xs">Published</span>`
                   }
                 </div>
-                <p class="relative z-10 font-ml text-sm sm:text-base text-white/95 font-semibold line-clamp-1">
+                <p class="relative z-10 font-ml text-sm sm:text-base text-white font-semibold line-clamp-1 drop-shadow-xs">
                   ${course.titleMl || ""}
                 </p>
               </div>
