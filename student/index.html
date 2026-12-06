@@ -4,86 +4,180 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Student Dashboard — Islamic Learning Academy</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23145A40'/%3E%3Crect x='18' y='18' width='28' height='28' fill='none' stroke='%23D6A641' stroke-width='3'/%3E%3Crect x='18' y='18' width='28' height='28' transform='rotate(45 32 32)' fill='none' stroke='%23D6A641' stroke-width='3'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230F4C36'/%3E%3Cstop offset='100%25' stop-color='%2308291D'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Crect x='18' y='18' width='28' height='28' fill='none' stroke='%23E2B14C' stroke-width='3'/%3E%3Crect x='18' y='18' width='28' height='28' transform='rotate(45 32 32)' fill='none' stroke='%23E2B14C' stroke-width='3'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            emeraldDeep: '#145A40',
-            forestGreen: '#1B5E20',
-            ivoryWarm: '#FAF9F6',
-            goldMuted: '#D6A641',
-            charcoal: '#292929',
+            emeraldDeep: '#0F4C36',
+            emeraldRich: '#146146',
+            emeraldDark: '#07271B',
+            forestGreen: '#195E3E',
+            ivoryWarm: '#FBF9F5',
+            ivorySoft: '#F4F1EA',
+            goldMuted: '#D6A33E',
+            goldBright: '#E8BD62',
+            charcoal: '#1C2421',
+            slateMuted: '#53605B',
           },
           fontFamily: {
             sans: ['Inter', 'system-ui', 'sans-serif'],
             display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
             malayalam: ['Noto Sans Malayalam', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 4px 18px -2px rgba(15, 76, 54, 0.06)',
+            card: '0 10px 28px -6px rgba(15, 76, 54, 0.08), 0 4px 10px -3px rgba(15, 76, 54, 0.03)',
+            nav: '0 -4px 20px -4px rgba(15, 76, 54, 0.08)',
           }
         }
       }
     };
   </script>
   <style>
-    body { background-color: #FAF9F6; color: #292929; font-family: 'Inter', system-ui, sans-serif; }
-    h1, h2, h3 { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
-    .font-ml { font-family: 'Noto Sans Malayalam', 'Inter', sans-serif; }
+    body {
+      background-color: #FBF9F5;
+      color: #1C2421;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+    h1, h2, h3 {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+    .font-ml {
+      font-family: 'Noto Sans Malayalam', 'Inter', sans-serif;
+    }
+    .btn-emerald-gradient {
+      background: linear-gradient(135deg, #146146 0%, #0F4C36 60%, #0A3827 100%);
+      transition: all 0.2s ease;
+    }
+    .btn-emerald-gradient:hover {
+      background: linear-gradient(135deg, #187252 0%, #12583F 60%, #0C422E 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px -4px rgba(15, 76, 54, 0.3);
+    }
+    .nav-pill-active {
+      background: linear-gradient(135deg, rgba(20, 97, 70, 0.14) 0%, rgba(15, 76, 54, 0.08) 100%);
+      color: #0F4C36;
+    }
+    .safe-bottom {
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
   </style>
 </head>
-<body class="antialiased min-h-screen flex flex-col">
+<body class="antialiased min-h-screen flex flex-col pb-20 md:pb-0">
 
-  <!-- Top Student Navigation -->
-  <header class="sticky top-0 z-40 bg-white border-b border-[#E4E2DA]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <a href="../index.html" class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-emeraldDeep flex items-center justify-center text-goldMuted">
-          <svg class="w-5 h-5" viewBox="0 0 32 32" fill="none">
+  <!-- Top Student Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E5E1D8] shadow-[0_2px_12px_rgba(15,76,54,0.03)]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-15 flex items-center justify-between gap-3">
+      <a href="../index.html" class="flex items-center gap-2.5 group shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emeraldRich via-emeraldDeep to-emeraldDark flex items-center justify-center text-goldBright shadow-xs ring-1 ring-goldMuted/25">
+          <svg class="w-5 h-5" viewBox="0 0 32 32" fill="none" aria-hidden="true">
             <rect x="7" y="7" width="18" height="18" stroke="currentColor" stroke-width="1.8" />
             <rect x="7" y="7" width="18" height="18" transform="rotate(45 16 16)" stroke="currentColor" stroke-width="1.8" />
           </svg>
         </div>
-        <div>
-          <span data-brand-name class="font-display font-bold text-sm sm:text-base text-charcoal block leading-tight">Islamic Learning Academy</span>
-          <span class="text-[11px] font-semibold text-emeraldDeep uppercase tracking-wider">Student Portal</span>
+        <div class="leading-tight">
+          <span data-brand-name class="font-display font-bold text-sm text-charcoal block tracking-tight">Islamic Learning Academy</span>
+          <span class="text-[10px] font-bold text-emeraldDeep uppercase tracking-wider">Student Portal</span>
         </div>
       </a>
 
-      <nav class="hidden md:flex items-center gap-6" aria-label="Student Navigation">
-        <a href="./index.html" class="text-sm font-semibold text-emeraldDeep">Dashboard</a>
-        <a href="./applications.html" class="text-sm font-medium text-charcoal hover:text-emeraldDeep">Applications &amp; Fees</a>
-        <a href="./certificates.html" class="text-sm font-medium text-charcoal hover:text-emeraldDeep">Certificates</a>
-        <a href="./profile.html" class="text-sm font-medium text-charcoal hover:text-emeraldDeep">Profile</a>
-        <a href="../courses/index.html" class="text-sm font-medium text-charcoal hover:text-emeraldDeep">Browse Courses</a>
+      <!-- Desktop 5-Item Navigation -->
+      <nav class="hidden md:flex items-center gap-1.5" aria-label="Student Navigation">
+        <a href="./index.html" class="nav-pill-active px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M11.47 3.84a.75.75 0 011.06 0l8.69 8.69a.75.75 0 101.06-1.06l-8.689-8.69a2.25 2.25 0 00-3.182 0l-8.69 8.69a.75.75 0 001.061 1.06l8.69-8.69z" />
+            <path d="M12 5.432l8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 01-.75-.75v-4.5a.75.75 0 00-.75-.75h-3a.75.75 0 00-.75.75V21a.75.75 0 01-.75.75H5.625a1.875 1.875 0 01-1.875-1.875v-6.198a2.29 2.29 0 00.091-.086L12 5.43z" />
+          </svg>
+          <span>Home</span>
+        </a>
+        <a href="../courses/index.html" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slateMuted hover:text-emeraldDeep hover:bg-ivoryWarm flex items-center gap-1.5 transition-all">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+          </svg>
+          <span>Courses</span>
+        </a>
+        <a href="./applications.html" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slateMuted hover:text-emeraldDeep hover:bg-ivoryWarm flex items-center gap-1.5 transition-all">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25z" />
+          </svg>
+          <span>Apply</span>
+        </a>
+        <a href="./certificates.html" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slateMuted hover:text-emeraldDeep hover:bg-ivoryWarm flex items-center gap-1.5 transition-all">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 01-.982-3.172M9.497 14.25a7.454 7.454 0 00.981-3.172M5.25 4.236c-.982.143-1.954.317-2.916.52A6.003 6.003 0 007.73 9.728M5.25 4.236V4.5c0 2.108.966 3.99 2.48 5.228M5.25 4.236V2.721C7.456 2.41 9.71 2.25 12 2.25c2.291 0 4.545.16 6.75.47v1.516M7.73 9.728a6.726 6.726 0 002.748 1.35m8.272-6.842V4.5c0 2.108-.966 3.99-2.48 5.228m2.48-5.492a46.32 46.32 0 012.916.52 6.003 6.003 0 01-5.395 4.972m0 0a6.726 6.726 0 01-2.749 1.35m0 0a6.772 6.772 0 01-3.044 0" />
+          </svg>
+          <span>Awards</span>
+        </a>
+        <a href="./profile.html" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slateMuted hover:text-emeraldDeep hover:bg-ivoryWarm flex items-center gap-1.5 transition-all">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+          </svg>
+          <span>Profile</span>
+        </a>
       </nav>
 
-      <div class="flex items-center gap-3">
-        <button id="logout-btn" type="button" class="px-3.5 py-2 rounded-xl border border-[#D4D1C7] hover:bg-ivoryWarm text-xs sm:text-sm font-semibold text-charcoal">
-          Logout
-        </button>
-      </div>
-    </div>
-
-    <!-- Mobile Sub-Nav -->
-    <div class="md:hidden border-t border-[#ECEAE3] bg-ivoryWarm px-4 py-2 flex items-center gap-4 overflow-x-auto text-xs font-semibold">
-      <a href="./index.html" class="text-emeraldDeep whitespace-nowrap">Dashboard</a>
-      <a href="./applications.html" class="text-[#4A4F4D] whitespace-nowrap">Applications</a>
-      <a href="./certificates.html" class="text-[#4A4F4D] whitespace-nowrap">Certificates</a>
-      <a href="./profile.html" class="text-[#4A4F4D] whitespace-nowrap">Profile</a>
-      <a href="../courses/index.html" class="text-[#4A4F4D] whitespace-nowrap">Catalogue</a>
+      <button id="logout-btn" type="button" class="px-3 py-1.5 rounded-xl border border-[#D8D3C8] hover:bg-ivoryWarm text-xs font-semibold text-charcoal transition-colors shrink-0">
+        Logout
+      </button>
     </div>
   </header>
 
-  <main id="dashboard-root" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
-    <div class="p-8 rounded-2xl bg-white border border-[#E4E2DA] animate-pulse space-y-4">
-      <div class="h-6 w-48 bg-[#E4E2DA] rounded"></div>
-      <div class="h-4 w-72 bg-[#E4E2DA]/70 rounded"></div>
+  <main id="dashboard-root" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <div class="p-6 rounded-2xl bg-white border border-[#E5E1D8] animate-pulse space-y-3 shadow-soft">
+      <div class="h-5 w-44 bg-[#E5E1D8] rounded"></div>
+      <div class="h-4 w-64 bg-[#E5E1D8]/70 rounded"></div>
     </div>
   </main>
+
+  <!-- Reference-Style 5-Icon Mobile Bottom Navigation Bar -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/98 backdrop-blur-md border-t border-[#E5E1D8] shadow-nav safe-bottom" aria-label="Mobile Bottom Navigation">
+    <div class="grid grid-cols-5 items-center h-16 px-1">
+      <a href="./index.html" class="flex flex-col items-center justify-center gap-0.5 py-1 text-emeraldDeep">
+        <span class="nav-pill-active px-3.5 py-1 rounded-full flex items-center justify-center">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M11.47 3.84a.75.75 0 011.06 0l8.69 8.69a.75.75 0 101.06-1.06l-8.689-8.69a2.25 2.25 0 00-3.182 0l-8.69 8.69a.75.75 0 001.061 1.06l8.69-8.69z" />
+            <path d="M12 5.432l8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 01-.75-.75v-4.5a.75.75 0 00-.75-.75h-3a.75.75 0 00-.75.75V21a.75.75 0 01-.75.75H5.625a1.875 1.875 0 01-1.875-1.875v-6.198a2.29 2.29 0 00.091-.086L12 5.43z" />
+          </svg>
+        </span>
+        <span class="text-[11px] font-bold leading-tight">Home</span>
+      </a>
+
+      <a href="../courses/index.html" class="flex flex-col items-center justify-center gap-1 py-1 text-slateMuted hover:text-emeraldDeep transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+        </svg>
+        <span class="text-[11px] font-medium leading-tight">Courses</span>
+      </a>
+
+      <a href="./applications.html" class="flex flex-col items-center justify-center gap-1 py-1 text-slateMuted hover:text-emeraldDeep transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25z" />
+        </svg>
+        <span class="text-[11px] font-medium leading-tight">Apply</span>
+      </a>
+
+      <a href="./certificates.html" class="flex flex-col items-center justify-center gap-1 py-1 text-slateMuted hover:text-emeraldDeep transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 01-.982-3.172M9.497 14.25a7.454 7.454 0 00.981-3.172M5.25 4.236c-.982.143-1.954.317-2.916.52A6.003 6.003 0 007.73 9.728M5.25 4.236V4.5c0 2.108.966 3.99 2.48 5.228M5.25 4.236V2.721C7.456 2.41 9.71 2.25 12 2.25c2.291 0 4.545.16 6.75.47v1.516M7.73 9.728a6.726 6.726 0 002.748 1.35m8.272-6.842V4.5c0 2.108-.966 3.99-2.48 5.228m2.48-5.492a46.32 46.32 0 012.916.52 6.003 6.003 0 01-5.395 4.972m0 0a6.726 6.726 0 01-2.749 1.35m0 0a6.772 6.772 0 01-3.044 0" />
+        </svg>
+        <span class="text-[11px] font-medium leading-tight">Awards</span>
+      </a>
+
+      <a href="./profile.html" class="flex flex-col items-center justify-center gap-1 py-1 text-slateMuted hover:text-emeraldDeep transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+        </svg>
+        <span class="text-[11px] font-medium leading-tight">Profile</span>
+      </a>
+    </div>
+  </nav>
 
   <script type="module">
     import { SITE_SETTINGS } from "../assets/js/firebase-config.js";
@@ -105,15 +199,15 @@
     function badgeForStatus(status) {
       const s = String(status || "").toLowerCase();
       if (["active", "approved", "completed"].includes(s)) {
-        return `<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#D1E7DD] text-[#0F5132] capitalize">${s.replace(/_/g, " ")}</span>`;
+        return `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#D1E7DD] text-[#0F5132] capitalize">${s.replace(/_/g, " ")}</span>`;
       }
       if (["more_info_required", "awaiting_approval"].includes(s)) {
-        return `<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#FFF3CD] text-[#664D03] capitalize">${s.replace(/_/g, " ")}</span>`;
+        return `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#FFF3CD] text-[#664D03] capitalize">${s.replace(/_/g, " ")}</span>`;
       }
       if (["rejected", "suspended", "revoked", "disabled"].includes(s)) {
-        return `<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F8D7DA] text-[#842029] capitalize">${s.replace(/_/g, " ")}</span>`;
+        return `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#F8D7DA] text-[#842029] capitalize">${s.replace(/_/g, " ")}</span>`;
       }
-      return `<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#CFE2FF] text-[#084298] capitalize">${s.replace(/_/g, " ") || "pending"}</span>`;
+      return `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#CFE2FF] text-[#084298] capitalize">${s.replace(/_/g, " ") || "pending"}</span>`;
     }
 
     observeAuthState(async (user) => {
@@ -124,14 +218,14 @@
 
       if (!user.emailVerified) {
         root.innerHTML = `
-          <div class="max-w-lg mx-auto bg-white rounded-2xl border border-[#E4E2DA] p-8 text-center space-y-4">
+          <div class="max-w-md mx-auto bg-white rounded-2xl border border-[#E5E1D8] p-6 text-center space-y-3 shadow-soft">
             <span class="inline-block px-3 py-1 rounded-full bg-[#FFF3CD] text-[#664D03] text-xs font-bold">Email Verification Required</span>
-            <h1 class="text-xl font-bold text-charcoal">Please Verify Your Email Address</h1>
-            <p class="text-sm text-[#4A4F4D]">
+            <h1 class="text-lg font-bold text-charcoal">Please Verify Your Email Address</h1>
+            <p class="text-xs sm:text-sm text-slateMuted">
               We sent a verification link to <strong>${user.email}</strong>. Verify your email to access your student dashboard and apply for courses.
             </p>
             <div class="pt-2">
-              <a href="../auth/login.html" class="inline-block px-5 py-2.5 rounded-xl bg-emeraldDeep text-white text-sm font-semibold">
+              <a href="../auth/login.html" class="btn-emerald-gradient inline-block px-5 py-2.5 rounded-xl text-white text-xs sm:text-sm font-semibold">
                 Go to Verification &amp; Login Page
               </a>
             </div>
@@ -156,44 +250,44 @@
 
         const enrolledCardsHtml = activeEnrollments.length === 0
           ? `
-            <div class="bg-white rounded-2xl border border-[#E4E2DA] p-8 text-center space-y-3">
+            <div class="bg-white rounded-2xl border border-[#E5E1D8] p-6 sm:p-7 text-center space-y-2.5 shadow-soft">
               <h3 class="text-base font-bold text-charcoal">No Active Course Enrollments Yet</h3>
-              <p class="text-sm text-[#4A4F4D] max-w-md mx-auto">
+              <p class="text-xs sm:text-sm text-slateMuted max-w-md mx-auto">
                 Browse our published courses and submit a payment reference or scholarship application. Courses unlock here once approved by an administrator.
               </p>
-              <div class="pt-2 flex flex-wrap justify-center gap-3">
-                <a href="../courses/index.html" class="px-5 py-2.5 rounded-xl bg-emeraldDeep hover:bg-forestGreen text-white text-sm font-semibold">
+              <div class="pt-2 flex flex-wrap justify-center gap-2.5">
+                <a href="../courses/index.html" class="btn-emerald-gradient px-4 py-2 rounded-xl text-white text-xs font-semibold">
                   Explore Courses
                 </a>
-                <a href="./applications.html" class="px-5 py-2.5 rounded-xl border border-[#D4D1C7] hover:bg-ivoryWarm text-charcoal text-sm font-semibold">
+                <a href="./applications.html" class="px-4 py-2 rounded-xl border border-[#D8D3C8] hover:bg-ivoryWarm text-charcoal text-xs font-semibold">
                   Check My Applications
                 </a>
               </div>
             </div>
           `
           : `
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               ${activeEnrollments.map((enr) => {
                 const course = courseMap.get(enr.courseId) || { title: enr.courseId, language: "Malayalam" };
                 const completedCount = progressList.filter((p) => p.courseId === enr.courseId && p.completed).length;
                 return `
-                  <article class="bg-white rounded-2xl border border-[#E4E2DA] overflow-hidden shadow-xs flex flex-col">
-                    <div class="bg-gradient-to-br from-emeraldDeep to-[#0E432F] p-5 text-white">
+                  <article class="bg-white rounded-2xl border border-[#E5E1D8] overflow-hidden shadow-soft hover:shadow-card transition-all flex flex-col">
+                    <div class="bg-gradient-to-br from-emeraldRich via-emeraldDeep to-emeraldDark p-4 text-white">
                       <div class="flex items-center justify-between gap-2">
-                        <span class="text-xs px-2.5 py-0.5 rounded-full bg-white/15">${course.language || "Malayalam"}</span>
+                        <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-white/15">${course.language || "Malayalam"}</span>
                         ${badgeForStatus(enr.status)}
                       </div>
-                      <h3 class="mt-3 text-base font-bold leading-snug">${course.title}</h3>
-                      ${course.titleMl ? `<p class="font-ml text-xs text-white/85 mt-1">${course.titleMl}</p>` : ""}
+                      <h3 class="mt-2.5 text-sm sm:text-base font-bold leading-snug">${course.title}</h3>
+                      ${course.titleMl ? `<p class="font-ml text-xs text-white/85 mt-0.5">${course.titleMl}</p>` : ""}
                     </div>
-                    <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
-                      <div class="text-xs text-[#4A4F4D] flex items-center justify-between">
+                    <div class="p-4 flex-1 flex flex-col justify-between space-y-3.5">
+                      <div class="text-xs text-slateMuted flex items-center justify-between">
                         <span>Lessons Completed:</span>
                         <span class="font-bold text-charcoal">${completedCount}</span>
                       </div>
                       <a
                         href="./learn.html?course=${encodeURIComponent(enr.courseId)}"
-                        class="block text-center w-full py-2.5 px-4 rounded-xl bg-emeraldDeep hover:bg-forestGreen text-white text-sm font-semibold transition-colors"
+                        class="btn-emerald-gradient block text-center w-full py-2 px-4 rounded-xl text-white text-xs sm:text-sm font-semibold"
                       >
                         Open Course Player
                       </a>
@@ -205,16 +299,16 @@
           `;
 
         const recentAppsHtml = applications.length === 0
-          ? `<p class="text-sm text-[#5A605D]">No applications submitted yet.</p>`
+          ? `<p class="text-xs sm:text-sm text-slateMuted">No applications submitted yet.</p>`
           : `
-            <div class="divide-y divide-[#ECEAE3]">
+            <div class="divide-y divide-[#ECE8DF]">
               ${applications.slice(0, 5).map((app) => {
                 const course = courseMap.get(app.courseId);
                 return `
-                  <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
-                      <p class="text-sm font-semibold text-charcoal">${course ? course.title : app.courseId}</p>
-                      <p class="text-xs text-[#5A605D] capitalize">Track: ${app.applicationType}</p>
+                      <p class="text-xs sm:text-sm font-semibold text-charcoal">${course ? course.title : app.courseId}</p>
+                      <p class="text-[11px] text-slateMuted capitalize">Track: ${app.applicationType}</p>
                     </div>
                     <div class="flex items-center gap-3">
                       ${badgeForStatus(app.status)}
@@ -227,78 +321,79 @@
           `;
 
         const announcementsHtml = announcements.length === 0
-          ? `<p class="text-sm text-[#5A605D]">No new announcements at this time.</p>`
+          ? `<p class="text-xs sm:text-sm text-slateMuted">No new announcements at this time.</p>`
           : `
-            <div class="space-y-3">
+            <div class="space-y-2.5">
               ${announcements.slice(0, 3).map((ann) => `
-                <div class="p-4 rounded-xl bg-ivoryWarm border border-[#E4E2DA]">
-                  <h4 class="text-sm font-bold text-charcoal">${ann.title}</h4>
-                  <p class="mt-1 text-xs text-[#4A4F4D] leading-relaxed">${ann.body}</p>
+                <div class="p-3.5 rounded-xl bg-ivoryWarm border border-[#E5E1D8]">
+                  <h4 class="text-xs sm:text-sm font-bold text-charcoal">${ann.title}</h4>
+                  <p class="mt-1 text-xs text-slateMuted leading-relaxed">${ann.body}</p>
                 </div>
               `).join("")}
             </div>
           `;
 
         root.innerHTML = `
-          <div class="space-y-8">
+          <div class="space-y-6">
             <!-- Welcome Header -->
-            <div class="bg-white rounded-2xl border border-[#E4E2DA] p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="bg-white rounded-2xl border border-[#E5E1D8] p-5 sm:p-6 shadow-soft flex flex-col md:flex-row md:items-center justify-between gap-4 relative overflow-hidden">
+              <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emeraldDeep via-goldMuted to-emeraldRich"></div>
               <div>
-                <span class="text-xs font-bold uppercase tracking-wider text-emeraldDeep">Student Dashboard</span>
-                <h1 class="mt-1 text-2xl sm:text-3xl font-bold text-charcoal">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-emeraldDeep">Student Dashboard</span>
+                <h1 class="mt-0.5 text-xl sm:text-2xl font-extrabold text-charcoal">
                   Welcome, ${profile?.fullName || user.displayName || "Student"}
                 </h1>
-                <p class="mt-1 text-sm text-[#4A4F4D]">
-                  ${user.email} • Preferred Lesson Language: <strong>${profile?.preferredLanguage || "Malayalam"}</strong>
+                <p class="mt-1 text-xs text-slateMuted">
+                  ${user.email} • Preferred Language: <strong class="text-charcoal">${profile?.preferredLanguage || "Malayalam"}</strong>
                 </p>
               </div>
-              <div class="flex flex-wrap gap-3">
-                <a href="./applications.html" class="px-4 py-2.5 rounded-xl bg-emeraldDeep hover:bg-forestGreen text-white text-sm font-semibold">
+              <div class="flex flex-wrap gap-2.5">
+                <a href="./applications.html" class="btn-emerald-gradient px-4 py-2 rounded-xl text-white text-xs font-semibold">
                   Apply for a Course
                 </a>
-                <a href="./profile.html" class="px-4 py-2.5 rounded-xl border border-[#D4D1C7] hover:bg-ivoryWarm text-charcoal text-sm font-semibold">
+                <a href="./profile.html" class="px-4 py-2 rounded-xl border border-[#D8D3C8] hover:bg-ivoryWarm text-charcoal text-xs font-semibold transition-colors">
                   Account Settings
                 </a>
               </div>
             </div>
 
             <!-- Summary Metrics -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
-              <div class="bg-white rounded-2xl border border-[#E4E2DA] p-5">
-                <span class="text-xs font-semibold text-[#5A605D] uppercase">Active Enrollments</span>
-                <p class="mt-2 text-2xl font-bold text-emeraldDeep">${activeEnrollments.length}</p>
+            <div class="grid grid-cols-3 gap-3 sm:gap-5">
+              <div class="bg-white rounded-2xl border border-[#E5E1D8] p-4 sm:p-5 shadow-soft">
+                <span class="text-[10px] sm:text-xs font-bold text-slateMuted uppercase tracking-wide block truncate">Active Courses</span>
+                <p class="mt-1.5 text-xl sm:text-2xl font-extrabold text-emeraldDeep">${activeEnrollments.length}</p>
               </div>
-              <div class="bg-white rounded-2xl border border-[#E4E2DA] p-5">
-                <span class="text-xs font-semibold text-[#5A605D] uppercase">Pending Applications</span>
-                <p class="mt-2 text-2xl font-bold text-charcoal">${pendingApps.length}</p>
+              <div class="bg-white rounded-2xl border border-[#E5E1D8] p-4 sm:p-5 shadow-soft">
+                <span class="text-[10px] sm:text-xs font-bold text-slateMuted uppercase tracking-wide block truncate">Pending Apps</span>
+                <p class="mt-1.5 text-xl sm:text-2xl font-extrabold text-charcoal">${pendingApps.length}</p>
               </div>
-              <div class="bg-white rounded-2xl border border-[#E4E2DA] p-5">
-                <span class="text-xs font-semibold text-[#5A605D] uppercase">Completed Lessons</span>
-                <p class="mt-2 text-2xl font-bold text-charcoal">${progressList.filter((p) => p.completed).length}</p>
+              <div class="bg-white rounded-2xl border border-[#E5E1D8] p-4 sm:p-5 shadow-soft">
+                <span class="text-[10px] sm:text-xs font-bold text-slateMuted uppercase tracking-wide block truncate">Completed</span>
+                <p class="mt-1.5 text-xl sm:text-2xl font-extrabold text-charcoal">${progressList.filter((p) => p.completed).length}</p>
               </div>
             </div>
 
             <!-- My Enrolled Courses -->
-            <section class="space-y-4">
+            <section class="space-y-3.5">
               <div class="flex items-center justify-between">
-                <h2 class="text-xl font-bold text-charcoal">My Enrolled Courses</h2>
+                <h2 class="text-base sm:text-lg font-bold text-charcoal">My Enrolled Courses</h2>
                 <a href="../courses/index.html" class="text-xs font-semibold text-emeraldDeep hover:underline">Browse Catalogue</a>
               </div>
               ${enrolledCardsHtml}
             </section>
 
             <!-- Applications & Announcements -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-              <section class="lg:col-span-7 bg-white rounded-2xl border border-[#E4E2DA] p-6 space-y-4">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+              <section class="lg:col-span-7 bg-white rounded-2xl border border-[#E5E1D8] p-5 sm:p-6 shadow-soft space-y-3">
                 <div class="flex items-center justify-between">
-                  <h2 class="text-lg font-bold text-charcoal">Recent Applications</h2>
+                  <h2 class="text-sm sm:text-base font-bold text-charcoal">Recent Applications</h2>
                   <a href="./applications.html" class="text-xs font-semibold text-emeraldDeep hover:underline">View All</a>
                 </div>
                 ${recentAppsHtml}
               </section>
 
-              <section class="lg:col-span-5 bg-white rounded-2xl border border-[#E4E2DA] p-6 space-y-4">
-                <h2 class="text-lg font-bold text-charcoal">Academy Announcements</h2>
+              <section class="lg:col-span-5 bg-white rounded-2xl border border-[#E5E1D8] p-5 sm:p-6 shadow-soft space-y-3">
+                <h2 class="text-sm sm:text-base font-bold text-charcoal">Academy Announcements</h2>
                 ${announcementsHtml}
               </section>
             </div>
@@ -307,7 +402,7 @@
       } catch (err) {
         console.error("Dashboard load error:", err);
         root.innerHTML = `
-          <div class="p-6 rounded-2xl bg-[#FDF4F4] border border-[#E5B8B8] text-sm text-[#7A2020]">
+          <div class="p-5 rounded-2xl bg-[#FDF4F4] border border-[#E5B8B8] text-xs sm:text-sm text-[#7A2020]">
             <strong>Unable to load dashboard data:</strong> ${err.message || "Please check Firestore Security Rules."}
           </div>
         `;
