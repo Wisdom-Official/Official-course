@@ -4,60 +4,134 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Course Player — Islamic Learning Academy</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23145A40'/%3E%3Crect x='18' y='18' width='28' height='28' fill='none' stroke='%23D6A641' stroke-width='3'/%3E%3Crect x='18' y='18' width='28' height='28' transform='rotate(45 32 32)' fill='none' stroke='%23D6A641' stroke-width='3'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230F4C36'/%3E%3Cstop offset='100%25' stop-color='%2308291D'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Crect x='18' y='18' width='28' height='28' fill='none' stroke='%23E2B14C' stroke-width='3'/%3E%3Crect x='18' y='18' width='28' height='28' transform='rotate(45 32 32)' fill='none' stroke='%23E2B14C' stroke-width='3'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            emeraldDeep: '#145A40',
-            forestGreen: '#1B5E20',
-            ivoryWarm: '#FAF9F6',
-            goldMuted: '#D6A641',
-            charcoal: '#292929',
+            emeraldDeep: '#0F4C36',
+            emeraldRich: '#146146',
+            emeraldDark: '#07271B',
+            forestGreen: '#195E3E',
+            ivoryWarm: '#FBF9F5',
+            ivorySoft: '#F4F1EA',
+            goldMuted: '#D6A33E',
+            goldBright: '#E8BD62',
+            charcoal: '#1C2421',
+            slateMuted: '#53605B',
           },
           fontFamily: {
             sans: ['Inter', 'system-ui', 'sans-serif'],
             display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
             malayalam: ['Noto Sans Malayalam', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 4px 18px -2px rgba(15, 76, 54, 0.06)',
+            nav: '0 -4px 20px -4px rgba(15, 76, 54, 0.08)',
           }
         }
       }
     };
   </script>
   <style>
-    body { background-color: #FAF9F6; color: #292929; font-family: 'Inter', system-ui, sans-serif; }
-    h1, h2, h3 { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
-    .font-ml { font-family: 'Noto Sans Malayalam', 'Inter', sans-serif; }
+    body {
+      background-color: #FBF9F5;
+      color: #1C2421;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+    h1, h2, h3 {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+    .font-ml {
+      font-family: 'Noto Sans Malayalam', 'Inter', sans-serif;
+    }
+    .btn-emerald-gradient {
+      background: linear-gradient(135deg, #146146 0%, #0F4C36 60%, #0A3827 100%);
+      transition: all 0.2s ease;
+    }
+    .btn-emerald-gradient:hover {
+      background: linear-gradient(135deg, #187252 0%, #12583F 60%, #0C422E 100%);
+    }
+    .nav-pill-active {
+      background: linear-gradient(135deg, rgba(20, 97, 70, 0.14) 0%, rgba(15, 76, 54, 0.08) 100%);
+      color: #0F4C36;
+    }
+    .safe-bottom {
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
   </style>
 </head>
-<body class="antialiased min-h-screen flex flex-col">
+<body class="antialiased min-h-screen flex flex-col pb-20 md:pb-0">
 
-  <!-- Top Bar -->
-  <header class="sticky top-0 z-40 bg-white border-b border-[#E4E2DA]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-3 min-w-0">
-        <a href="./index.html" class="px-3 py-1.5 rounded-xl border border-[#D4D1C7] hover:bg-ivoryWarm text-xs font-semibold text-charcoal shrink-0">
+  <!-- Top Player Bar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E5E1D8] shadow-[0_2px_12px_rgba(15,76,54,0.03)]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-15 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <a href="./index.html" class="px-3 py-1.5 rounded-xl border border-[#D8D3C8] hover:bg-ivoryWarm text-xs font-semibold text-charcoal shrink-0 transition-colors">
           &larr; Dashboard
         </a>
-        <h1 id="header-course-title" class="text-sm sm:text-base font-bold text-charcoal truncate">Loading Course...</h1>
+        <h1 id="header-course-title" class="text-xs sm:text-sm font-bold text-charcoal truncate">Loading Course...</h1>
       </div>
-      <div id="progress-pill" class="text-xs font-semibold px-3 py-1 rounded-full bg-emeraldDeep/10 text-emeraldDeep shrink-0">
+      <div id="progress-pill" class="text-[11px] font-bold px-3 py-1 rounded-full bg-emeraldDeep/10 text-emeraldDeep shrink-0">
         0% Completed
       </div>
     </div>
   </header>
 
-  <main id="player-root" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-    <div class="p-8 rounded-2xl bg-white border border-[#E4E2DA] animate-pulse space-y-4">
-      <div class="h-64 bg-[#E4E2DA]/70 rounded-xl"></div>
-      <div class="h-6 w-1/2 bg-[#E4E2DA] rounded"></div>
+  <main id="player-root" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-7">
+    <div class="p-6 rounded-2xl bg-white border border-[#E5E1D8] animate-pulse space-y-4 shadow-soft">
+      <div class="h-56 bg-[#E5E1D8]/70 rounded-xl"></div>
+      <div class="h-5 w-1/2 bg-[#E5E1D8] rounded"></div>
     </div>
   </main>
+
+  <!-- Reference-Style 5-Icon Mobile Bottom Navigation Bar -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/98 backdrop-blur-md border-t border-[#E5E1D8] shadow-nav safe-bottom" aria-label="Mobile Bottom Navigation">
+    <div class="grid grid-cols-5 items-center h-16 px-1">
+      <a href="./index.html" class="flex flex-col items-center justify-center gap-1 py-1 text-slateMuted hover:text-emeraldDeep transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+        </svg>
+        <span class="text-[11px] font-medium leading-tight">Home</span>
+      </a>
+
+      <a href="../courses/index.html" class="flex flex-col items-center justify-center gap-0.5 py-1 text-emeraldDeep">
+        <span class="nav-pill-active px-3.5 py-1 rounded-full flex items-center justify-center">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M11.25 4.533A9.707 9.707 0 006 3a9.735 9.735 0 00-3.25.555.75.75 0 00-.5.707v14.25a.75.75 0 001 .707A8.237 8.237 0 016 18.75c1.995 0 3.823.707 5.25 1.886V4.533zM12.75 20.636A8.214 8.214 0 0118 18.75c.966 0 1.89.166 2.75.47a.75.75 0 001-.708V4.262a.75.75 0 00-.5-.707A9.735 9.735 0 0018 3a9.707 9.707 0 00-5.25 1.533v16.103z" />
+          </svg>
+        </span>
+        <span class="text-[11px] font-bold leading-tight">Courses</span>
+      </a>
+
+      <a href="./applications.html" class="flex flex-col items-center justify-center gap-1 py-1 text-slateMuted hover:text-emeraldDeep transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25z" />
+        </svg>
+        <span class="text-[11px] font-medium leading-tight">Apply</span>
+      </a>
+
+      <a href="./certificates.html" class="flex flex-col items-center justify-center gap-1 py-1 text-slateMuted hover:text-emeraldDeep transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 01-.982-3.172M9.497 14.25a7.454 7.454 0 00.981-3.172M5.25 4.236c-.982.143-1.954.317-2.916.52A6.003 6.003 0 007.73 9.728M5.25 4.236V4.5c0 2.108.966 3.99 2.48 5.228M5.25 4.236V2.721C7.456 2.41 9.71 2.25 12 2.25c2.291 0 4.545.16 6.75.47v1.516M7.73 9.728a6.726 6.726 0 002.748 1.35m8.272-6.842V4.5c0 2.108-.966 3.99-2.48 5.228m2.48-5.492a46.32 46.32 0 012.916.52 6.003 6.003 0 01-5.395 4.972m0 0a6.726 6.726 0 01-2.749 1.35m0 0a6.772 6.772 0 01-3.044 0" />
+        </svg>
+        <span class="text-[11px] font-medium leading-tight">Awards</span>
+      </a>
+
+      <a href="./profile.html" class="flex flex-col items-center justify-center gap-1 py-1 text-slateMuted hover:text-emeraldDeep transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+        </svg>
+        <span class="text-[11px] font-medium leading-tight">Profile</span>
+      </a>
+    </div>
+  </nav>
 
   <script type="module">
     import {
@@ -170,11 +244,10 @@
 
         const statusBtn = document.getElementById("lesson-status-badge");
         if (statusBtn) {
-          statusBtn.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#D1E7DD] text-[#0F5132]";
+          statusBtn.className = "px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#D1E7DD] text-[#0F5132]";
           statusBtn.textContent = "✓ Lesson Completed & Submitted";
         }
 
-        // Update sidebar check icon
         const sideCheck = document.querySelector(`[data-check-lesson="${activeLesson.lessonId}"]`);
         if (sideCheck) {
           sideCheck.className = "shrink-0 mt-0.5 w-4 h-4 rounded-full flex items-center justify-center text-[10px] bg-emeraldDeep text-white";
@@ -211,7 +284,7 @@
           rel: 0,
           modestbranding: 1,
           playsinline: 1,
-          disablekb: 1 // Disables keyboard arrow fast-forwarding
+          disablekb: 1
         },
         events: {
           onReady: (event) => {
@@ -237,7 +310,6 @@
                   const state = ytPlayer.getPlayerState();
                   if (state !== YT.PlayerState.PLAYING) return;
 
-                  // 1. Enforce 1x speed continuously
                   if (ytPlayer.getPlaybackRate() !== 1) {
                     ytPlayer.setPlaybackRate(1);
                     showPlayerNotice("2x / Fast playback is disabled for this course.");
@@ -246,14 +318,12 @@
                   const current = ytPlayer.getCurrentTime();
                   const duration = ytPlayer.getDuration();
 
-                  // 2. Block forward seeking beyond watched point (allow 2.5s buffer for normal playback)
                   if (!alreadyCompleted && current > maxWatchedSeconds + 2.5) {
                     ytPlayer.seekTo(maxWatchedSeconds, true);
                     showPlayerNotice("Forward skipping is disabled. Please watch the full lesson in sequence.");
                     return;
                   }
 
-                  // 3. Advance verified watched watermark
                   if (current > maxWatchedSeconds) {
                     maxWatchedSeconds = current;
                   }
@@ -284,7 +354,7 @@
 
       if (!rawAsset) {
         return `
-          <div class="aspect-video rounded-2xl bg-[#102E23] text-white/85 flex flex-col items-center justify-center p-6 text-center">
+          <div class="aspect-video rounded-2xl bg-gradient-to-br from-emeraldRich via-emeraldDeep to-emeraldDark text-white/85 flex flex-col items-center justify-center p-6 text-center">
             <p class="text-sm font-semibold">Video Lesson Not Attached Yet</p>
             <p class="text-xs text-white/65 mt-1">Study notes or description for this lesson are shown below.</p>
           </div>
@@ -293,16 +363,16 @@
 
       if (provider === "youtube" || rawAsset.includes("youtu")) {
         return `
-          <div class="space-y-3">
-            <div class="aspect-video rounded-2xl overflow-hidden bg-black shadow-sm">
+          <div class="space-y-2.5">
+            <div class="aspect-video rounded-2xl overflow-hidden bg-black shadow-soft">
               <div id="yt-player-frame" class="w-full h-full"></div>
             </div>
-            <div class="bg-white rounded-xl border border-[#E4E2DA] p-3.5 space-y-2">
-              <div class="flex items-center justify-between text-xs text-[#4A4F4D]">
+            <div class="bg-white rounded-xl border border-[#E5E1D8] p-3 space-y-1.5 shadow-soft">
+              <div class="flex items-center justify-between text-[11px] text-slateMuted">
                 <span id="watch-progress-text" class="font-medium">1.0x Speed Locked • Forward Skip Disabled</span>
               </div>
-              <div class="w-full h-2 rounded-full bg-ivoryWarm overflow-hidden border border-[#E4E2DA]">
-                <div id="watch-progress-bar" class="h-full bg-emeraldDeep transition-all duration-300" style="width: ${progressMap.get(lesson.lessonId)?.completed ? "100" : "0"}%"></div>
+              <div class="w-full h-1.5 rounded-full bg-ivoryWarm overflow-hidden border border-[#E5E1D8]">
+                <div id="watch-progress-bar" class="h-full bg-gradient-to-r from-emeraldDeep to-emeraldRich transition-all duration-300" style="width: ${progressMap.get(lesson.lessonId)?.completed ? "100" : "0"}%"></div>
               </div>
             </div>
             <div id="player-guard-notice" class="hidden"></div>
@@ -313,14 +383,14 @@
       if (provider === "vimeo") {
         const vimeoId = rawAsset.replace(/^.*vimeo\.com\//, "").split("?")[0];
         return `
-          <div class="aspect-video rounded-2xl overflow-hidden bg-black shadow-sm">
+          <div class="aspect-video rounded-2xl overflow-hidden bg-black shadow-soft">
             <iframe class="w-full h-full" src="https://player.vimeo.com/video/${encodeURIComponent(vimeoId)}" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
           </div>
         `;
       }
 
       return `
-        <div class="aspect-video rounded-2xl bg-[#102E23] text-white p-6 flex flex-col items-center justify-center text-center">
+        <div class="aspect-video rounded-2xl bg-gradient-to-br from-emeraldRich via-emeraldDeep to-emeraldDark text-white p-6 flex flex-col items-center justify-center text-center">
           <p class="text-sm font-semibold">Protected Video Reference Configured</p>
           <p class="text-xs text-white/70 mt-1">Provider: ${lesson.videoProvider || "Custom"} • Asset ID: ${rawAsset}</p>
         </div>
@@ -331,7 +401,7 @@
       if (lessons.length === 0) return;
       const completed = lessons.filter((l) => progressMap.get(l.lessonId)?.completed).length;
       const pct = Math.round((completed / lessons.length) * 100);
-      document.getElementById("progress-pill").textContent = `${pct}% Completed (${completed}/${lessons.length})`;
+      document.getElementById("progress-pill").textContent = `${pct}% (${completed}/${lessons.length})`;
     }
 
     async function openPrivatePdf(storagePath, btn) {
@@ -356,9 +426,9 @@
         <button
           type="button"
           data-select-lesson="${les.lessonId}"
-          class="w-full text-left px-4 py-3 flex items-start justify-between gap-2.5 transition-colors ${selected ? "bg-emeraldDeep/10 text-emeraldDeep font-semibold" : "hover:bg-ivoryWarm text-charcoal"}"
+          class="w-full text-left px-4 py-2.5 flex items-start justify-between gap-2.5 transition-colors ${selected ? "bg-emeraldDeep/10 text-emeraldDeep font-semibold" : "hover:bg-ivoryWarm text-charcoal"}"
         >
-          <span class="text-xs sm:text-sm leading-snug">${les.title}</span>
+          <span class="text-xs leading-snug">${les.title}</span>
           <span data-check-lesson="${les.lessonId}" class="shrink-0 mt-0.5 w-4 h-4 rounded-full flex items-center justify-center text-[10px] ${done ? "bg-emeraldDeep text-white" : "border border-[#C6C2B6] text-transparent"}">
             ✓
           </span>
@@ -371,10 +441,10 @@
 
       if (lessons.length === 0) {
         root.innerHTML = `
-          <div class="bg-white rounded-2xl border border-[#E4E2DA] p-8 text-center max-w-lg mx-auto space-y-3">
-            <h2 class="text-lg font-bold text-charcoal">No Published Lessons Yet</h2>
-            <p class="text-sm text-[#4A4F4D]">Your enrollment is active! Lessons will appear here as soon as the instructor publishes them for this course.</p>
-            <a href="./index.html" class="inline-block mt-2 px-5 py-2 rounded-xl bg-emeraldDeep text-white text-xs font-semibold">Back to Dashboard</a>
+          <div class="bg-white rounded-2xl border border-[#E5E1D8] p-6 text-center max-w-md mx-auto space-y-2.5 shadow-soft">
+            <h2 class="text-base font-bold text-charcoal">No Published Lessons Yet</h2>
+            <p class="text-xs sm:text-sm text-slateMuted">Your enrollment is active! Lessons will appear here as soon as the instructor publishes them for this course.</p>
+            <a href="./index.html" class="btn-emerald-gradient inline-block mt-2 px-5 py-2 rounded-xl text-white text-xs font-semibold">Back to Dashboard</a>
           </div>
         `;
         return;
@@ -392,15 +462,15 @@
       let sidebarHtml = modules.map((mod, mIdx) => {
         const modLessons = lessons.filter((l) => l.moduleId === mod.moduleId);
         return `
-          <div class="border-b border-[#ECEAE3] last:border-b-0">
-            <div class="px-4 py-3 bg-ivoryWarm/80">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-emeraldDeep">Module ${mIdx + 1}</span>
-              <h3 class="text-sm font-bold text-charcoal">${mod.title}</h3>
+          <div class="border-b border-[#ECE8DF] last:border-b-0">
+            <div class="px-4 py-2.5 bg-ivoryWarm/80">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-emeraldDeep">Module ${mIdx + 1}</span>
+              <h3 class="text-xs sm:text-sm font-bold text-charcoal">${mod.title}</h3>
             </div>
             <div class="divide-y divide-[#F2F0E8]">
               ${modLessons.length > 0
                 ? modLessons.map(renderLessonButton).join("")
-                : `<p class="px-4 py-3 text-xs text-[#5A605D]">No lessons in this module yet.</p>`}
+                : `<p class="px-4 py-2.5 text-xs text-slateMuted">No lessons in this module yet.</p>`}
             </div>
           </div>
         `;
@@ -408,9 +478,9 @@
 
       if (orphanLessons.length > 0) {
         sidebarHtml += `
-          <div class="border-b border-[#ECEAE3] last:border-b-0">
-            <div class="px-4 py-3 bg-ivoryWarm/80">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-emeraldDeep">Course Lessons</span>
+          <div class="border-b border-[#ECE8DF] last:border-b-0">
+            <div class="px-4 py-2.5 bg-ivoryWarm/80">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-emeraldDeep">Course Lessons</span>
             </div>
             <div class="divide-y divide-[#F2F0E8]">
               ${orphanLessons.map(renderLessonButton).join("")}
@@ -420,35 +490,35 @@
       }
 
       root.innerHTML = `
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <div class="lg:col-span-8 space-y-5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-8 space-y-4">
             <div id="video-mount-area">
               ${buildVideoContainer(activeLesson)}
             </div>
 
-            <div class="bg-white rounded-2xl border border-[#E4E2DA] p-6 space-y-4">
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ECEAE3]">
+            <div class="bg-white rounded-2xl border border-[#E5E1D8] p-5 sm:p-6 shadow-soft space-y-3.5">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3.5 border-b border-[#ECE8DF]">
                 <div>
-                  <h2 class="text-xl font-bold text-charcoal">${activeLesson.title}</h2>
-                  ${activeLesson.titleMl ? `<p class="font-ml text-sm text-emeraldDeep mt-1">${activeLesson.titleMl}</p>` : ""}
+                  <h2 class="text-base sm:text-lg font-bold text-charcoal">${activeLesson.title}</h2>
+                  ${activeLesson.titleMl ? `<p class="font-ml text-xs sm:text-sm text-emeraldDeep mt-0.5">${activeLesson.titleMl}</p>` : ""}
                 </div>
 
                 ${hasVideo ? `
                   <span
                     id="lesson-status-badge"
-                    class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold shrink-0 ${isCompleted
+                    class="px-3.5 py-2 rounded-xl text-xs font-semibold shrink-0 self-start sm:self-center ${isCompleted
                       ? "bg-[#D1E7DD] text-[#0F5132]"
                       : "bg-[#FFF8E6] text-[#664D03] border border-goldMuted/50"}"
                   >
-                    ${isCompleted ? "✓ Lesson Completed & Submitted" : "Watch Full Video to Complete"}
+                    ${isCompleted ? "✓ Lesson Completed" : "Watch Full Video to Complete"}
                   </span>
                 ` : `
                   <button
                     id="manual-text-complete-btn"
                     type="button"
-                    class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold shrink-0 ${isCompleted
+                    class="px-4 py-2 rounded-xl text-xs font-semibold shrink-0 self-start sm:self-center ${isCompleted
                       ? "bg-[#D1E7DD] text-[#0F5132]"
-                      : "bg-emeraldDeep hover:bg-forestGreen text-white"}"
+                      : "btn-emerald-gradient text-white"}"
                   >
                     ${isCompleted ? "✓ Completed" : "Mark Reading Lesson Completed"}
                   </button>
@@ -456,17 +526,17 @@
               </div>
 
               ${activeLesson.description ? `
-                <div class="text-sm text-[#4A4F4D] leading-relaxed font-ml">
+                <div class="text-xs sm:text-sm text-slateMuted leading-relaxed font-ml">
                   ${activeLesson.description}
                 </div>
               ` : ""}
 
               ${activeLesson.privateMaterialPath ? `
-                <div class="pt-2">
+                <div class="pt-1">
                   <button
                     id="open-pdf-btn"
                     type="button"
-                    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-emeraldDeep text-emeraldDeep hover:bg-emeraldDeep/5 text-xs sm:text-sm font-semibold transition-colors"
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-emeraldDeep text-emeraldDeep hover:bg-emeraldDeep/5 text-xs font-semibold transition-colors"
                   >
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -478,9 +548,9 @@
             </div>
           </div>
 
-          <aside class="lg:col-span-4 bg-white rounded-2xl border border-[#E4E2DA] overflow-hidden">
-            <div class="p-4 bg-emeraldDeep text-white">
-              <h2 class="text-sm font-bold uppercase tracking-wider">Course Curriculum</h2>
+          <aside class="lg:col-span-4 bg-white rounded-2xl border border-[#E5E1D8] shadow-soft overflow-hidden">
+            <div class="px-4 py-3 bg-gradient-to-r from-emeraldRich to-emeraldDeep text-white">
+              <h2 class="text-xs font-bold uppercase tracking-wider">Course Curriculum</h2>
             </div>
             <div>${sidebarHtml}</div>
           </aside>
@@ -518,7 +588,7 @@
 
       if (!courseId) {
         document.getElementById("header-course-title").textContent = "Invalid Course";
-        root.innerHTML = `<div class="p-8 bg-white rounded-2xl border border-[#E4E2DA] text-center">Invalid course link.</div>`;
+        root.innerHTML = `<div class="p-6 bg-white rounded-2xl border border-[#E5E1D8] text-center text-sm">Invalid course link.</div>`;
         return;
       }
 
@@ -539,13 +609,13 @@
         if (!hasEnrollment) {
           document.getElementById("header-course-title").textContent = "Enrollment Required";
           root.innerHTML = `
-            <div class="max-w-lg mx-auto bg-white rounded-2xl border border-[#E5B8B8] p-8 text-center space-y-4">
+            <div class="max-w-md mx-auto bg-white rounded-2xl border border-[#E5B8B8] p-6 text-center space-y-3 shadow-soft">
               <span class="inline-block px-3 py-1 rounded-full bg-[#F8D7DA] text-[#842029] text-xs font-bold">Access Restricted</span>
-              <h2 class="text-xl font-bold text-charcoal">Active Enrollment Required</h2>
-              <p class="text-sm text-[#4A4F4D]">You do not have an active approved enrollment for this course yet.</p>
-              <div class="pt-2 flex justify-center gap-3">
-                <a href="./applications.html?applyCourse=${encodeURIComponent(courseId)}" class="px-5 py-2.5 rounded-xl bg-emeraldDeep text-white text-sm font-semibold">Check Application / Apply</a>
-                <a href="./index.html" class="px-4 py-2.5 rounded-xl border border-[#D4D1C7] text-sm font-semibold">Dashboard</a>
+              <h2 class="text-lg font-bold text-charcoal">Active Enrollment Required</h2>
+              <p class="text-xs sm:text-sm text-slateMuted">You do not have an active approved enrollment for this course yet.</p>
+              <div class="pt-2 flex justify-center gap-2.5">
+                <a href="./applications.html?applyCourse=${encodeURIComponent(courseId)}" class="btn-emerald-gradient px-4 py-2 rounded-xl text-white text-xs font-semibold">Check Application / Apply</a>
+                <a href="./index.html" class="px-4 py-2 rounded-xl border border-[#D8D3C8] text-xs font-semibold">Dashboard</a>
               </div>
             </div>
           `;
@@ -586,7 +656,7 @@
         console.error("Course player error during:", step, err);
         document.getElementById("header-course-title").textContent = "Error Loading Course";
         root.innerHTML = `
-          <div class="p-6 rounded-2xl bg-[#FDF4F4] border border-[#E5B8B8] text-sm text-[#7A2020]">
+          <div class="p-5 rounded-2xl bg-[#FDF4F4] border border-[#E5B8B8] text-xs sm:text-sm text-[#7A2020]">
             <strong>Unable to load course content (while ${step}):</strong> ${err.message || "Permission denied."}
           </div>
         `;
