@@ -59,9 +59,9 @@
         </div>
 
         <div>
-          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Intro Photo URL (ImgBB / Direct Image Link)</label>
-          <input id="crs-intro-img" type="url" placeholder="https://i.ibb.co/..." class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm" />
-          <p class="mt-1 text-[11px] text-[#5A605D]">Optional intro image shown in course catalogue &amp; details.</p>
+          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Course Cover Image URL (ImgBB Direct Link)</label>
+          <input id="crs-image-url" type="url" placeholder="https://i.ibb.co/..." class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm" />
+          <p class="mt-1 text-[11px] text-[#5A605D]">Optional: Paste a direct image URL to display as the course banner.</p>
         </div>
 
         <div>
@@ -259,12 +259,9 @@
       } else {
         tableEl.innerHTML = courses.map((c) => `
           <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div class="flex items-center gap-3">
-              ${c.introImageUrl ? `<img src="${c.introImageUrl}" alt="${c.title}" class="w-12 h-12 rounded-lg object-cover border border-[#E4E2DA] shrink-0" />` : ""}
-              <div>
-                <p class="font-bold text-charcoal">${c.title} ${c.titleMl ? `(${c.titleMl})` : ""}</p>
-                <p class="text-xs text-[#5A605D]">ID: <span class="font-mono">${c.courseId}</span> • Fee: ${typeof c.fee === "number" ? `₹${c.fee}` : "Not set"} • Scholarship: ${c.scholarshipAvailable ? "Yes" : "No"} • Intro Photo: ${c.introImageUrl ? "Set" : "None"}</p>
-              </div>
+            <div>
+              <p class="font-bold text-charcoal">${c.title} ${c.titleMl ? `(${c.titleMl})` : ""}</p>
+              <p class="text-xs text-[#5A605D]">ID: <span class="font-mono">${c.courseId}</span> • Fee: ${typeof c.fee === "number" ? `₹${c.fee}` : "Not set"} • Scholarship: ${c.scholarshipAvailable ? "Yes" : "No"}${c.imageUrl ? " • Cover Image: Set" : ""}</p>
             </div>
             <div class="flex items-center gap-2">
               <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${c.published ? "bg-[#D1E7DD] text-[#0F5132]" : "bg-[#FFF3CD] text-[#664D03]"}">
@@ -301,7 +298,7 @@
         await createOrUpdateCourse(adminUser.uid, {
           title: document.getElementById("crs-title").value,
           titleMl: document.getElementById("crs-title-ml").value,
-          introImageUrl: document.getElementById("crs-intro-img").value,
+          imageUrl: document.getElementById("crs-image-url").value,
           description: document.getElementById("crs-desc").value,
           fee: document.getElementById("crs-fee").value,
           language: document.getElementById("crs-lang").value,
