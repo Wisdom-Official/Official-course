@@ -116,6 +116,61 @@
     const resultEl = document.getElementById("verify-result");
     const verifyBtn = document.getElementById("verify-btn");
 
+    /**
+     * Converts any standard Google Drive sharing/view URL into a direct download URL.
+     * Supports formats like:
+     * - https://drive.google.com/file/d/FILE_ID/view?usp=sharing
+     * - https://drive.google.com/open?id=FILE_ID
+     * - https://drive.google.com/uc?id=FILE_ID&export=download
+     * - https://docs.google.com/document/d/FILE_ID/edit
+     */
+    function getDirectDriveDownloadUrl(url) {
+      if (!url) return "";
+      const cleanUrl = String(url).trim();
+
+      // Match /d/FILE_ID or ?id=FILE_ID or &id=FILE_ID
+      const fileIdMatch = cleanUrl.match(/(?:\/d\/|[?&]id=)([a-zA-Z0-9_-]{25,})/);
+      if (fileIdMatch && fileIdMatch[1]) {
+        const fileId = fileIdMatch[1];
+        return `https://drive.google.com/uc?export=download&id=${fileId}`;
+      }
+
+      // Return original URL if it's already a non-Drive direct file link
+      return cleanUrl;
+    }
+
+    /**
+     * Triggers an immediate file download in the browser without leaving the page.
+     */
+    function triggerDirectDownload(downloadUrl, btnElement) {
+      if (!downloadUrl) return;
+
+      if (btnElement) {
+        const originalHtml = btnElement.innerHTML;
+        btnElement.disabled = true;
+        btnElement.innerHTML = `
+          <svg class="w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+          </svg>
+          <span>Starting Download...</span>
+        `;
+        setTimeout(() => {
+          btnElement.disabled = false;
+          btnElement.innerHTML = originalHtml;
+        }, 2500);
+      }
+
+      // Use a hidden anchor element to initiate download cleanly
+      const link = document.createElement("a");
+      link.href = downloadUrl;
+      link.setAttribute("download", "");
+      link.style.display = "none";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
     async function lookupCertificate(rawCode) {
       const code = String(rawCode || "").trim().toUpperCase();
       if (!code) return;
@@ -181,7 +236,8 @@
           ? cert.issuedAt.toDate().toLocaleDateString("en-IN", { year: "numeric", month: "long", day: "numeric" })
           : "Verified";
 
-        const driveUrl = String(cert.driveLink || "").trim();
+        const rawDriveUrl = String(cert.driveLink || "").trim();
+        const directDownloadUrl = getDirectDriveDownloadUrl(rawDriveUrl);
 
         resultEl.innerHTML = `
           <div class="bg-white rounded-2xl border-2 border-emeraldDeep p-6 sm:p-8 shadow-sm space-y-6">
@@ -217,27 +273,44 @@
               </div>
             </dl>
 
-            ${driveUrl ? `
-              <div class="pt-1">
-                <a
-                  href="${driveUrl}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl bg-emeraldDeep hover:bg-forestGreen text-white font-semibold text-sm sm:text-base shadow-sm transition-colors"
+            ${directDownloadUrl ? `
+              <div class="pt-1 space-y-2.5">
+                <button
+                  id="direct-download-btn"
+                  type="button"
+                  class="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl bg-emeraldDeep hover:bg-forestGreen text-white font-semibold text-sm sm:text-base shadow-sm transition-colors cursor-pointer"
                 >
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                   </svg>
-                  <span>View / Download Official Certificate (Google Drive)</span>
-                </a>
+                  <span>Download Official Certificate</span>
+                </button>
+                <div class="text-center">
+                  <a
+                    href="${rawDriveUrl}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-xs font-medium text-[#5A605D] hover:text-emeraldDeep underline"
+                  >
+                    Having trouble? Open in Google Drive
+                  </a>
+                </div>
               </div>
             ` : `
               <div class="p-4 rounded-xl bg-[#FFF8E6] border border-goldMuted/60 text-xs sm:text-sm text-[#5C410C]">
-                <strong>Certificate Verified:</strong> The Google Drive download link for this certificate has not been attached by the administrator yet. Please check back shortly.
+                <strong>Certificate Verified:</strong> The download link for this certificate has not been attached by the administrator yet. Please check back shortly.
               </div>
             `}
           </div>
         `;
+
+        // Attach direct download handler if button exists
+        const downloadBtn = document.getElementById("direct-download-btn");
+        if (downloadBtn && directDownloadUrl) {
+          downloadBtn.addEventListener("click", () => {
+            triggerDirectDownload(directDownloadUrl, downloadBtn);
+          });
+        }
       } catch (err) {
         console.error("Certificate lookup error:", err);
         resultEl.innerHTML = `
