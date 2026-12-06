@@ -84,9 +84,6 @@
     let progressMap = new Map();
     let activeLesson = null;
 
-    /**
-     * Extracts clean 11-character YouTube Video ID even if full URL was pasted in Admin
-     */
     function extractYouTubeId(input) {
       const raw = String(input || "").trim();
       if (!raw) return "";
@@ -223,8 +220,6 @@
       }
 
       const isCompleted = Boolean(progressMap.get(activeLesson.lessonId)?.completed);
-
-      // Group lessons by module, plus fallback section for any lessons without a matching module
       const knownModIds = new Set(modules.map((m) => m.moduleId));
       const orphanLessons = lessons.filter((l) => !knownModIds.has(l.moduleId));
 
@@ -260,7 +255,6 @@
 
       root.innerHTML = `
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <!-- Main Lesson Stage -->
           <div class="lg:col-span-8 space-y-5">
             ${buildVideoEmbed(activeLesson)}
 
@@ -305,7 +299,6 @@
             </div>
           </div>
 
-          <!-- Curriculum Sidebar -->
           <aside class="lg:col-span-4 bg-white rounded-2xl border border-[#E4E2DA] overflow-hidden">
             <div class="p-4 bg-emeraldDeep text-white">
               <h2 class="text-sm font-bold uppercase tracking-wider">Course Curriculum</h2>
@@ -360,24 +353,20 @@
         return;
       }
 
+      let step = "checking enrollment";
       try {
-        // 1. Check Active Enrollment directly via deterministic ID (uid_courseId) with query fallback
+        // 1. Check Active Enrollment via query (avoids getDoc permission fail if deterministic ID differs)
         let hasEnrollment = false;
-        const directEnrSnap = await getDoc(doc(db, "enrollments", `${user.uid}_${courseId}`));
-        if (directEnrSnap.exists() && ["active", "completed"].includes(directEnrSnap.data().status)) {
-          hasEnrollment = true;
-        } else {
-          const enrQuery = await getDocs(query(
-            collection(db, "enrollments"),
-            where("studentUid", "==", user.uid)
-          ));
-          enrQuery.forEach((d) => {
-            const data = d.data();
-            if (data.courseId === courseId && ["active", "completed"].includes(data.status)) {
-              hasEnrollment = true;
-            }
-          });
-        }
+        const enrQuery = await getDocs(query(
+          collection(db, "enrollments"),
+          where("studentUid", "==", user.uid)
+        ));
+        enrQuery.forEach((d) => {
+          const data = d.data();
+          if (data.courseId === courseId && ["active", "completed"].includes(data.status)) {
+            hasEnrollment = true;
+          }
+        });
 
         if (!hasEnrollment) {
           document.getElementById("header-course-title").textContent = "Enrollment Required";
@@ -386,7 +375,7 @@
               <span class="inline-block px-3 py-1 rounded-full bg-[#F8D7DA] text-[#842029] text-xs font-bold">Access Restricted</span>
               <h2 class="text-xl font-bold text-charcoal">Active Enrollment Required</h2>
               <p class="text-sm text-[#4A4F4D]">
-                You do not have an active approved enrollment for this course yet. Please submit an application or check your verification status.
+                You do not have an active approved enrollment for this course yet.
               </p>
               <div class="pt-2 flex justify-center gap-3">
                 <a href="./applications.html?applyCourse=${encodeURIComponent(courseId)}" class="px-5 py-2.5 rounded-xl bg-emeraldDeep text-white text-sm font-semibold">
@@ -401,17 +390,14 @@
           return;
         }
 
-        // 2. Fetch Course, Modules & Lessons using single-field where() so NO composite index is needed
-        const [courseSnap, modsSnap, lessonsSnap, progressList] = await Promise.all([
-          getDoc(doc(db, "courses", courseId)),
-          getDocs(query(collection(db, "modules"), where("courseId", "==", courseId))),
-          getDocs(query(collection(db, "lessons"), where("courseId", "==", courseId))),
-          fetchCourseProgress(user.uid, courseId).catch(() => [])
-        ]);
-
+        // 2. Fetch Course, Modules & Lessons individually with clear error diagnostics
+        step = "loading course details";
+        const courseSnap = await getDoc(doc(db, "courses", courseId));
         const courseData = courseSnap.exists() ? courseSnap.data() : null;
         document.getElementById("header-course-title").textContent = courseData?.title || "Course Player";
 
+        step = "loading modules";
+        const modsSnap = await getDocs(query(collection(db, "modules"), where("courseId", "==", courseId)));
         const fetchedMods = [];
         modsSnap.forEach((d) => {
           const data = d.data();
@@ -422,6 +408,8 @@
         fetchedMods.sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
         modules = fetchedMods;
 
+        step = "loading lessons";
+        const lessonsSnap = await getDocs(query(collection(db, "lessons"), where("courseId", "==", courseId)));
         const fetchedLessons = [];
         lessonsSnap.forEach((d) => {
           const data = d.data();
@@ -432,15 +420,18 @@
         fetchedLessons.sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
         lessons = fetchedLessons;
 
+        step = "loading progress";
+        const progressList = await fetchCourseProgress(user.uid, courseId).catch(() => []);
         progressMap = new Map(progressList.map((p) => [p.lessonId, p]));
+
         renderPlayer();
       } catch (err) {
-        console.error("Course player error:", err);
+        console.error("Course player error during:", step, err);
         document.getElementById("header-course-title").textContent = "Error Loading Course";
         root.innerHTML = `
           <div class="p-6 rounded-2xl bg-[#FDF4F4] border border-[#E5B8B8] text-sm text-[#7A2020] space-y-2">
-            <p><strong>Unable to load course content:</strong> ${err.message || "Permission denied."}</p>
-            <p class="text-xs">If you see a Firestore permission error, ensure the latest <code>firestore.rules</code> file is published in Firebase Console.</p>
+            <p><strong>Unable to load course content (while ${step}):</strong> ${err.message || "Permission denied."}</p>
+            <p class="text-xs">Please copy the updated <code>firestore.rules</code> file and click <strong>Publish</strong> in your Firebase Console &rarr; Firestore Database &rarr; Rules.</p>
           </div>
         `;
       }
