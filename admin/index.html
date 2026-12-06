@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Overview — Islamic Learning Academy</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23145A40'/%3E%3Crect x='18' y='18' width='28' height='28' fill='none' stroke='%23D6A641' stroke-width='3'/%3E%3Crect x='18' y='18' width='28' height='28' transform='rotate(45 32 32)' fill='none' stroke='%23D6A641' stroke-width='3'/%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emeraldDeep: '#145A40',
+            forestGreen: '#1B5E20',
+            ivoryWarm: '#FAF9F6',
+            goldMuted: '#D6A641',
+            charcoal: '#292929',
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-ivoryWarm text-charcoal antialiased min-h-screen flex flex-col">
+
+  <!-- Admin Top Bar -->
+  <header class="sticky top-0 z-40 bg-emeraldDeep text-white border-b border-forestGreen">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span class="px-2.5 py-1 rounded bg-goldMuted text-charcoal text-xs font-bold uppercase">Admin</span>
+        <span class="font-bold text-sm sm:text-base" data-brand-name>Islamic Learning Academy</span>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm">
+        <a href="./index.html" class="font-bold text-goldMuted">Overview</a>
+        <a href="./reviews.html" class="hover:text-goldMuted">Reviews &amp; Payments</a>
+        <a href="./content.html" class="hover:text-goldMuted">Courses &amp; Lessons</a>
+        <a href="./manage.html" class="hover:text-goldMuted">Students, Logs &amp; Settings</a>
+      </nav>
+
+      <button id="admin-logout-btn" type="button" class="px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold">
+        Logout
+      </button>
+    </div>
+
+    <div class="md:hidden bg-forestGreen px-4 py-2 flex gap-4 overflow-x-auto text-xs font-semibold">
+      <a href="./index.html" class="text-goldMuted whitespace-nowrap">Overview</a>
+      <a href="./reviews.html" class="text-white whitespace-nowrap">Reviews</a>
+      <a href="./content.html" class="text-white whitespace-nowrap">Courses</a>
+      <a href="./manage.html" class="text-white whitespace-nowrap">Manage &amp; Logs</a>
+    </div>
+  </header>
+
+  <main id="admin-main" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="p-8 bg-white rounded-2xl border border-[#E4E2DA] animate-pulse space-y-4">
+      <div class="h-6 w-52 bg-[#E4E2DA] rounded"></div>
+      <div class="h-4 w-80 bg-[#E4E2DA]/70 rounded"></div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { SITE_SETTINGS } from "../assets/js/firebase-config.js";
+    import { observeAuthState, logoutAccount } from "../assets/js/services/auth-service.js";
+    import {
+      verifyAdminAccess,
+      fetchAllUsers,
+      fetchAllAdminCourses,
+      fetchAllApplicationsAdmin,
+      fetchAllEnrollmentsAdmin
+    } from "../assets/js/services/admin-service.js";
+
+    document.querySelectorAll("[data-brand-name]").forEach((el) => el.textContent = SITE_SETTINGS.academyName);
+    document.getElementById("admin-logout-btn").addEventListener("click", async () => {
+      await logoutAccount();
+      window.location.href = "./login.html";
+    });
+
+    const mainEl = document.getElementById("admin-main");
+
+    observeAuthState(async (user) => {
+      if (!user) {
+        window.location.href = "./login.html";
+        return;
+      }
+
+      const check = await verifyAdminAccess(user);
+      if (!check.isAdmin) {
+        await logoutAccount();
+        window.location.href = "./login.html";
+        return;
+      }
+
+      try {
+        const [users, courses, appBundle, enrollments] = await Promise.all([
+          fetchAllUsers(),
+          fetchAllAdminCourses(),
+          fetchAllApplicationsAdmin(),
+          fetchAllEnrollmentsAdmin()
+        ]);
+
+        const pendingApps = appBundle.applications.filter((a) => ["pending", "under_review", "more_info_required"].includes(a.status));
+        const pendingPayments = pendingApps.filter((a) => a.applicationType === "payment");
+        const pendingScholarships = pendingApps.filter((a) => a.applicationType === "scholarship");
+        const activeEnrollments = enrollments.filter((e) => e.status === "active");
+
+        mainEl.innerHTML = `
+          <div class="space-y-8">
+            <div class="bg-white rounded-2xl border border-[#E4E2DA] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-emeraldDeep">Administration Overview</span>
+                <h1 class="mt-1 text-2xl sm:text-3xl font-bold">Welcome, ${check.profile?.fullName || user.email}</h1>
+                <p class="mt-1 text-xs sm:text-sm text-[#5A605D]">
+                  Firebase Project: <code class="font-mono">course-958a1</code> • Custom Claim Verified: <strong>${check.hasAdminClaim ? "Yes" : "Firestore Admin Role"}</strong>
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-3">
+                <a href="./reviews.html" class="px-4 py-2.5 rounded-xl bg-emeraldDeep hover:bg-forestGreen text-white text-sm font-semibold">
+                  Review Pending Queue (${pendingApps.length})
+                </a>
+                <a href="./content.html" class="px-4 py-2.5 rounded-xl border border-[#D4D1C7] hover:bg-ivoryWarm text-sm font-semibold">
+                  + Add Course / Lesson
+                </a>
+              </div>
+            </div>
+
+            <!-- KPI Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              <div class="bg-white rounded-2xl border border-[#E4E2DA] p-5">
+                <span class="text-xs font-bold uppercase text-[#5A605D]">Registered Students</span>
+                <p class="mt-2 text-3xl font-bold text-charcoal">${users.filter((u) => u.role !== "admin").length}</p>
+              </div>
+              <div class="bg-white rounded-2xl border border-[#E4E2DA] p-5">
+                <span class="text-xs font-bold uppercase text-[#5A605D]">Pending UPI Payments</span>
+                <p class="mt-2 text-3xl font-bold text-[#084298]">${pendingPayments.length}</p>
+              </div>
+              <div class="bg-white rounded-2xl border border-[#E4E2DA] p-5">
+                <span class="text-xs font-bold uppercase text-[#5A605D]">Pending Scholarships</span>
+                <p class="mt-2 text-3xl font-bold text-[#664D03]">${pendingScholarships.length}</p>
+              </div>
+              <div class="bg-white rounded-2xl border border-[#E4E2DA] p-5">
+                <span class="text-xs font-bold uppercase text-[#5A605D]">Active Enrollments</span>
+                <p class="mt-2 text-3xl font-bold text-emeraldDeep">${activeEnrollments.length}</p>
+              </div>
+            </div>
+
+            <!-- Quick Action Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <a href="./reviews.html" class="bg-white rounded-2xl border border-[#E4E2DA] p-6 hover:border-emeraldDeep transition-colors space-y-2">
+                <h2 class="text-base font-bold text-charcoal">Payment &amp; Scholarship Reviews</h2>
+                <p class="text-xs text-[#4A4F4D] leading-relaxed">
+                  Verify UPI transaction references, inspect uploaded scholarship proofs, and activate student enrollments.
+                </p>
+              </a>
+
+              <a href="./content.html" class="bg-white rounded-2xl border border-[#E4E2DA] p-6 hover:border-emeraldDeep transition-colors space-y-2">
+                <h2 class="text-base font-bold text-charcoal">Course &amp; Lesson Manager (${courses.length})</h2>
+                <p class="text-xs text-[#4A4F4D] leading-relaxed">
+                  Create courses, organize modules, attach Malayalam video lessons, and upload restricted study PDFs.
+                </p>
+              </a>
+
+              <a href="./manage.html" class="bg-white rounded-2xl border border-[#E4E2DA] p-6 hover:border-emeraldDeep transition-colors space-y-2">
+                <h2 class="text-base font-bold text-charcoal">Students, Certificates &amp; Audit Logs</h2>
+                <p class="text-xs text-[#4A4F4D] leading-relaxed">
+                  Manage student statuses, publish announcements, issue certificates, configure UPI details, and view audit logs.
+                </p>
+              </a>
+            </div>
+          </div>
+        `;
+      } catch (err) {
+        mainEl.innerHTML = `<div class="p-6 rounded-2xl bg-[#FDF4F4] border border-[#E5B8B8] text-sm text-[#7A2020]">Error loading admin metrics: ${err.message}</div>`;
+      }
+    });
+  </script>
+</body>
+</html>
