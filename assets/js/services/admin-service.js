@@ -1,7 +1,7 @@
 /**
  * Admin Portal Service Layer
  * Enforces server-verified admin role checks, atomic batch approvals,
- * content management, certificate issuance, and immutable audit logging.
+ * content management, certificate issuance with Google Drive links, and audit logging.
  */
 import {
   collection,
@@ -323,13 +323,28 @@ export async function publishAnnouncementAdmin(adminUid, { title, body, courseId
   });
 }
 
-export async function issueCertificateAdmin(adminUid, { studentUid, courseId }) {
+export async function fetchAllCertificatesAdmin() {
+  const snap = await getDocs(collection(db, "certificates"));
+  const list = [];
+  snap.forEach((d) => list.push({ certificateId: d.id, ...d.data() }));
+  list.sort((a, b) => {
+    const tA = a.issuedAt?.toMillis ? a.issuedAt.toMillis() : 0;
+    const tB = b.issuedAt?.toMillis ? b.issuedAt.toMillis() : 0;
+    return tB - tA;
+  });
+  return list;
+}
+
+export async function issueCertificateAdmin(adminUid, { studentUid, studentName = "", courseId, courseTitle = "", driveLink = "" }) {
   const code = `CERT-${Math.random().toString(36).substring(2, 6).toUpperCase()}-${Date.now().toString(36).toUpperCase()}`;
   const certRef = doc(collection(db, "certificates"));
   await setDoc(certRef, {
     certificateId: certRef.id,
     studentUid,
+    studentName: String(studentName || "").trim(),
     courseId,
+    courseTitle: String(courseTitle || "").trim(),
+    driveLink: String(driveLink || "").trim(),
     verificationCode: code,
     status: "issued",
     issuedBy: adminUid,
@@ -343,6 +358,21 @@ export async function issueCertificateAdmin(adminUid, { studentUid, courseId }) 
     newState: code
   });
   return code;
+}
+
+export async function updateCertificateDriveLinkAdmin(adminUid, certificateId, driveLink) {
+  const cleanLink = String(driveLink || "").trim();
+  await updateDoc(doc(db, "certificates", certificateId), {
+    driveLink: cleanLink,
+    updatedAt: serverTimestamp()
+  });
+  await writeAuditLog({
+    actorUid: adminUid,
+    action: "UPDATE_CERTIFICATE_DRIVE_LINK",
+    targetCollection: "certificates",
+    targetId: certificateId,
+    newState: cleanLink ? "LINK_ATTACHED" : "LINK_CLEARED"
+  });
 }
 
 export async function fetchAuditLogsAdmin(maxRows = 50) {
