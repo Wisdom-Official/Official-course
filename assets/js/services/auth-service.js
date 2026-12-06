@@ -1,6 +1,7 @@
 /**
+ * FILE PATH: assets/js/services/auth-service.js
  * Firebase Authentication Service
- * Handles registration, login, email verification, password reset, logout, and auth state.
+ * Handles registration (with Arabic Name & Father's Name), single-device session claiming, and logout.
  */
 import {
   createUserWithEmailAndPassword,
@@ -13,6 +14,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 import { auth } from "../firebase.js";
 import { createOrEnsureStudentProfile, getUserProfile } from "./user-service.js";
+import { claimSingleDeviceSession } from "./storage-service.js";
 
 export function mapAuthError(err) {
   const code = err?.code || "";
@@ -40,13 +42,11 @@ export function mapAuthError(err) {
   }
 }
 
-/**
- * Registers a student in Firebase Auth, sends verification email,
- * and creates users/{uid} in Cloud Firestore.
- */
 export async function registerStudentAccount(formData) {
   const {
     fullName,
+    arabicName = "",
+    fatherName = "",
     email,
     mobile,
     password,
@@ -74,12 +74,16 @@ export async function registerStudentAccount(formData) {
   try {
     const profileResult = await createOrEnsureStudentProfile(user.uid, {
       fullName,
+      arabicName,
+      fatherName,
       email,
       mobile,
       place,
       preferredLanguage,
       emailVerified: user.emailVerified
     });
+
+    await claimSingleDeviceSession(user.uid);
 
     return {
       user,
@@ -101,6 +105,10 @@ export async function registerStudentAccount(formData) {
 export async function loginStudentAccount(email, password) {
   const credential = await signInWithEmailAndPassword(auth, email.trim(), password);
   const user = credential.user;
+
+  // Claim this device as the sole active session
+  await claimSingleDeviceSession(user.uid);
+
   let profile = null;
   try {
     profile = await getUserProfile(user.uid);
@@ -126,6 +134,7 @@ export async function sendPasswordReset(email) {
 }
 
 export async function logoutAccount() {
+  localStorage.removeItem("ila_device_session_id");
   await signOut(auth);
 }
 
