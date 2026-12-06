@@ -198,6 +198,7 @@ export async function createOrUpdateCourse(adminUid, courseData, existingId = nu
     courseId: courseRef.id,
     title: String(courseData.title || "").trim(),
     titleMl: String(courseData.titleMl || "").trim(),
+    introImageUrl: String(courseData.introImageUrl || "").trim(),
     description: String(courseData.description || "").trim(),
     instructor: String(courseData.instructor || "").trim(),
     language: courseData.language || "Malayalam",
