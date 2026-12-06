@@ -4,60 +4,136 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Payment &amp; Scholarship Reviews — Admin Portal</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23145A40'/%3E%3Crect x='18' y='18' width='28' height='28' fill='none' stroke='%23D6A641' stroke-width='3'/%3E%3Crect x='18' y='18' width='28' height='28' transform='rotate(45 32 32)' fill='none' stroke='%23D6A641' stroke-width='3'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230F4C36'/%3E%3Cstop offset='100%25' stop-color='%2308291D'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Crect x='18' y='18' width='28' height='28' fill='none' stroke='%23E2B14C' stroke-width='3'/%3E%3Crect x='18' y='18' width='28' height='28' transform='rotate(45 32 32)' fill='none' stroke='%23E2B14C' stroke-width='3'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            emeraldDeep: '#145A40',
-            forestGreen: '#1B5E20',
-            ivoryWarm: '#FAF9F6',
-            goldMuted: '#D6A641',
-            charcoal: '#292929',
+            emeraldDeep: '#0F4C36',
+            emeraldRich: '#146146',
+            emeraldDark: '#07271B',
+            forestGreen: '#195E3E',
+            ivoryWarm: '#FBF9F5',
+            ivorySoft: '#F4F1EA',
+            goldMuted: '#D6A33E',
+            goldBright: '#E8BD62',
+            charcoal: '#1C2421',
+            slateMuted: '#53605B',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 4px 18px -2px rgba(15, 76, 54, 0.06)',
           }
         }
       }
     };
   </script>
+  <style>
+    body { background-color: #FBF9F5; color: #1C2421; font-family: 'Inter', system-ui, sans-serif; }
+    h1, h2, h3 { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+    .btn-emerald-gradient {
+      background: linear-gradient(135deg, #146146 0%, #0F4C36 60%, #0A3827 100%);
+      transition: all 0.2s ease;
+    }
+    .btn-emerald-gradient:hover {
+      background: linear-gradient(135deg, #187252 0%, #12583F 60%, #0C422E 100%);
+    }
+  </style>
 </head>
-<body class="bg-ivoryWarm text-charcoal antialiased min-h-screen flex flex-col">
+<body class="antialiased min-h-screen flex flex-col">
 
-  <header class="sticky top-0 z-40 bg-emeraldDeep text-white border-b border-forestGreen">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <span class="px-2.5 py-1 rounded bg-goldMuted text-charcoal text-xs font-bold uppercase">Admin</span>
-        <span class="font-bold text-sm sm:text-base">Reviews &amp; Verifications</span>
-      </div>
-      <nav class="flex items-center gap-5 text-xs sm:text-sm">
-        <a href="./index.html" class="hover:text-goldMuted">Overview</a>
-        <a href="./reviews.html" class="font-bold text-goldMuted">Reviews</a>
-        <a href="./content.html" class="hover:text-goldMuted">Content</a>
-        <a href="./manage.html" class="hover:text-goldMuted">Manage</a>
+  <!-- Unified 5-Icon Top Admin Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-gradient-to-r from-emeraldDark via-emeraldDeep to-emeraldRich text-white shadow-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+      <!-- Brand Logo -->
+      <a href="./index.html" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-white/10 border border-goldMuted/40 flex items-center justify-center text-goldBright shadow-xs">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect x="7" y="7" width="18" height="18" stroke="currentColor" stroke-width="2" />
+            <rect x="7" y="7" width="18" height="18" transform="rotate(45 16 16)" stroke="currentColor" stroke-width="2" />
+          </svg>
+        </div>
+        <div class="hidden sm:block leading-tight">
+          <span class="font-display font-bold text-xs sm:text-sm text-white block tracking-tight">Islamic Learning Academy</span>
+          <span class="text-[10px] font-bold text-goldBright uppercase tracking-widest">Admin Portal</span>
+        </div>
+      </a>
+
+      <!-- 5-Icon Top Navigation -->
+      <nav class="flex items-center justify-around sm:justify-end gap-1 sm:gap-2 flex-1 sm:flex-initial max-w-md sm:max-w-none" aria-label="Admin Top Navigation">
+        <!-- 1. Overview -->
+        <a href="./index.html" class="flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl text-white/80 hover:text-white hover:bg-white/10 text-[10px] sm:text-xs font-medium transition-all">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
+          </svg>
+          <span>Overview</span>
+        </a>
+
+        <!-- 2. Reviews (Active) -->
+        <a href="./reviews.html" class="flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl bg-white/15 text-goldBright ring-1 ring-goldMuted/40 text-[10px] sm:text-xs font-bold transition-all">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M8.603 3.799A4.49 4.49 0 0112 2.25c1.357 0 2.573.6 3.397 1.549a4.49 4.49 0 013.498 1.307 4.491 4.491 0 011.307 3.497A4.49 4.49 0 0121.75 12a4.49 4.49 0 01-1.549 3.397 4.491 4.491 0 01-1.307 3.497 4.491 4.491 0 01-3.497 1.307A4.49 4.49 0 0112 21.75a4.49 4.49 0 01-3.397-1.549 4.49 4.49 0 01-3.498-1.306 4.491 4.491 0 01-1.307-3.498A4.49 4.49 0 012.25 12c0-1.357.6-2.573 1.549-3.397a4.49 4.49 0 011.307-3.497 4.49 4.49 0 013.497-1.307zm7.007 6.387a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z" clip-rule="evenodd" />
+          </svg>
+          <span>Reviews</span>
+        </a>
+
+        <!-- 3. Content -->
+        <a href="./content.html" class="flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl text-white/80 hover:text-white hover:bg-white/10 text-[10px] sm:text-xs font-medium transition-all">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+          </svg>
+          <span>Content</span>
+        </a>
+
+        <!-- 4. Manage -->
+        <a href="./manage.html" class="flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl text-white/80 hover:text-white hover:bg-white/10 text-[10px] sm:text-xs font-medium transition-all">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.343 3.94c.09-.542.56-.94 1.11-.94h1.093c.55 0 1.02.398 1.11.94l.149.894c.07.424.384.764.78.93.398.164.855.142 1.205-.108l.737-.527a1.125 1.125 0 011.45.12l.773.774c.39.389.44 1.002.12 1.45l-.527.737c-.25.35-.272.806-.107 1.204.165.397.505.71.93.78l.893.15c.543.09.94.56.94 1.109v1.094c0 .55-.397 1.02-.94 1.11l-.893.149c-.425.07-.765.383-.93.78-.165.398-.143.854.107 1.204l.527.738c.32.447.269 1.06-.12 1.45l-.774.773a1.125 1.125 0 01-1.449.12l-.738-.527c-.35-.25-.806-.272-1.203-.107-.397.165-.71.505-.781.929l-.149.894c-.09.542-.56.94-1.11.94h-1.094c-.55 0-1.019-.398-1.11-.94l-.148-.894c-.071-.424-.384-.764-.781-.93-.398-.164-.854-.142-1.204.108l-.738.527c-.447.32-1.06.269-1.45-.12l-.773-.774a1.125 1.125 0 01-.12-1.45l.527-.737c.25-.35.273-.806.108-1.204-.165-.397-.505-.71-.93-.78l-.894-.15c-.542-.09-.94-.56-.94-1.109v-1.094c0-.55.398-1.02.94-1.11l.894-.149c.424-.07.765-.383.93-.78.165-.398.143-.854-.107-1.204l-.527-.738a1.125 1.125 0 01.12-1.45l.773-.773a1.125 1.125 0 011.45-.12l.737.527c.35.25.807.272 1.204.107.397-.165.71-.505.78-.929l.15-.894z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          <span>Manage</span>
+        </a>
+
+        <!-- 5. Logout -->
+        <button id="admin-logout-btn" type="button" class="flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-red-200 hover:text-white border border-red-400/20 text-[10px] sm:text-xs font-semibold transition-all">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" />
+          </svg>
+          <span>Logout</span>
+        </button>
       </nav>
     </div>
   </header>
 
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8 space-y-5">
+    <div class="bg-white rounded-2xl border border-[#E5E1D8] p-5 sm:p-6 shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative overflow-hidden">
+      <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emeraldDeep via-goldMuted to-emeraldRich"></div>
       <div>
-        <h1 class="text-2xl font-bold">Payment Verification &amp; Scholarship Review</h1>
-        <p class="text-xs sm:text-sm text-[#4A4F4D] mt-1">
-          Approving an application atomically activates the student's course enrollment and records an audit log entry.
+        <span class="text-[11px] font-bold uppercase tracking-wider text-emeraldDeep">Verification Queue</span>
+        <h1 class="text-lg sm:text-2xl font-extrabold text-charcoal mt-0.5">Payment &amp; Scholarship Reviews</h1>
+        <p class="text-xs text-slateMuted mt-1">
+          Approving an application atomically activates the student's course enrollment and logs the action.
         </p>
       </div>
 
-      <select id="status-filter" class="px-4 py-2 rounded-xl border border-[#D4D1C7] bg-white text-sm font-semibold">
+      <select id="status-filter" class="px-3.5 py-2 rounded-xl border border-[#D8D3C8] bg-ivoryWarm/60 text-xs sm:text-sm font-semibold text-charcoal focus:border-emeraldDeep focus:outline-none">
         <option value="PENDING_ONLY">Pending &amp; Under Review</option>
         <option value="ALL">All Applications</option>
       </select>
     </div>
 
-    <div id="review-alert" class="hidden p-4 rounded-xl text-sm border"></div>
+    <div id="review-alert" class="hidden p-3.5 rounded-xl text-xs sm:text-sm border"></div>
 
     <div id="reviews-list" class="space-y-4">
-      <div class="p-8 bg-white rounded-2xl border border-[#E4E2DA] text-sm text-[#5A605D]">Loading applications...</div>
+      <div class="p-6 bg-white rounded-2xl border border-[#E5E1D8] text-xs sm:text-sm text-slateMuted shadow-soft">Loading applications...</div>
     </div>
   </main>
 
@@ -72,6 +148,11 @@
     } from "../assets/js/services/admin-service.js";
     import { resolveProtectedFileUrl } from "../assets/js/services/storage-service.js";
 
+    document.getElementById("admin-logout-btn").addEventListener("click", async () => {
+      await logoutAccount();
+      window.location.href = "./login.html";
+    });
+
     let adminUser = null;
     let cache = { users: new Map(), courses: new Map(), apps: [], payments: new Map(), scholarships: new Map() };
 
@@ -81,8 +162,8 @@
 
     function notify(msg, ok = true) {
       alertEl.className = ok
-        ? "p-4 rounded-xl text-sm border bg-[#EDF7F2] border-[#A8D5BE] text-[#0F5132]"
-        : "p-4 rounded-xl text-sm border bg-[#FDF4F4] border-[#E5B8B8] text-[#7A2020]";
+        ? "p-3.5 rounded-xl text-xs sm:text-sm border bg-[#EDF7F2] border-[#A8D5BE] text-[#0F5132]"
+        : "p-3.5 rounded-xl text-xs sm:text-sm border bg-[#FDF4F4] border-[#E5B8B8] text-[#7A2020]";
       alertEl.textContent = msg;
       alertEl.classList.remove("hidden");
     }
@@ -97,7 +178,7 @@
       });
 
       if (filtered.length === 0) {
-        listEl.innerHTML = `<div class="bg-white rounded-2xl border border-[#E4E2DA] p-8 text-center text-sm text-[#5A605D]">No applications match the selected filter.</div>`;
+        listEl.innerHTML = `<div class="bg-white rounded-2xl border border-[#E5E1D8] p-8 text-center text-xs sm:text-sm text-slateMuted shadow-soft">No applications match the selected filter.</div>`;
         return;
       }
 
@@ -112,61 +193,61 @@
               <button
                 type="button"
                 data-open-doc="${path}"
-                class="px-3 py-1.5 rounded-lg bg-emeraldDeep/10 text-emeraldDeep hover:bg-emeraldDeep/20 text-xs font-semibold"
+                class="px-3 py-1.5 rounded-lg bg-emeraldDeep/10 text-emeraldDeep hover:bg-emeraldDeep/20 text-xs font-semibold transition-colors"
               >
-                Inspect Private Document #${idx + 1}
+                Inspect Document #${idx + 1}
               </button>
             `).join(" ")
           : "";
 
         return `
-          <div class="bg-white rounded-2xl border border-[#E4E2DA] p-6 space-y-4">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-[#ECEAE3] pb-3">
+          <div class="bg-white rounded-2xl border border-[#E5E1D8] p-4 sm:p-6 space-y-4 shadow-soft">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-[#ECE8DF] pb-3">
               <div>
                 <div class="flex flex-wrap items-center gap-2">
-                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase ${app.applicationType === "scholarship" ? "bg-[#FFF3CD] text-[#664D03]" : "bg-[#CFE2FF] text-[#084298]"}">
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-bold uppercase ${app.applicationType === "scholarship" ? "bg-[#FFF3CD] text-[#664D03]" : "bg-[#CFE2FF] text-[#084298]"}">
                     ${app.applicationType}
                   </span>
-                  <h2 class="text-base font-bold text-charcoal">${course ? course.title : app.courseId}</h2>
+                  <h2 class="text-sm sm:text-base font-bold text-charcoal">${course ? course.title : app.courseId}</h2>
                 </div>
-                <p class="text-xs text-[#4A4F4D] mt-1">
-                  Applicant: <strong>${student?.fullName || app.studentUid}</strong> (${student?.email || ""}) • Mobile: <strong>${student?.mobile || "N/A"}</strong>
+                <p class="text-xs text-slateMuted mt-1">
+                  Applicant: <strong class="text-charcoal">${student?.fullName || app.studentUid}</strong> (${student?.email || ""}) • Mobile: <strong class="text-charcoal">${student?.mobile || "N/A"}</strong>
                 </p>
               </div>
-              <span class="text-xs font-bold uppercase px-3 py-1 rounded-full bg-ivoryWarm border border-[#D4D1C7] self-start">
-                Status: ${app.status.replace(/_/g, " ")}
+              <span class="text-[11px] font-bold uppercase px-3 py-1 rounded-full bg-ivoryWarm border border-[#D8D3C8] self-start">
+                ${app.status.replace(/_/g, " ")}
               </span>
             </div>
 
             ${pay ? `
-              <div class="p-4 rounded-xl bg-ivoryWarm border border-[#E4E2DA] text-xs sm:text-sm grid grid-cols-1 sm:grid-cols-3 gap-2">
-                <div><span class="text-[#5A605D]">UPI Ref:</span> <strong class="font-mono">${pay.upiReference}</strong></div>
-                <div><span class="text-[#5A605D]">Amount:</span> <strong>₹${pay.amount}</strong></div>
-                <div><span class="text-[#5A605D]">Txn Date:</span> <strong>${pay.transactionDate}</strong></div>
+              <div class="p-3.5 rounded-xl bg-ivoryWarm border border-[#E5E1D8] text-xs grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <div><span class="text-slateMuted">UPI Ref:</span> <strong class="font-mono text-charcoal">${pay.upiReference}</strong></div>
+                <div><span class="text-slateMuted">Amount:</span> <strong class="text-charcoal">₹${pay.amount}</strong></div>
+                <div><span class="text-slateMuted">Txn Date:</span> <strong class="text-charcoal">${pay.transactionDate}</strong></div>
               </div>
             ` : ""}
 
             ${schol ? `
-              <div class="p-4 rounded-xl bg-ivoryWarm border border-[#E4E2DA] space-y-2.5 text-xs sm:text-sm">
-                <p><strong>Applicant Statement:</strong> ${schol.statement || "No statement provided."}</p>
+              <div class="p-3.5 rounded-xl bg-ivoryWarm border border-[#E5E1D8] space-y-2 text-xs">
+                <p><strong class="text-charcoal">Applicant Statement:</strong> <span class="text-slateMuted">${schol.statement || "No statement provided."}</span></p>
                 <div class="flex flex-wrap gap-2 pt-1">${docsHtml}</div>
               </div>
             ` : ""}
 
-            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 pt-1">
               <input
                 type="text"
                 id="note-${app.applicationId}"
                 value="${app.reviewNote || ""}"
                 placeholder="Optional reviewer note / reason..."
-                class="flex-1 px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-xs sm:text-sm"
+                class="flex-1 px-3.5 py-2 rounded-xl border border-[#D8D3C8] bg-ivoryWarm/50 text-xs focus:bg-white focus:border-emeraldDeep focus:outline-none"
               />
               <div class="flex flex-wrap gap-2">
                 <button
                   type="button"
                   data-decision="approved"
                   data-app-id="${app.applicationId}"
-                  class="decision-btn px-4 py-2 rounded-xl bg-emeraldDeep hover:bg-forestGreen text-white text-xs font-semibold"
+                  class="decision-btn btn-emerald-gradient px-3.5 py-2 rounded-xl text-white text-xs font-semibold shadow-xs"
                 >
                   Approve &amp; Enroll
                 </button>
@@ -174,7 +255,7 @@
                   type="button"
                   data-decision="more_info_required"
                   data-app-id="${app.applicationId}"
-                  class="decision-btn px-3.5 py-2 rounded-xl bg-[#FFF3CD] hover:bg-[#ffe69c] text-[#664D03] text-xs font-semibold"
+                  class="decision-btn px-3 py-2 rounded-xl bg-[#FFF3CD] hover:bg-[#ffe69c] text-[#664D03] text-xs font-semibold transition-colors"
                 >
                   Request Info
                 </button>
@@ -182,7 +263,7 @@
                   type="button"
                   data-decision="rejected"
                   data-app-id="${app.applicationId}"
-                  class="decision-btn px-3.5 py-2 rounded-xl bg-[#F8D7DA] hover:bg-[#f1aeb5] text-[#842029] text-xs font-semibold"
+                  class="decision-btn px-3 py-2 rounded-xl bg-[#F8D7DA] hover:bg-[#f1aeb5] text-[#842029] text-xs font-semibold transition-colors"
                 >
                   Reject
                 </button>
