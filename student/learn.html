@@ -62,14 +62,14 @@
   <script type="module">
     import {
       collection,
+      doc,
+      getDoc,
       query,
       where,
       getDocs
     } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
     import { db } from "../assets/js/firebase.js";
     import { observeAuthState } from "../assets/js/services/auth-service.js";
-    import { getPublishedCourseById, fetchPublishedModules } from "../assets/js/services/course-service.js";
-    import { getActiveEnrollmentForCourse } from "../assets/js/services/enrollment-service.js";
     import { fetchCourseProgress, markLessonProgress } from "../assets/js/services/progress-service.js";
     import { resolveProtectedFileUrl } from "../assets/js/services/storage-service.js";
 
@@ -84,40 +84,23 @@
     let progressMap = new Map();
     let activeLesson = null;
 
-    // Accept either a YouTube video ID or a full YouTube URL from older lesson records.
-    function getYouTubeVideoId(value) {
-      const raw = (value || "").trim();
+    /**
+     * Extracts clean 11-character YouTube Video ID even if full URL was pasted in Admin
+     */
+    function extractYouTubeId(input) {
+      const raw = String(input || "").trim();
       if (!raw) return "";
-
-      // A normal YouTube video ID is 11 characters.
-      if (/^[A-Za-z0-9_-]{11}$/.test(raw)) return raw;
-
-      try {
-        const url = new URL(raw.startsWith("www.") ? `https://${raw}` : raw);
-        const host = url.hostname.toLowerCase().replace(/^www\./, "");
-        let id = "";
-
-        if (host === "youtu.be") {
-          id = url.pathname.split("/").filter(Boolean)[0] || "";
-        } else if (["youtube.com", "m.youtube.com", "music.youtube.com", "youtube-nocookie.com"].includes(host)) {
-          if (url.pathname === "/watch") id = url.searchParams.get("v") || "";
-          else {
-            const parts = url.pathname.split("/").filter(Boolean);
-            if (["embed", "shorts", "live", "v"].includes(parts[0])) id = parts[1] || "";
-          }
-        }
-
-        return /^[A-Za-z0-9_-]{11}$/.test(id) ? id : "";
-      } catch (_) {
-        return "";
-      }
+      const regExp = /(?:youtube\.com\/(?:watch\?v=|embed\/|v\/|shorts\/|live\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
+      const match = raw.match(regExp);
+      if (match && match[1]) return match[1];
+      return raw;
     }
 
     function buildVideoEmbed(lesson) {
-      const provider = (lesson.videoProvider || "").toLowerCase().trim();
-      const assetId = (lesson.videoAssetId || "").trim();
+      const provider = (lesson.videoProvider || "youtube").toLowerCase();
+      const rawAsset = (lesson.videoAssetId || "").trim();
 
-      if (!assetId) {
+      if (!rawAsset) {
         return `
           <div class="aspect-video rounded-2xl bg-[#102E23] text-white/85 flex flex-col items-center justify-center p-6 text-center">
             <p class="text-sm font-semibold">Video Lesson Not Attached Yet</p>
@@ -126,24 +109,17 @@
         `;
       }
 
-      if (provider === "youtube") {
-        const videoId = getYouTubeVideoId(assetId);
-        if (!videoId) {
-          return `
-            <div class="aspect-video rounded-2xl bg-[#102E23] text-white/90 flex flex-col items-center justify-center p-6 text-center">
-              <p class="text-sm font-semibold">Invalid YouTube Video ID or URL</p>
-              <p class="text-xs text-white/70 mt-2">In Admin → Content, enter the 11-character YouTube video ID or a standard YouTube video link, then publish the lesson again.</p>
-            </div>
-          `;
-        }
+      if (provider === "youtube" || rawAsset.includes("youtu")) {
+        const videoId = extractYouTubeId(rawAsset);
         return `
-          <div class="aspect-video rounded-2xl overflow-hidden bg-black">
+          <div class="aspect-video rounded-2xl overflow-hidden bg-black shadow-sm">
             <iframe
               class="w-full h-full"
-              src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?rel=0"
-              title="${String(lesson.title || "Course lesson").replace(/[&<>"']/g, "")}" 
-              referrerpolicy="strict-origin-when-cross-origin"
+              src="https://www.youtube.com/embed/${encodeURIComponent(videoId)}?rel=0&modestbranding=1"
+              title="${lesson.title || "Video Lesson"}"
+              frameborder="0"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
               allowfullscreen
             ></iframe>
           </div>
@@ -151,12 +127,14 @@
       }
 
       if (provider === "vimeo") {
+        const vimeoId = rawAsset.replace(/^.*vimeo\.com\//, "").split("?")[0];
         return `
-          <div class="aspect-video rounded-2xl overflow-hidden bg-black">
+          <div class="aspect-video rounded-2xl overflow-hidden bg-black shadow-sm">
             <iframe
               class="w-full h-full"
-              src="https://player.vimeo.com/video/${encodeURIComponent(assetId)}"
-              title="${lesson.title}"
+              src="https://player.vimeo.com/video/${encodeURIComponent(vimeoId)}"
+              title="${lesson.title || "Video Lesson"}"
+              frameborder="0"
               allow="autoplay; fullscreen; picture-in-picture"
               allowfullscreen
             ></iframe>
@@ -164,13 +142,14 @@
         `;
       }
 
-      if (provider === "bunny" && assetId.includes("/")) {
+      if (provider === "bunny" && rawAsset.includes("/")) {
         return `
-          <div class="aspect-video rounded-2xl overflow-hidden bg-black">
+          <div class="aspect-video rounded-2xl overflow-hidden bg-black shadow-sm">
             <iframe
               class="w-full h-full"
-              src="https://iframe.mediadelivery.net/embed/${assetId}"
-              title="${lesson.title}"
+              src="https://iframe.mediadelivery.net/embed/${rawAsset}"
+              title="${lesson.title || "Video Lesson"}"
+              frameborder="0"
               allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture"
               allowfullscreen
             ></iframe>
@@ -181,7 +160,7 @@
       return `
         <div class="aspect-video rounded-2xl bg-[#102E23] text-white p-6 flex flex-col items-center justify-center text-center">
           <p class="text-sm font-semibold">Protected Video Reference Configured</p>
-          <p class="text-xs text-white/70 mt-1">Provider: ${lesson.videoProvider || "Custom"} • Asset ID: ${assetId}</p>
+          <p class="text-xs text-white/70 mt-1">Provider: ${lesson.videoProvider || "Custom"} • Asset ID: ${rawAsset}</p>
         </div>
       `;
     }
@@ -208,14 +187,32 @@
       }
     }
 
+    function renderLessonButton(les) {
+      const selected = les.lessonId === activeLesson.lessonId;
+      const done = Boolean(progressMap.get(les.lessonId)?.completed);
+      return `
+        <button
+          type="button"
+          data-select-lesson="${les.lessonId}"
+          class="w-full text-left px-4 py-3 flex items-start justify-between gap-2.5 transition-colors ${selected ? "bg-emeraldDeep/10 text-emeraldDeep font-semibold" : "hover:bg-ivoryWarm text-charcoal"}"
+        >
+          <span class="text-xs sm:text-sm leading-snug">${les.title}</span>
+          <span class="shrink-0 mt-0.5 w-4 h-4 rounded-full flex items-center justify-center text-[10px] ${done ? "bg-emeraldDeep text-white" : "border border-[#C6C2B6] text-transparent"}">
+            ✓
+          </span>
+        </button>
+      `;
+    }
+
     function renderPlayer() {
       updateProgressHeader();
 
       if (lessons.length === 0) {
         root.innerHTML = `
-          <div class="bg-white rounded-2xl border border-[#E4E2DA] p-8 text-center max-w-lg mx-auto">
+          <div class="bg-white rounded-2xl border border-[#E4E2DA] p-8 text-center max-w-lg mx-auto space-y-3">
             <h2 class="text-lg font-bold text-charcoal">No Published Lessons Yet</h2>
-            <p class="mt-2 text-sm text-[#4A4F4D]">Your enrollment is active! Lessons will appear here as soon as the instructor publishes them.</p>
+            <p class="text-sm text-[#4A4F4D]">Your enrollment is active! Lessons will appear here as soon as the instructor publishes them for this course.</p>
+            <a href="./index.html" class="inline-block mt-2 px-5 py-2 rounded-xl bg-emeraldDeep text-white text-xs font-semibold">Back to Dashboard</a>
           </div>
         `;
         return;
@@ -227,7 +224,11 @@
 
       const isCompleted = Boolean(progressMap.get(activeLesson.lessonId)?.completed);
 
-      const sidebarHtml = modules.map((mod, mIdx) => {
+      // Group lessons by module, plus fallback section for any lessons without a matching module
+      const knownModIds = new Set(modules.map((m) => m.moduleId));
+      const orphanLessons = lessons.filter((l) => !knownModIds.has(l.moduleId));
+
+      let sidebarHtml = modules.map((mod, mIdx) => {
         const modLessons = lessons.filter((l) => l.moduleId === mod.moduleId);
         return `
           <div class="border-b border-[#ECEAE3] last:border-b-0">
@@ -236,26 +237,26 @@
               <h3 class="text-sm font-bold text-charcoal">${mod.title}</h3>
             </div>
             <div class="divide-y divide-[#F2F0E8]">
-              ${modLessons.map((les) => {
-                const selected = les.lessonId === activeLesson.lessonId;
-                const done = Boolean(progressMap.get(les.lessonId)?.completed);
-                return `
-                  <button
-                    type="button"
-                    data-select-lesson="${les.lessonId}"
-                    class="w-full text-left px-4 py-3 flex items-start justify-between gap-2.5 transition-colors ${selected ? "bg-emeraldDeep/10 text-emeraldDeep font-semibold" : "hover:bg-ivoryWarm text-charcoal"}"
-                  >
-                    <span class="text-xs sm:text-sm leading-snug">${les.title}</span>
-                    <span class="shrink-0 mt-0.5 w-4 h-4 rounded-full flex items-center justify-center text-[10px] ${done ? "bg-emeraldDeep text-white" : "border border-[#C6C2B6] text-transparent"}">
-                      ✓
-                    </span>
-                  </button>
-                `;
-              }).join("")}
+              ${modLessons.length > 0
+                ? modLessons.map(renderLessonButton).join("")
+                : `<p class="px-4 py-3 text-xs text-[#5A605D]">No lessons in this module yet.</p>`}
             </div>
           </div>
         `;
       }).join("");
+
+      if (orphanLessons.length > 0) {
+        sidebarHtml += `
+          <div class="border-b border-[#ECEAE3] last:border-b-0">
+            <div class="px-4 py-3 bg-ivoryWarm/80">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-emeraldDeep">Course Lessons</span>
+            </div>
+            <div class="divide-y divide-[#F2F0E8]">
+              ${orphanLessons.map(renderLessonButton).join("")}
+            </div>
+          </div>
+        `;
+      }
 
       root.innerHTML = `
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -354,14 +355,32 @@
       currentUser = user;
 
       if (!courseId) {
+        document.getElementById("header-course-title").textContent = "Invalid Course";
         root.innerHTML = `<div class="p-8 bg-white rounded-2xl border border-[#E4E2DA] text-center">Invalid course link.</div>`;
         return;
       }
 
       try {
-        // Server-verified enrollment gate
-        const enrollment = await getActiveEnrollmentForCourse(user.uid, courseId);
-        if (!enrollment) {
+        // 1. Check Active Enrollment directly via deterministic ID (uid_courseId) with query fallback
+        let hasEnrollment = false;
+        const directEnrSnap = await getDoc(doc(db, "enrollments", `${user.uid}_${courseId}`));
+        if (directEnrSnap.exists() && ["active", "completed"].includes(directEnrSnap.data().status)) {
+          hasEnrollment = true;
+        } else {
+          const enrQuery = await getDocs(query(
+            collection(db, "enrollments"),
+            where("studentUid", "==", user.uid)
+          ));
+          enrQuery.forEach((d) => {
+            const data = d.data();
+            if (data.courseId === courseId && ["active", "completed"].includes(data.status)) {
+              hasEnrollment = true;
+            }
+          });
+        }
+
+        if (!hasEnrollment) {
+          document.getElementById("header-course-title").textContent = "Enrollment Required";
           root.innerHTML = `
             <div class="max-w-lg mx-auto bg-white rounded-2xl border border-[#E5B8B8] p-8 text-center space-y-4">
               <span class="inline-block px-3 py-1 rounded-full bg-[#F8D7DA] text-[#842029] text-xs font-bold">Access Restricted</span>
@@ -382,22 +401,34 @@
           return;
         }
 
-        const [course, mods, lessonsSnap, progressList] = await Promise.all([
-          getPublishedCourseById(courseId),
-          fetchPublishedModules(courseId),
-          getDocs(query(
-            collection(db, "lessons"),
-            where("courseId", "==", courseId),
-            where("published", "==", true)
-          )),
-          fetchCourseProgress(user.uid, courseId)
+        // 2. Fetch Course, Modules & Lessons using single-field where() so NO composite index is needed
+        const [courseSnap, modsSnap, lessonsSnap, progressList] = await Promise.all([
+          getDoc(doc(db, "courses", courseId)),
+          getDocs(query(collection(db, "modules"), where("courseId", "==", courseId))),
+          getDocs(query(collection(db, "lessons"), where("courseId", "==", courseId))),
+          fetchCourseProgress(user.uid, courseId).catch(() => [])
         ]);
 
-        document.getElementById("header-course-title").textContent = course?.title || "Course Player";
-        modules = mods;
+        const courseData = courseSnap.exists() ? courseSnap.data() : null;
+        document.getElementById("header-course-title").textContent = courseData?.title || "Course Player";
+
+        const fetchedMods = [];
+        modsSnap.forEach((d) => {
+          const data = d.data();
+          if (data.published !== false) {
+            fetchedMods.push({ moduleId: d.id, ...data });
+          }
+        });
+        fetchedMods.sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
+        modules = fetchedMods;
 
         const fetchedLessons = [];
-        lessonsSnap.forEach((d) => fetchedLessons.push({ lessonId: d.id, ...d.data() }));
+        lessonsSnap.forEach((d) => {
+          const data = d.data();
+          if (data.published !== false) {
+            fetchedLessons.push({ lessonId: d.id, ...data });
+          }
+        });
         fetchedLessons.sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
         lessons = fetchedLessons;
 
@@ -405,9 +436,11 @@
         renderPlayer();
       } catch (err) {
         console.error("Course player error:", err);
+        document.getElementById("header-course-title").textContent = "Error Loading Course";
         root.innerHTML = `
-          <div class="p-6 rounded-2xl bg-[#FDF4F4] border border-[#E5B8B8] text-sm text-[#7A2020]">
-            <strong>Access Denied or Error:</strong> ${err.message || "Unable to load protected lesson content."}
+          <div class="p-6 rounded-2xl bg-[#FDF4F4] border border-[#E5B8B8] text-sm text-[#7A2020] space-y-2">
+            <p><strong>Unable to load course content:</strong> ${err.message || "Permission denied."}</p>
+            <p class="text-xs">If you see a Firestore permission error, ensure the latest <code>firestore.rules</code> file is published in Firebase Console.</p>
           </div>
         `;
       }
