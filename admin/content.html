@@ -1,279 +1,252 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- FILE PATH: admin/content.html -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Course &amp; Lesson Content Manager — Admin Portal</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230F4C36'/%3E%3Cstop offset='100%25' stop-color='%2308291D'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Crect x='18' y='18' width='28' height='28' fill='none' stroke='%23E2B14C' stroke-width='3'/%3E%3Crect x='18' y='18' width='28' height='28' transform='rotate(45 32 32)' fill='none' stroke='%23E2B14C' stroke-width='3'/%3E%3C/svg%3E" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <title>Course, Lesson, 5-Set Quiz &amp; Final Exam Builder — Admin Portal</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23145A40'/%3E%3Crect x='18' y='18' width='28' height='28' fill='none' stroke='%23D6A641' stroke-width='3'/%3E%3Crect x='18' y='18' width='28' height='28' transform='rotate(45 32 32)' fill='none' stroke='%23D6A641' stroke-width='3'/%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            emeraldDeep: '#0F4C36',
-            emeraldRich: '#146146',
-            emeraldDark: '#07271B',
-            forestGreen: '#195E3E',
-            ivoryWarm: '#FBF9F5',
-            ivorySoft: '#F4F1EA',
-            goldMuted: '#D6A33E',
-            goldBright: '#E8BD62',
-            charcoal: '#1C2421',
-            slateMuted: '#53605B',
-          },
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
-          },
-          boxShadow: {
-            soft: '0 4px 18px -2px rgba(15, 76, 54, 0.06)',
+            emeraldDeep: '#145A40',
+            forestGreen: '#1B5E20',
+            ivoryWarm: '#FAF9F6',
+            goldMuted: '#D6A641',
+            charcoal: '#292929',
           }
         }
       }
     };
   </script>
-  <style>
-    body { background-color: #FBF9F5; color: #1C2421; font-family: 'Inter', system-ui, sans-serif; }
-    h1, h2, h3 { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
-    .btn-emerald-gradient {
-      background: linear-gradient(135deg, #146146 0%, #0F4C36 60%, #0A3827 100%);
-      transition: all 0.2s ease;
-    }
-    .btn-emerald-gradient:hover {
-      background: linear-gradient(135deg, #187252 0%, #12583F 60%, #0C422E 100%);
-    }
-  </style>
 </head>
-<body class="antialiased min-h-screen flex flex-col">
+<body class="bg-ivoryWarm text-charcoal antialiased min-h-screen flex flex-col">
 
-  <!-- Unified 5-Icon Top Admin Navigation Bar -->
-  <header class="sticky top-0 z-40 bg-gradient-to-r from-emeraldDark via-emeraldDeep to-emeraldRich text-white shadow-md border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
-      <!-- Brand Logo -->
-      <a href="./index.html" class="flex items-center gap-2.5 shrink-0">
-        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-white/10 border border-goldMuted/40 flex items-center justify-center text-goldBright shadow-xs">
-          <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-            <rect x="7" y="7" width="18" height="18" stroke="currentColor" stroke-width="2" />
-            <rect x="7" y="7" width="18" height="18" transform="rotate(45 16 16)" stroke="currentColor" stroke-width="2" />
-          </svg>
-        </div>
-        <div class="hidden sm:block leading-tight">
-          <span class="font-display font-bold text-xs sm:text-sm text-white block tracking-tight">Islamic Learning Academy</span>
-          <span class="text-[10px] font-bold text-goldBright uppercase tracking-widest">Admin Portal</span>
-        </div>
-      </a>
-
-      <!-- 5-Icon Top Navigation -->
-      <nav class="flex items-center justify-around sm:justify-end gap-1 sm:gap-2 flex-1 sm:flex-initial max-w-md sm:max-w-none" aria-label="Admin Top Navigation">
-        <!-- 1. Overview -->
-        <a href="./index.html" class="flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl text-white/80 hover:text-white hover:bg-white/10 text-[10px] sm:text-xs font-medium transition-all">
-          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
-          </svg>
-          <span>Overview</span>
-        </a>
-
-        <!-- 2. Reviews -->
-        <a href="./reviews.html" class="flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl text-white/80 hover:text-white hover:bg-white/10 text-[10px] sm:text-xs font-medium transition-all">
-          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z" />
-          </svg>
-          <span>Reviews</span>
-        </a>
-
-        <!-- 3. Content (Active) -->
-        <a href="./content.html" class="flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl bg-white/15 text-goldBright ring-1 ring-goldMuted/40 text-[10px] sm:text-xs font-bold transition-all">
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M11.25 4.533A9.707 9.707 0 006 3a9.735 9.735 0 00-3.25.555.75.75 0 00-.5.707v14.25a.75.75 0 001 .707A8.237 8.237 0 016 18.75c1.995 0 3.823.707 5.25 1.886V4.533zM12.75 20.636A8.214 8.214 0 0118 18.75c.966 0 1.89.166 2.75.47a.75.75 0 001-.708V4.262a.75.75 0 00-.5-.707A9.735 9.735 0 0018 3a9.707 9.707 0 00-5.25 1.533v16.103z" />
-          </svg>
-          <span>Content</span>
-        </a>
-
-        <!-- 4. Manage -->
-        <a href="./manage.html" class="flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl text-white/80 hover:text-white hover:bg-white/10 text-[10px] sm:text-xs font-medium transition-all">
-          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M10.343 3.94c.09-.542.56-.94 1.11-.94h1.093c.55 0 1.02.398 1.11.94l.149.894c.07.424.384.764.78.93.398.164.855.142 1.205-.108l.737-.527a1.125 1.125 0 011.45.12l.773.774c.39.389.44 1.002.12 1.45l-.527.737c-.25.35-.272.806-.107 1.204.165.397.505.71.93.78l.893.15c.543.09.94.56.94 1.109v1.094c0 .55-.397 1.02-.94 1.11l-.893.149c-.425.07-.765.383-.93.78-.165.398-.143.854.107 1.204l.527.738c.32.447.269 1.06-.12 1.45l-.774.773a1.125 1.125 0 01-1.449.12l-.738-.527c-.35-.25-.806-.272-1.203-.107-.397.165-.71.505-.781.929l-.149.894c-.09.542-.56.94-1.11.94h-1.094c-.55 0-1.019-.398-1.11-.94l-.148-.894c-.071-.424-.384-.764-.781-.93-.398-.164-.854-.142-1.204.108l-.738.527c-.447.32-1.06.269-1.45-.12l-.773-.774a1.125 1.125 0 01-.12-1.45l.527-.737c.25-.35.273-.806.108-1.204-.165-.397-.505-.71-.93-.78l-.894-.15c-.542-.09-.94-.56-.94-1.109v-1.094c0-.55.398-1.02.94-1.11l.894-.149c.424-.07.765-.383.93-.78.165-.398.143-.854-.107-1.204l-.527-.738a1.125 1.125 0 01.12-1.45l.773-.773a1.125 1.125 0 011.45-.12l.737.527c.35.25.807.272 1.204.107.397-.165.71-.505.78-.929l.15-.894z" />
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-          </svg>
-          <span>Manage</span>
-        </a>
-
-        <!-- 5. Logout -->
-        <button id="admin-logout-btn" type="button" class="flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-red-200 hover:text-white border border-red-400/20 text-[10px] sm:text-xs font-semibold transition-all">
-          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" />
-          </svg>
-          <span>Logout</span>
-        </button>
+  <header class="sticky top-0 z-40 bg-emeraldDeep text-white border-b border-forestGreen">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span class="px-2.5 py-1 rounded bg-goldMuted text-charcoal text-xs font-bold uppercase">Admin</span>
+        <span class="font-bold text-sm sm:text-base">Courses, Lessons &amp; 5-Set Assessments</span>
+      </div>
+      <nav class="flex items-center gap-5 text-xs sm:text-sm">
+        <a href="./index.html" class="hover:text-goldMuted">Overview</a>
+        <a href="./reviews.html" class="hover:text-goldMuted">Reviews</a>
+        <a href="./content.html" class="font-bold text-goldMuted">Content</a>
+        <a href="./manage.html" class="hover:text-goldMuted">Manage</a>
       </nav>
     </div>
   </header>
 
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8 space-y-6">
-    <div id="content-alert" class="hidden p-3.5 rounded-xl text-xs sm:text-sm border"></div>
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <div id="content-alert" class="hidden p-4 rounded-xl text-sm border"></div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
+    <!-- Top Row: Course, Module, Lesson Creation -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
 
       <!-- 1. Create Course -->
-      <form id="create-course-form" class="bg-white rounded-2xl border border-[#E5E1D8] p-5 space-y-3.5 shadow-soft">
-        <div class="flex items-center gap-2 border-b border-[#ECE8DF] pb-2.5">
-          <span class="w-6 h-6 rounded-lg bg-emeraldDeep text-white text-xs font-bold flex items-center justify-center">1</span>
-          <h2 class="text-base font-bold text-charcoal">Create Course</h2>
+      <form id="create-course-form" class="bg-white rounded-2xl border border-[#E4E2DA] p-6 space-y-4">
+        <h2 class="text-lg font-bold border-b border-[#ECEAE3] pb-2">1. Create Course</h2>
+
+        <div>
+          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Course Title (English) *</label>
+          <input id="crs-title" type="text" required placeholder="e.g., Foundations of Fiqh" class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm" />
         </div>
 
         <div>
-          <label class="block text-[11px] font-bold uppercase text-slateMuted mb-1">Course Title (English) *</label>
-          <input id="crs-title" type="text" required placeholder="e.g., Foundations of Fiqh" class="w-full px-3.5 py-2 rounded-xl border border-[#D8D3C8] bg-ivoryWarm/50 text-xs sm:text-sm focus:bg-white focus:border-emeraldDeep focus:outline-none" />
+          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Course Title (Malayalam)</label>
+          <input id="crs-title-ml" type="text" placeholder="മലയാളം തലക്കെട്ട്" class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm" />
         </div>
 
         <div>
-          <label class="block text-[11px] font-bold uppercase text-slateMuted mb-1">Course Title (Malayalam)</label>
-          <input id="crs-title-ml" type="text" placeholder="മലയാളം തലക്കെട്ട്" class="w-full px-3.5 py-2 rounded-xl border border-[#D8D3C8] bg-ivoryWarm/50 text-xs sm:text-sm focus:bg-white focus:border-emeraldDeep focus:outline-none" />
+          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Description *</label>
+          <textarea id="crs-desc" rows="3" required class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm"></textarea>
         </div>
 
-        <div>
-          <label class="block text-[11px] font-bold uppercase text-slateMuted mb-1">Cover Image URL (ImgBB Direct Link)</label>
-          <input id="crs-image-url" type="url" placeholder="https://i.ibb.co/..." class="w-full px-3.5 py-2 rounded-xl border border-[#D8D3C8] bg-ivoryWarm/50 text-xs sm:text-sm focus:bg-white focus:border-emeraldDeep focus:outline-none" />
-          <p class="mt-1 text-[10px] text-slateMuted">Optional: Direct image link for course banner.</p>
-        </div>
-
-        <div>
-          <label class="block text-[11px] font-bold uppercase text-slateMuted mb-1">Description *</label>
-          <textarea id="crs-desc" rows="2" required class="w-full px-3.5 py-2 rounded-xl border border-[#D8D3C8] bg-ivoryWarm/50 text-xs sm:text-sm focus:bg-white focus:border-emeraldDeep focus:outline-none"></textarea>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2.5">
+        <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-[11px] font-bold uppercase text-slateMuted mb-1">Fee (INR)</label>
-            <input id="crs-fee" type="number" min="0" placeholder="500" class="w-full px-3 py-2 rounded-xl border border-[#D8D3C8] bg-ivoryWarm/50 text-xs sm:text-sm focus:bg-white focus:border-emeraldDeep focus:outline-none" />
+            <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Fee (INR)</label>
+            <input id="crs-fee" type="number" min="0" placeholder="500" class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm" />
           </div>
           <div>
-            <label class="block text-[11px] font-bold uppercase text-slateMuted mb-1">Language</label>
-            <select id="crs-lang" class="w-full px-3 py-2 rounded-xl border border-[#D8D3C8] bg-ivoryWarm/50 text-xs sm:text-sm focus:bg-white focus:border-emeraldDeep focus:outline-none">
+            <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Language</label>
+            <select id="crs-lang" class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm">
               <option value="Malayalam">Malayalam</option>
               <option value="English">English</option>
             </select>
           </div>
         </div>
 
-        <div class="space-y-2 text-xs pt-1">
-          <label class="flex items-center gap-2 cursor-pointer">
-            <input id="crs-schol" type="checkbox" checked class="rounded text-emeraldDeep focus:ring-emeraldDeep" />
-            <span>Enable Scholarship Applications</span>
+        <div class="space-y-2 text-xs">
+          <label class="flex items-center gap-2">
+            <input id="crs-schol" type="checkbox" checked class="rounded text-emeraldDeep" />
+            <span>Enable Scholarship Applications for this course</span>
           </label>
-          <label class="flex items-center gap-2 cursor-pointer">
-            <input id="crs-pub" type="checkbox" checked class="rounded text-emeraldDeep focus:ring-emeraldDeep" />
-            <span>Publish immediately to catalogue</span>
+          <label class="flex items-center gap-2">
+            <input id="crs-pub" type="checkbox" checked class="rounded text-emeraldDeep" />
+            <span>Publish immediately to public catalogue</span>
           </label>
         </div>
 
-        <button type="submit" class="btn-emerald-gradient w-full py-2.5 rounded-xl text-white text-xs sm:text-sm font-semibold shadow-xs">
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-emeraldDeep hover:bg-forestGreen text-white text-sm font-semibold">
           Save Course
         </button>
       </form>
 
       <!-- 2. Create Module -->
-      <form id="create-module-form" class="bg-white rounded-2xl border border-[#E5E1D8] p-5 space-y-3.5 shadow-soft">
-        <div class="flex items-center gap-2 border-b border-[#ECE8DF] pb-2.5">
-          <span class="w-6 h-6 rounded-lg bg-emeraldDeep text-white text-xs font-bold flex items-center justify-center">2</span>
-          <h2 class="text-base font-bold text-charcoal">Add Module to Course</h2>
+      <form id="create-module-form" class="bg-white rounded-2xl border border-[#E4E2DA] p-6 space-y-4">
+        <h2 class="text-lg font-bold border-b border-[#ECEAE3] pb-2">2. Add Module to Course</h2>
+
+        <div>
+          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Select Course *</label>
+          <select id="mod-course" required class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm"></select>
         </div>
 
         <div>
-          <label class="block text-[11px] font-bold uppercase text-slateMuted mb-1">Select Course *</label>
-          <select id="mod-course" required class="w-full px-3.5 py-2 rounded-xl border border-[#D8D3C8] bg-ivoryWarm/50 text-xs sm:text-sm focus:bg-white focus:border-emeraldDeep focus:outline-none"></select>
+          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Module Title *</label>
+          <input id="mod-title" type="text" required placeholder="e.g., Module 1: Introduction" class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm" />
         </div>
 
         <div>
-          <label class="block text-[11px] font-bold uppercase text-slateMuted mb-1">Module Title *</label>
-          <input id="mod-title" type="text" required placeholder="e.g., Module 1: Introduction" class="w-full px-3.5 py-2 rounded-xl border border-[#D8D3C8] bg-ivoryWarm/50 text-xs sm:text-sm focus:bg-white focus:border-emeraldDeep focus:outline-none" />
+          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Display Order</label>
+          <input id="mod-order" type="number" min="1" value="1" required class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm" />
         </div>
 
-        <div>
-          <label class="block text-[11px] font-bold uppercase text-slateMuted mb-1">Display Order</label>
-          <input id="mod-order" type="number" min="1" value="1" required class="w-full px-3.5 py-2 rounded-xl border border-[#D8D3C8] bg-ivoryWarm/50 text-xs sm:text-sm focus:bg-white focus:border-emeraldDeep focus:outline-none" />
-        </div>
-
-        <button type="submit" class="btn-emerald-gradient w-full py-2.5 rounded-xl text-white text-xs sm:text-sm font-semibold shadow-xs">
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-emeraldDeep hover:bg-forestGreen text-white text-sm font-semibold">
           Add Module
         </button>
       </form>
 
       <!-- 3. Create Lesson -->
-      <form id="create-lesson-form" class="bg-white rounded-2xl border border-[#E5E1D8] p-5 space-y-3.5 shadow-soft">
-        <div class="flex items-center gap-2 border-b border-[#ECE8DF] pb-2.5">
-          <span class="w-6 h-6 rounded-lg bg-emeraldDeep text-white text-xs font-bold flex items-center justify-center">3</span>
-          <h2 class="text-base font-bold text-charcoal">Add Lesson (Video &amp; PDF)</h2>
+      <form id="create-lesson-form" class="bg-white rounded-2xl border border-[#E4E2DA] p-6 space-y-4">
+        <h2 class="text-lg font-bold border-b border-[#ECEAE3] pb-2">3. Add Lesson (Video &amp; Base64 Material)</h2>
+
+        <div>
+          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Course *</label>
+          <select id="les-course" required class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm"></select>
         </div>
 
         <div>
-          <label class="block text-[11px] font-bold uppercase text-slateMuted mb-1">Course *</label>
-          <select id="les-course" required class="w-full px-3.5 py-2 rounded-xl border border-[#D8D3C8] bg-ivoryWarm/50 text-xs sm:text-sm focus:bg-white focus:border-emeraldDeep focus:outline-none"></select>
-        </div>
-
-        <div>
-          <label class="block text-[11px] font-bold uppercase text-slateMuted mb-1">Module *</label>
-          <select id="les-module" required class="w-full px-3.5 py-2 rounded-xl border border-[#D8D3C8] bg-ivoryWarm/50 text-xs sm:text-sm focus:bg-white focus:border-emeraldDeep focus:outline-none">
+          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Module *</label>
+          <select id="les-module" required class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm">
             <option value="">Select a course first</option>
           </select>
         </div>
 
         <div>
-          <label class="block text-[11px] font-bold uppercase text-slateMuted mb-1">Lesson Title (English) *</label>
-          <input id="les-title" type="text" required class="w-full px-3.5 py-2 rounded-xl border border-[#D8D3C8] bg-ivoryWarm/50 text-xs sm:text-sm focus:bg-white focus:border-emeraldDeep focus:outline-none" />
+          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Lesson Title (English) *</label>
+          <input id="les-title" type="text" required class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm" />
         </div>
 
         <div>
-          <label class="block text-[11px] font-bold uppercase text-slateMuted mb-1">Lesson Title (Malayalam)</label>
-          <input id="les-title-ml" type="text" class="w-full px-3.5 py-2 rounded-xl border border-[#D8D3C8] bg-ivoryWarm/50 text-xs sm:text-sm focus:bg-white focus:border-emeraldDeep focus:outline-none" />
+          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Lesson Title (Malayalam)</label>
+          <input id="les-title-ml" type="text" class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm" />
         </div>
 
-        <div class="grid grid-cols-2 gap-2.5">
+        <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-[11px] font-bold uppercase text-slateMuted mb-1">Video Host</label>
-            <select id="les-provider" class="w-full px-3 py-2 rounded-xl border border-[#D8D3C8] bg-ivoryWarm/50 text-xs focus:bg-white focus:border-emeraldDeep focus:outline-none">
-              <option value="youtube">YouTube</option>
-              <option value="bunny">Bunny Stream</option>
-              <option value="vimeo">Vimeo</option>
+            <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Video Host</label>
+            <select id="les-provider" class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm">
+              <option value="youtube">YouTube (Link or ID)</option>
             </select>
           </div>
           <div>
-            <label class="block text-[11px] font-bold uppercase text-slateMuted mb-1">Link or Video ID</label>
-            <input id="les-video-id" type="text" placeholder="URL or ID" class="w-full px-3 py-2 rounded-xl border border-[#D8D3C8] bg-ivoryWarm/50 text-xs focus:bg-white focus:border-emeraldDeep focus:outline-none" />
+            <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">YouTube Link or Video ID</label>
+            <input id="les-video-id" type="text" placeholder="Paste YouTube URL or ID" class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm" />
           </div>
         </div>
 
         <div>
-          <label class="block text-[11px] font-bold uppercase text-slateMuted mb-1">Lesson Summary / Notes</label>
-          <textarea id="les-desc" rows="2" class="w-full px-3.5 py-2 rounded-xl border border-[#D8D3C8] bg-ivoryWarm/50 text-xs sm:text-sm focus:bg-white focus:border-emeraldDeep focus:outline-none"></textarea>
+          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Lesson Notes / Summary</label>
+          <textarea id="les-desc" rows="2" class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm"></textarea>
         </div>
 
-        <div class="grid grid-cols-12 gap-2.5 items-end">
-          <div class="col-span-8">
-            <label class="block text-[11px] font-bold uppercase text-slateMuted mb-1">Study PDF (Optional)</label>
-            <input id="les-pdf" type="file" accept=".pdf" class="w-full text-[11px] file:mr-2 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-semibold file:bg-emeraldDeep/10 file:text-emeraldDeep" />
-          </div>
-          <div class="col-span-4">
-            <label class="block text-[11px] font-bold uppercase text-slateMuted mb-1">Order</label>
-            <input id="les-order" type="number" min="1" value="1" required class="w-full px-3 py-1.5 rounded-xl border border-[#D8D3C8] bg-ivoryWarm/50 text-xs focus:bg-white focus:border-emeraldDeep focus:outline-none" />
-          </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Base64 Study Material (Image / Small PDF, Optional)</label>
+          <input id="les-pdf" type="file" accept=".pdf,image/jpeg,image/png,image/webp" class="w-full text-xs" />
         </div>
 
-        <button id="save-lesson-btn" type="submit" class="btn-emerald-gradient w-full py-2.5 rounded-xl text-white text-xs sm:text-sm font-semibold shadow-xs">
+        <div>
+          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Lesson Order</label>
+          <input id="les-order" type="number" min="1" value="1" required class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm" />
+        </div>
+
+        <button id="save-lesson-btn" type="submit" class="w-full py-2.5 rounded-xl bg-emeraldDeep hover:bg-forestGreen text-white text-sm font-semibold">
           Publish Lesson
         </button>
       </form>
 
     </div>
 
+    <!-- 4. 5-SET LESSON QUIZ & 5-SET COURSE FINAL EXAM BUILDER (80% PASS RULE) -->
+    <section class="bg-white rounded-2xl border-2 border-emeraldDeep/25 p-6 sm:p-8 space-y-6">
+      <div class="border-b border-[#ECEAE3] pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emeraldDeep">Randomized 5-Set Question Bank</span>
+          <h2 class="text-xl font-bold mt-0.5">4. Lesson Quiz (Optional) &amp; Course Final Exam Builder</h2>
+          <p class="text-xs sm:text-sm text-[#4A4F4D] mt-1">
+            Configure up to <strong>5 randomized Question Sets</strong> (each question having <strong>4 options</strong>) for any Lesson Quiz or for the Course Final Exam (requires <strong>80%</strong> to qualify for certificate).
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div>
+          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Assessment Target *</label>
+          <select id="assess-target-type" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D4D1C7] text-sm font-semibold">
+            <option value="lesson_quiz">Lesson Quiz (Optional per Lesson)</option>
+            <option value="final_exam">Course Final Exam (80% Certificate Pass)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Select Course *</label>
+          <select id="assess-course" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D4D1C7] text-sm"></select>
+        </div>
+
+        <div id="assess-lesson-wrap">
+          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Select Lesson *</label>
+          <select id="assess-lesson" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D4D1C7] text-sm">
+            <option value="">Select course first</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Set Tabs (Set 1 to Set 5) -->
+      <div class="flex flex-wrap items-center gap-2 border-b border-[#ECEAE3] pb-3" id="set-tabs">
+        <button type="button" data-set-tab="0" class="set-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-emeraldDeep text-white">Set 1</button>
+        <button type="button" data-set-tab="1" class="set-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-ivoryWarm border border-[#D4D1C7]">Set 2</button>
+        <button type="button" data-set-tab="2" class="set-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-ivoryWarm border border-[#D4D1C7]">Set 3</button>
+        <button type="button" data-set-tab="3" class="set-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-ivoryWarm border border-[#D4D1C7]">Set 4</button>
+        <button type="button" data-set-tab="4" class="set-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-ivoryWarm border border-[#D4D1C7]">Set 5</button>
+      </div>
+
+      <!-- Active Set Editor -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 id="active-set-heading" class="text-base font-bold text-charcoal">Editing Set 1 Questions</h3>
+          <button type="button" id="add-question-btn" class="px-4 py-2 rounded-xl bg-emeraldDeep/10 text-emeraldDeep hover:bg-emeraldDeep/20 text-xs font-bold">
+            + Add Question to This Set
+          </button>
+        </div>
+
+        <div id="set-questions-container" class="space-y-4"></div>
+
+        <div class="pt-2 flex flex-wrap items-center gap-3">
+          <button type="button" id="save-all-sets-btn" class="px-6 py-3 rounded-xl bg-emeraldDeep hover:bg-forestGreen text-white font-semibold text-sm transition-colors">
+            Save All 5 Sets to Firestore
+          </button>
+          <span class="text-xs text-[#5A605D]">Students will automatically receive one of the populated sets at random.</span>
+        </div>
+      </div>
+    </section>
+
     <!-- Existing Courses List -->
-    <section class="bg-white rounded-2xl border border-[#E5E1D8] p-5 sm:p-6 space-y-3 shadow-soft">
-      <h2 class="text-base sm:text-lg font-bold text-charcoal">Configured Courses</h2>
-      <div id="courses-table" class="divide-y divide-[#ECE8DF] text-xs sm:text-sm"></div>
+    <section class="bg-white rounded-2xl border border-[#E4E2DA] p-6 space-y-4">
+      <h2 class="text-lg font-bold">Configured Courses</h2>
+      <div id="courses-table" class="divide-y divide-[#ECEAE3] text-sm"></div>
     </section>
   </main>
 
@@ -284,26 +257,27 @@
     import {
       verifyAdminAccess,
       fetchAllAdminCourses,
+      fetchAllAdminLessons,
       createOrUpdateCourse,
       createModule,
       createLesson,
-      uploadLessonPrivatePdf
+      uploadLessonPrivatePdf,
+      saveLessonQuizSetsAdmin,
+      saveCourseFinalExamSetsAdmin
     } from "../assets/js/services/admin-service.js";
 
-    document.getElementById("admin-logout-btn").addEventListener("click", async () => {
-      await logoutAccount();
-      window.location.href = "./login.html";
-    });
-
     let adminUser = null;
+    let allCourses = [];
+    let allLessons = [];
     const alertEl = document.getElementById("content-alert");
 
     function notify(msg, ok = true) {
       alertEl.className = ok
-        ? "p-3.5 rounded-xl text-xs sm:text-sm border bg-[#EDF7F2] border-[#A8D5BE] text-[#0F5132]"
-        : "p-3.5 rounded-xl text-xs sm:text-sm border bg-[#FDF4F4] border-[#E5B8B8] text-[#7A2020]";
+        ? "p-4 rounded-xl text-sm border bg-[#EDF7F2] border-[#A8D5BE] text-[#0F5132]"
+        : "p-4 rounded-xl text-sm border bg-[#FDF4F4] border-[#E5B8B8] text-[#7A2020]";
       alertEl.textContent = msg;
       alertEl.classList.remove("hidden");
+      alertEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
     function normalizeVideoAsset(provider, rawValue) {
@@ -316,6 +290,208 @@
       }
       return val;
     }
+
+    let fiveSetsState = [
+      { setNumber: 1, questions: [] },
+      { setNumber: 2, questions: [] },
+      { setNumber: 3, questions: [] },
+      { setNumber: 4, questions: [] },
+      { setNumber: 5, questions: [] }
+    ];
+    let currentSetIdx = 0;
+
+    function createBlankQuestion() {
+      return {
+        question: "",
+        options: ["", "", "", ""],
+        correctIndex: 0
+      };
+    }
+
+    function resetFiveSets(existingSets = []) {
+      fiveSetsState = [1, 2, 3, 4, 5].map((num) => {
+        const found = Array.isArray(existingSets) ? existingSets.find((s) => Number(s.setNumber) === num) : null;
+        return {
+          setNumber: num,
+          questions: found && Array.isArray(found.questions)
+            ? found.questions.map((q) => ({
+                question: q.question || "",
+                options: [q.options?.[0] || "", q.options?.[1] || "", q.options?.[2] || "", q.options?.[3] || ""],
+                correctIndex: Number(q.correctIndex) || 0
+              }))
+            : [createBlankQuestion()]
+        };
+      });
+      renderCurrentSetEditor();
+    }
+
+    function renderCurrentSetEditor() {
+      document.getElementById("active-set-heading").textContent = `Editing Set ${currentSetIdx + 1} Questions (${fiveSetsState[currentSetIdx].questions.length} Question(s))`;
+      document.querySelectorAll(".set-tab-btn").forEach((btn) => {
+        const idx = Number(btn.getAttribute("data-set-tab"));
+        btn.className = idx === currentSetIdx
+          ? "set-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-emeraldDeep text-white"
+          : "set-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-ivoryWarm border border-[#D4D1C7] text-charcoal";
+      });
+
+      const container = document.getElementById("set-questions-container");
+      const questions = fiveSetsState[currentSetIdx].questions;
+
+      if (questions.length === 0) {
+        container.innerHTML = `<p class="text-xs text-[#5A605D]">No questions in Set ${currentSetIdx + 1}. Click "+ Add Question to This Set".</p>`;
+        return;
+      }
+
+      container.innerHTML = questions.map((q, qIdx) => `
+        <div class="p-5 rounded-xl border border-[#E4E2DA] bg-ivoryWarm/60 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase text-emeraldDeep">Question ${qIdx + 1} (4 Options)</span>
+            <button type="button" data-remove-q="${qIdx}" class="text-xs font-semibold text-[#842029] hover:underline">Remove</button>
+          </div>
+          <input
+            type="text"
+            data-q-text="${qIdx}"
+            value="${q.question.replace(/"/g, "&quot;")}"
+            placeholder="Enter question in Malayalam or English..."
+            class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] bg-white text-sm"
+          />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${[0, 1, 2, 3].map((optIdx) => `
+              <div class="flex items-center gap-2 bg-white p-2 rounded-xl border border-[#D4D1C7]">
+                <input
+                  type="radio"
+                  name="correct_${currentSetIdx}_${qIdx}"
+                  data-q-correct="${qIdx}"
+                  value="${optIdx}"
+                  ${Number(q.correctIndex) === optIdx ? "checked" : ""}
+                  title="Mark as correct option"
+                />
+                <input
+                  type="text"
+                  data-q-opt="${qIdx}_${optIdx}"
+                  value="${(q.options[optIdx] || "").replace(/"/g, "&quot;")}"
+                  placeholder="Option ${optIdx + 1}"
+                  class="flex-1 text-xs sm:text-sm focus:outline-none"
+                />
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      container.querySelectorAll("[data-q-text]").forEach((inp) => {
+        inp.addEventListener("input", () => {
+          const qIdx = Number(inp.getAttribute("data-q-text"));
+          fiveSetsState[currentSetIdx].questions[qIdx].question = inp.value;
+        });
+      });
+
+      container.querySelectorAll("[data-q-opt]").forEach((inp) => {
+        inp.addEventListener("input", () => {
+          const [qIdx, optIdx] = inp.getAttribute("data-q-opt").split("_").map(Number);
+          fiveSetsState[currentSetIdx].questions[qIdx].options[optIdx] = inp.value;
+        });
+      });
+
+      container.querySelectorAll("[data-q-correct]").forEach((rad) => {
+        rad.addEventListener("change", () => {
+          const qIdx = Number(rad.getAttribute("data-q-correct"));
+          fiveSetsState[currentSetIdx].questions[qIdx].correctIndex = Number(rad.value);
+        });
+      });
+
+      container.querySelectorAll("[data-remove-q]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const qIdx = Number(btn.getAttribute("data-remove-q"));
+          fiveSetsState[currentSetIdx].questions.splice(qIdx, 1);
+          renderCurrentSetEditor();
+        });
+      });
+    }
+
+    document.querySelectorAll(".set-tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentSetIdx = Number(btn.getAttribute("data-set-tab"));
+        renderCurrentSetEditor();
+      });
+    });
+
+    document.getElementById("add-question-btn").addEventListener("click", () => {
+      fiveSetsState[currentSetIdx].questions.push(createBlankQuestion());
+      renderCurrentSetEditor();
+    });
+
+    const targetTypeSelect = document.getElementById("assess-target-type");
+    const assessCourseSelect = document.getElementById("assess-course");
+    const assessLessonSelect = document.getElementById("assess-lesson");
+    const assessLessonWrap = document.getElementById("assess-lesson-wrap");
+
+    function loadAssessmentTargetData() {
+      const targetType = targetTypeSelect.value;
+      const cid = assessCourseSelect.value;
+
+      if (targetType === "final_exam") {
+        assessLessonWrap.classList.add("hidden");
+        const course = allCourses.find((c) => c.courseId === cid);
+        resetFiveSets(course?.finalExamSets || []);
+      } else {
+        assessLessonWrap.classList.remove("hidden");
+        const lid = assessLessonSelect.value;
+        const lesson = allLessons.find((l) => l.lessonId === lid);
+        resetFiveSets(lesson?.quizSets || []);
+      }
+    }
+
+    targetTypeSelect.addEventListener("change", loadAssessmentTargetData);
+
+    assessCourseSelect.addEventListener("change", () => {
+      const cid = assessCourseSelect.value;
+      const courseLessons = allLessons.filter((l) => l.courseId === cid);
+      assessLessonSelect.innerHTML = courseLessons.length === 0
+        ? `<option value="">No lessons in this course</option>`
+        : courseLessons.map((l) => `<option value="${l.lessonId}">${l.title}</option>`).join("");
+      loadAssessmentTargetData();
+    });
+
+    assessLessonSelect.addEventListener("change", loadAssessmentTargetData);
+
+    document.getElementById("save-all-sets-btn").addEventListener("click", async () => {
+      const targetType = targetTypeSelect.value;
+      const cid = assessCourseSelect.value;
+      if (!cid) {
+        notify("Please select a course first.", false);
+        return;
+      }
+
+      const sanitizedSets = fiveSetsState.map((setObj) => ({
+        setNumber: setObj.setNumber,
+        questions: setObj.questions
+          .filter((q) => q.question.trim() !== "" && q.options.every((o) => o.trim() !== ""))
+          .map((q) => ({
+            question: q.question.trim(),
+            options: q.options.map((o) => o.trim()),
+            correctIndex: Number(q.correctIndex) || 0
+          }))
+      }));
+
+      try {
+        if (targetType === "final_exam") {
+          await saveCourseFinalExamSetsAdmin(adminUser.uid, cid, sanitizedSets);
+          notify("Course Final Exam (5-set bank with 80% certificate pass rule) saved to Firestore!");
+        } else {
+          const lid = assessLessonSelect.value;
+          if (!lid) {
+            notify("Please select a lesson first.", false);
+            return;
+          }
+          await saveLessonQuizSetsAdmin(adminUser.uid, lid, sanitizedSets);
+          notify("Lesson Quiz (5-set bank) saved to Firestore!");
+        }
+        await refreshCoursesAndModules();
+      } catch (err) {
+        notify("Failed to save assessment sets: " + err.message, false);
+      }
+    });
 
     async function loadModulesForDropdown(cid) {
       const modSelect = document.getElementById("les-module");
@@ -334,29 +510,39 @@
     }
 
     async function refreshCoursesAndModules() {
-      const courses = await fetchAllAdminCourses();
+      const [courses, lessons] = await Promise.all([
+        fetchAllAdminCourses(),
+        fetchAllAdminLessons()
+      ]);
+      allCourses = courses;
+      allLessons = lessons;
+
       const optionsHtml = courses.length === 0
         ? `<option value="">Create a course first</option>`
         : `<option value="">-- Select Course --</option>` + courses.map((c) => `<option value="${c.courseId}">${c.title}</option>`).join("");
 
       document.getElementById("mod-course").innerHTML = optionsHtml;
       document.getElementById("les-course").innerHTML = optionsHtml;
+      assessCourseSelect.innerHTML = optionsHtml;
 
       const tableEl = document.getElementById("courses-table");
       if (courses.length === 0) {
-        tableEl.innerHTML = `<p class="py-4 text-slateMuted">No courses created yet.</p>`;
+        tableEl.innerHTML = `<p class="py-4 text-[#5A605D]">No courses created yet.</p>`;
       } else {
         tableEl.innerHTML = courses.map((c) => `
-          <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <p class="font-bold text-charcoal">${c.title} ${c.titleMl ? `<span class="font-normal text-slateMuted">(${c.titleMl})</span>` : ""}</p>
-              <p class="text-[11px] sm:text-xs text-slateMuted mt-0.5">ID: <span class="font-mono">${c.courseId}</span> • Fee: ${typeof c.fee === "number" ? `₹${c.fee}` : "Not set"} • Scholarship: ${c.scholarshipAvailable ? "Yes" : "No"}${c.imageUrl ? " • Cover Image: Set" : ""}</p>
+              <p class="font-bold text-charcoal">${c.title} ${c.titleMl ? `(${c.titleMl})` : ""}</p>
+              <p class="text-xs text-[#5A605D]">
+                Fee: ${typeof c.fee === "number" ? `₹${c.fee}` : "Not set"} •
+                Final Exam Sets: <strong>${(c.finalExamSets || []).filter((s) => s.questions?.length > 0).length}/5</strong> (80% Pass)
+              </p>
             </div>
             <div class="flex items-center gap-2">
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${c.published ? "bg-[#D1E7DD] text-[#0F5132]" : "bg-[#FFF3CD] text-[#664D03]"}">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${c.published ? "bg-[#D1E7DD] text-[#0F5132]" : "bg-[#FFF3CD] text-[#664D03]"}">
                 ${c.published ? "Published" : "Draft"}
               </span>
-              <button type="button" data-toggle-pub="${c.courseId}" data-cur="${c.published}" class="px-3 py-1 rounded-lg border border-[#D8D3C8] text-xs font-semibold hover:bg-ivoryWarm transition-colors">
+              <button type="button" data-toggle-pub="${c.courseId}" data-cur="${c.published}" class="px-3 py-1 rounded-lg border border-[#D4D1C7] text-xs font-semibold hover:bg-ivoryWarm">
                 ${c.published ? "Unpublish" : "Publish"}
               </button>
             </div>
@@ -387,7 +573,6 @@
         await createOrUpdateCourse(adminUser.uid, {
           title: document.getElementById("crs-title").value,
           titleMl: document.getElementById("crs-title-ml").value,
-          imageUrl: document.getElementById("crs-image-url").value,
           description: document.getElementById("crs-desc").value,
           fee: document.getElementById("crs-fee").value,
           language: document.getElementById("crs-lang").value,
@@ -433,10 +618,10 @@
         const moduleId = document.getElementById("les-module").value;
         if (!courseId || !moduleId) throw new Error("Please select both a course and a module.");
 
-        let pdfPath = "";
+        let b64Path = "";
         const pdfFile = document.getElementById("les-pdf").files?.[0];
         if (pdfFile) {
-          pdfPath = await uploadLessonPrivatePdf(courseId, pdfFile);
+          b64Path = await uploadLessonPrivatePdf(adminUser.uid, courseId, pdfFile);
         }
 
         const provider = document.getElementById("les-provider").value;
@@ -450,13 +635,14 @@
           description: document.getElementById("les-desc").value,
           videoProvider: provider,
           videoAssetId: cleanVideoId,
-          privateMaterialPath: pdfPath,
+          privateMaterialPath: b64Path,
           order: document.getElementById("les-order").value,
           published: true
         });
 
         e.target.reset();
         notify("Lesson published successfully!");
+        await refreshCoursesAndModules();
       } catch (err) {
         notify("Error publishing lesson: " + err.message, false);
       } finally {
@@ -477,6 +663,7 @@
         return;
       }
       adminUser = user;
+      resetFiveSets([]);
       await refreshCoursesAndModules();
     });
   </script>
