@@ -4,58 +4,121 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Admin Overview — Islamic Learning Academy</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23145A40'/%3E%3Crect x='18' y='18' width='28' height='28' fill='none' stroke='%23D6A641' stroke-width='3'/%3E%3Crect x='18' y='18' width='28' height='28' transform='rotate(45 32 32)' fill='none' stroke='%23D6A641' stroke-width='3'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230F4C36'/%3E%3Cstop offset='100%25' stop-color='%2308291D'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Crect x='18' y='18' width='28' height='28' fill='none' stroke='%23E2B14C' stroke-width='3'/%3E%3Crect x='18' y='18' width='28' height='28' transform='rotate(45 32 32)' fill='none' stroke='%23E2B14C' stroke-width='3'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            emeraldDeep: '#145A40',
-            forestGreen: '#1B5E20',
-            ivoryWarm: '#FAF9F6',
-            goldMuted: '#D6A641',
-            charcoal: '#292929',
+            emeraldDeep: '#0F4C36',
+            emeraldRich: '#146146',
+            emeraldDark: '#07271B',
+            forestGreen: '#195E3E',
+            ivoryWarm: '#FBF9F5',
+            ivorySoft: '#F4F1EA',
+            goldMuted: '#D6A33E',
+            goldBright: '#E8BD62',
+            charcoal: '#1C2421',
+            slateMuted: '#53605B',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 4px 18px -2px rgba(15, 76, 54, 0.06)',
+            card: '0 10px 26px -6px rgba(15, 76, 54, 0.1)',
           }
         }
       }
     };
   </script>
+  <style>
+    body { background-color: #FBF9F5; color: #1C2421; font-family: 'Inter', system-ui, sans-serif; }
+    h1, h2, h3 { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+    .btn-emerald-gradient {
+      background: linear-gradient(135deg, #146146 0%, #0F4C36 60%, #0A3827 100%);
+      transition: all 0.2s ease;
+    }
+    .btn-emerald-gradient:hover {
+      background: linear-gradient(135deg, #187252 0%, #12583F 60%, #0C422E 100%);
+      transform: translateY(-1px);
+    }
+  </style>
 </head>
-<body class="bg-ivoryWarm text-charcoal antialiased min-h-screen flex flex-col">
+<body class="antialiased min-h-screen flex flex-col">
 
-  <!-- Admin Top Bar -->
-  <header class="sticky top-0 z-40 bg-emeraldDeep text-white border-b border-forestGreen">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <span class="px-2.5 py-1 rounded bg-goldMuted text-charcoal text-xs font-bold uppercase">Admin</span>
-        <span class="font-bold text-sm sm:text-base" data-brand-name>Islamic Learning Academy</span>
-      </div>
+  <!-- Unified 5-Icon Top Admin Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-gradient-to-r from-emeraldDark via-emeraldDeep to-emeraldRich text-white shadow-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+      <!-- Brand Logo -->
+      <a href="./index.html" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-white/10 border border-goldMuted/40 flex items-center justify-center text-goldBright shadow-xs">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect x="7" y="7" width="18" height="18" stroke="currentColor" stroke-width="2" />
+            <rect x="7" y="7" width="18" height="18" transform="rotate(45 16 16)" stroke="currentColor" stroke-width="2" />
+          </svg>
+        </div>
+        <div class="hidden sm:block leading-tight">
+          <span data-brand-name class="font-display font-bold text-xs sm:text-sm text-white block tracking-tight">Islamic Learning Academy</span>
+          <span class="text-[10px] font-bold text-goldBright uppercase tracking-widest">Admin Portal</span>
+        </div>
+      </a>
 
-      <nav class="hidden md:flex items-center gap-6 text-sm">
-        <a href="./index.html" class="font-bold text-goldMuted">Overview</a>
-        <a href="./reviews.html" class="hover:text-goldMuted">Reviews &amp; Payments</a>
-        <a href="./content.html" class="hover:text-goldMuted">Courses &amp; Lessons</a>
-        <a href="./manage.html" class="hover:text-goldMuted">Students, Logs &amp; Settings</a>
+      <!-- 5-Icon Top Navigation -->
+      <nav class="flex items-center justify-around sm:justify-end gap-1 sm:gap-2 flex-1 sm:flex-initial max-w-md sm:max-w-none" aria-label="Admin Top Navigation">
+        <!-- 1. Overview (Active) -->
+        <a href="./index.html" class="flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl bg-white/15 text-goldBright ring-1 ring-goldMuted/40 text-[10px] sm:text-xs font-bold transition-all">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/>
+          </svg>
+          <span>Overview</span>
+        </a>
+
+        <!-- 2. Reviews -->
+        <a href="./reviews.html" class="flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl text-white/80 hover:text-white hover:bg-white/10 text-[10px] sm:text-xs font-medium transition-all">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z" />
+          </svg>
+          <span>Reviews</span>
+        </a>
+
+        <!-- 3. Content -->
+        <a href="./content.html" class="flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl text-white/80 hover:text-white hover:bg-white/10 text-[10px] sm:text-xs font-medium transition-all">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+          </svg>
+          <span>Content</span>
+        </a>
+
+        <!-- 4. Manage -->
+        <a href="./manage.html" class="flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl text-white/80 hover:text-white hover:bg-white/10 text-[10px] sm:text-xs font-medium transition-all">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.343 3.94c.09-.542.56-.94 1.11-.94h1.093c.55 0 1.02.398 1.11.94l.149.894c.07.424.384.764.78.93.398.164.855.142 1.205-.108l.737-.527a1.125 1.125 0 011.45.12l.773.774c.39.389.44 1.002.12 1.45l-.527.737c-.25.35-.272.806-.107 1.204.165.397.505.71.93.78l.893.15c.543.09.94.56.94 1.109v1.094c0 .55-.397 1.02-.94 1.11l-.893.149c-.425.07-.765.383-.93.78-.165.398-.143.854.107 1.204l.527.738c.32.447.269 1.06-.12 1.45l-.774.773a1.125 1.125 0 01-1.449.12l-.738-.527c-.35-.25-.806-.272-1.203-.107-.397.165-.71.505-.781.929l-.149.894c-.09.542-.56.94-1.11.94h-1.094c-.55 0-1.019-.398-1.11-.94l-.148-.894c-.071-.424-.384-.764-.781-.93-.398-.164-.854-.142-1.204.108l-.738.527c-.447.32-1.06.269-1.45-.12l-.773-.774a1.125 1.125 0 01-.12-1.45l.527-.737c.25-.35.273-.806.108-1.204-.165-.397-.505-.71-.93-.78l-.894-.15c-.542-.09-.94-.56-.94-1.109v-1.094c0-.55.398-1.02.94-1.11l.894-.149c.424-.07.765-.383.93-.78.165-.398.143-.854-.107-1.204l-.527-.738a1.125 1.125 0 01.12-1.45l.773-.773a1.125 1.125 0 011.45-.12l.737.527c.35.25.807.272 1.204.107.397-.165.71-.505.78-.929l.15-.894z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          <span>Manage</span>
+        </a>
+
+        <!-- 5. Logout -->
+        <button id="admin-logout-btn" type="button" class="flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-red-200 hover:text-white border border-red-400/20 text-[10px] sm:text-xs font-semibold transition-all">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" />
+          </svg>
+          <span>Logout</span>
+        </button>
       </nav>
-
-      <button id="admin-logout-btn" type="button" class="px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold">
-        Logout
-      </button>
-    </div>
-
-    <div class="md:hidden bg-forestGreen px-4 py-2 flex gap-4 overflow-x-auto text-xs font-semibold">
-      <a href="./index.html" class="text-goldMuted whitespace-nowrap">Overview</a>
-      <a href="./reviews.html" class="text-white whitespace-nowrap">Reviews</a>
-      <a href="./content.html" class="text-white whitespace-nowrap">Courses</a>
-      <a href="./manage.html" class="text-white whitespace-nowrap">Manage &amp; Logs</a>
     </div>
   </header>
 
-  <main id="admin-main" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
-    <div class="p-8 bg-white rounded-2xl border border-[#E4E2DA] animate-pulse space-y-4">
-      <div class="h-6 w-52 bg-[#E4E2DA] rounded"></div>
-      <div class="h-4 w-80 bg-[#E4E2DA]/70 rounded"></div>
+  <main id="admin-main" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8">
+    <div class="p-6 bg-white rounded-2xl border border-[#E5E1D8] animate-pulse space-y-3 shadow-soft">
+      <div class="h-5 w-48 bg-[#E5E1D8] rounded"></div>
+      <div class="h-4 w-72 bg-[#E5E1D8]/70 rounded"></div>
     </div>
   </main>
 
@@ -105,64 +168,81 @@
         const activeEnrollments = enrollments.filter((e) => e.status === "active");
 
         mainEl.innerHTML = `
-          <div class="space-y-8">
-            <div class="bg-white rounded-2xl border border-[#E4E2DA] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-6">
+            <!-- Hero Welcome Card -->
+            <div class="bg-white rounded-2xl border border-[#E5E1D8] p-5 sm:p-6 shadow-soft flex flex-col md:flex-row md:items-center justify-between gap-4 relative overflow-hidden">
+              <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emeraldDeep via-goldMuted to-emeraldRich"></div>
               <div>
-                <span class="text-xs font-bold uppercase tracking-wider text-emeraldDeep">Administration Overview</span>
-                <h1 class="mt-1 text-2xl sm:text-3xl font-bold">Welcome, ${check.profile?.fullName || user.email}</h1>
-                <p class="mt-1 text-xs sm:text-sm text-[#5A605D]">
-                  Firebase Project: <code class="font-mono">course-958a1</code> • Custom Claim Verified: <strong>${check.hasAdminClaim ? "Yes" : "Firestore Admin Role"}</strong>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-emeraldDeep">Administration Overview</span>
+                <h1 class="mt-0.5 text-lg sm:text-2xl font-extrabold text-charcoal">Welcome, ${check.profile?.fullName || user.email}</h1>
+                <p class="mt-1 text-xs text-slateMuted">
+                  Project: <code class="font-mono bg-ivoryWarm px-1.5 py-0.5 rounded border border-[#E5E1D8]">course-958a1</code> • Access: <strong class="text-charcoal">${check.hasAdminClaim ? "Custom Claim Verified" : "Firestore Admin Role"}</strong>
                 </p>
               </div>
-              <div class="flex flex-wrap gap-3">
-                <a href="./reviews.html" class="px-4 py-2.5 rounded-xl bg-emeraldDeep hover:bg-forestGreen text-white text-sm font-semibold">
-                  Review Pending Queue (${pendingApps.length})
+              <div class="flex flex-wrap gap-2.5">
+                <a href="./reviews.html" class="btn-emerald-gradient px-4 py-2 rounded-xl text-white text-xs sm:text-sm font-semibold shadow-xs">
+                  Review Pending (${pendingApps.length})
                 </a>
-                <a href="./content.html" class="px-4 py-2.5 rounded-xl border border-[#D4D1C7] hover:bg-ivoryWarm text-sm font-semibold">
-                  + Add Course / Lesson
+                <a href="./content.html" class="px-4 py-2 rounded-xl border border-[#D8D3C8] hover:bg-ivoryWarm text-charcoal text-xs sm:text-sm font-semibold transition-colors">
+                  + Add Course
                 </a>
               </div>
             </div>
 
-            <!-- KPI Grid -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              <div class="bg-white rounded-2xl border border-[#E4E2DA] p-5">
-                <span class="text-xs font-bold uppercase text-[#5A605D]">Registered Students</span>
-                <p class="mt-2 text-3xl font-bold text-charcoal">${users.filter((u) => u.role !== "admin").length}</p>
+            <!-- Compact 4-Metric KPI Grid (2x2 on Mobile, 4x1 on Desktop) -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+              <div class="bg-white rounded-2xl border border-[#E5E1D8] p-4 sm:p-5 shadow-soft">
+                <span class="text-[10px] sm:text-xs font-bold uppercase tracking-wide text-slateMuted block truncate">Total Students</span>
+                <p class="mt-1.5 text-2xl sm:text-3xl font-extrabold text-charcoal">${users.filter((u) => u.role !== "admin").length}</p>
               </div>
-              <div class="bg-white rounded-2xl border border-[#E4E2DA] p-5">
-                <span class="text-xs font-bold uppercase text-[#5A605D]">Pending UPI Payments</span>
-                <p class="mt-2 text-3xl font-bold text-[#084298]">${pendingPayments.length}</p>
+              <div class="bg-white rounded-2xl border border-[#E5E1D8] p-4 sm:p-5 shadow-soft">
+                <span class="text-[10px] sm:text-xs font-bold uppercase tracking-wide text-slateMuted block truncate">Pending Payments</span>
+                <p class="mt-1.5 text-2xl sm:text-3xl font-extrabold text-[#084298]">${pendingPayments.length}</p>
               </div>
-              <div class="bg-white rounded-2xl border border-[#E4E2DA] p-5">
-                <span class="text-xs font-bold uppercase text-[#5A605D]">Pending Scholarships</span>
-                <p class="mt-2 text-3xl font-bold text-[#664D03]">${pendingScholarships.length}</p>
+              <div class="bg-white rounded-2xl border border-[#E5E1D8] p-4 sm:p-5 shadow-soft">
+                <span class="text-[10px] sm:text-xs font-bold uppercase tracking-wide text-slateMuted block truncate">Pending Scholarships</span>
+                <p class="mt-1.5 text-2xl sm:text-3xl font-extrabold text-[#856404]">${pendingScholarships.length}</p>
               </div>
-              <div class="bg-white rounded-2xl border border-[#E4E2DA] p-5">
-                <span class="text-xs font-bold uppercase text-[#5A605D]">Active Enrollments</span>
-                <p class="mt-2 text-3xl font-bold text-emeraldDeep">${activeEnrollments.length}</p>
+              <div class="bg-white rounded-2xl border border-[#E5E1D8] p-4 sm:p-5 shadow-soft">
+                <span class="text-[10px] sm:text-xs font-bold uppercase tracking-wide text-slateMuted block truncate">Active Enrollments</span>
+                <p class="mt-1.5 text-2xl sm:text-3xl font-extrabold text-emeraldDeep">${activeEnrollments.length}</p>
               </div>
             </div>
 
             <!-- Quick Action Cards -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <a href="./reviews.html" class="bg-white rounded-2xl border border-[#E4E2DA] p-6 hover:border-emeraldDeep transition-colors space-y-2">
-                <h2 class="text-base font-bold text-charcoal">Payment &amp; Scholarship Reviews</h2>
-                <p class="text-xs text-[#4A4F4D] leading-relaxed">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+              <a href="./reviews.html" class="group bg-white rounded-2xl border border-[#E5E1D8] p-5 hover:border-emeraldDeep hover:shadow-card transition-all space-y-2">
+                <div class="w-9 h-9 rounded-xl bg-emeraldDeep/10 text-emeraldDeep flex items-center justify-center group-hover:bg-emeraldDeep group-hover:text-white transition-colors">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <h2 class="text-sm sm:text-base font-bold text-charcoal">Payment &amp; Scholarship Reviews</h2>
+                <p class="text-xs text-slateMuted leading-relaxed">
                   Verify UPI transaction references, inspect uploaded scholarship proofs, and activate student enrollments.
                 </p>
               </a>
 
-              <a href="./content.html" class="bg-white rounded-2xl border border-[#E4E2DA] p-6 hover:border-emeraldDeep transition-colors space-y-2">
-                <h2 class="text-base font-bold text-charcoal">Course &amp; Lesson Manager (${courses.length})</h2>
-                <p class="text-xs text-[#4A4F4D] leading-relaxed">
+              <a href="./content.html" class="group bg-white rounded-2xl border border-[#E5E1D8] p-5 hover:border-emeraldDeep hover:shadow-card transition-all space-y-2">
+                <div class="w-9 h-9 rounded-xl bg-emeraldDeep/10 text-emeraldDeep flex items-center justify-center group-hover:bg-emeraldDeep group-hover:text-white transition-colors">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+                  </svg>
+                </div>
+                <h2 class="text-sm sm:text-base font-bold text-charcoal">Course &amp; Lesson Manager (${courses.length})</h2>
+                <p class="text-xs text-slateMuted leading-relaxed">
                   Create courses, organize modules, attach Malayalam video lessons, and upload restricted study PDFs.
                 </p>
               </a>
 
-              <a href="./manage.html" class="bg-white rounded-2xl border border-[#E4E2DA] p-6 hover:border-emeraldDeep transition-colors space-y-2">
-                <h2 class="text-base font-bold text-charcoal">Students, Certificates &amp; Audit Logs</h2>
-                <p class="text-xs text-[#4A4F4D] leading-relaxed">
+              <a href="./manage.html" class="group bg-white rounded-2xl border border-[#E5E1D8] p-5 hover:border-emeraldDeep hover:shadow-card transition-all space-y-2">
+                <div class="w-9 h-9 rounded-xl bg-emeraldDeep/10 text-emeraldDeep flex items-center justify-center group-hover:bg-emeraldDeep group-hover:text-white transition-colors">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75" />
+                  </svg>
+                </div>
+                <h2 class="text-sm sm:text-base font-bold text-charcoal">Students, Certificates &amp; Logs</h2>
+                <p class="text-xs text-slateMuted leading-relaxed">
                   Manage student statuses, publish announcements, issue certificates, configure UPI details, and view audit logs.
                 </p>
               </a>
@@ -170,7 +250,7 @@
           </div>
         `;
       } catch (err) {
-        mainEl.innerHTML = `<div class="p-6 rounded-2xl bg-[#FDF4F4] border border-[#E5B8B8] text-sm text-[#7A2020]">Error loading admin metrics: ${err.message}</div>`;
+        mainEl.innerHTML = `<div class="p-5 rounded-2xl bg-[#FDF4F4] border border-[#E5B8B8] text-xs sm:text-sm text-[#7A2020]">Error loading admin metrics: ${err.message}</div>`;
       }
     });
   </script>
