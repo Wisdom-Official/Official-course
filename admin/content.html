@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Course &amp; Lesson Content Manager — Admin Portal</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23145A40'/%3E%3Crect x='18' y='18' width='28' height='28' fill='none' stroke='%23D6A641' stroke-width='3'/%3E%3Crect x='18' y='18' width='28' height='28' transform='rotate(45 32 32)' fill='none' stroke='%23D6A641' stroke-width='3'/%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emeraldDeep: '#145A40',
+            forestGreen: '#1B5E20',
+            ivoryWarm: '#FAF9F6',
+            goldMuted: '#D6A641',
+            charcoal: '#292929',
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-ivoryWarm text-charcoal antialiased min-h-screen flex flex-col">
+
+  <header class="sticky top-0 z-40 bg-emeraldDeep text-white border-b border-forestGreen">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span class="px-2.5 py-1 rounded bg-goldMuted text-charcoal text-xs font-bold uppercase">Admin</span>
+        <span class="font-bold text-sm sm:text-base">Courses, Modules &amp; Lessons</span>
+      </div>
+      <nav class="flex items-center gap-5 text-xs sm:text-sm">
+        <a href="./index.html" class="hover:text-goldMuted">Overview</a>
+        <a href="./reviews.html" class="hover:text-goldMuted">Reviews</a>
+        <a href="./content.html" class="font-bold text-goldMuted">Content</a>
+        <a href="./manage.html" class="hover:text-goldMuted">Manage</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <div id="content-alert" class="hidden p-4 rounded-xl text-sm border"></div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+
+      <!-- 1. Create Course -->
+      <form id="create-course-form" class="bg-white rounded-2xl border border-[#E4E2DA] p-6 space-y-4">
+        <h2 class="text-lg font-bold border-b border-[#ECEAE3] pb-2">1. Create Course</h2>
+
+        <div>
+          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Course Title (English) *</label>
+          <input id="crs-title" type="text" required placeholder="e.g., Foundations of Fiqh" class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Course Title (Malayalam)</label>
+          <input id="crs-title-ml" type="text" placeholder="മലയാളം തലക്കെട്ട്" class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Description *</label>
+          <textarea id="crs-desc" rows="3" required class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm"></textarea>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Fee (INR)</label>
+            <input id="crs-fee" type="number" min="0" placeholder="500" class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Language</label>
+            <select id="crs-lang" class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm">
+              <option value="Malayalam">Malayalam</option>
+              <option value="English">English</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="space-y-2 text-xs">
+          <label class="flex items-center gap-2">
+            <input id="crs-schol" type="checkbox" checked class="rounded text-emeraldDeep" />
+            <span>Enable Scholarship Applications for this course</span>
+          </label>
+          <label class="flex items-center gap-2">
+            <input id="crs-pub" type="checkbox" checked class="rounded text-emeraldDeep" />
+            <span>Publish immediately to public catalogue</span>
+          </label>
+        </div>
+
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-emeraldDeep hover:bg-forestGreen text-white text-sm font-semibold">
+          Save Course
+        </button>
+      </form>
+
+      <!-- 2. Create Module -->
+      <form id="create-module-form" class="bg-white rounded-2xl border border-[#E4E2DA] p-6 space-y-4">
+        <h2 class="text-lg font-bold border-b border-[#ECEAE3] pb-2">2. Add Module to Course</h2>
+
+        <div>
+          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Select Course *</label>
+          <select id="mod-course" required class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm"></select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Module Title *</label>
+          <input id="mod-title" type="text" required placeholder="e.g., Module 1: Introduction" class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Display Order</label>
+          <input id="mod-order" type="number" min="1" value="1" required class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm" />
+        </div>
+
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-emeraldDeep hover:bg-forestGreen text-white text-sm font-semibold">
+          Add Module
+        </button>
+      </form>
+
+      <!-- 3. Create Lesson -->
+      <form id="create-lesson-form" class="bg-white rounded-2xl border border-[#E4E2DA] p-6 space-y-4">
+        <h2 class="text-lg font-bold border-b border-[#ECEAE3] pb-2">3. Add Lesson (Video &amp; PDF)</h2>
+
+        <div>
+          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Course *</label>
+          <select id="les-course" required class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm"></select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Module *</label>
+          <select id="les-module" required class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm">
+            <option value="">Select a course first</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Lesson Title (English) *</label>
+          <input id="les-title" type="text" required class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Lesson Title (Malayalam)</label>
+          <input id="les-title-ml" type="text" class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Video Host</label>
+            <select id="les-provider" class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm">
+              <option value="youtube">YouTube (Unlisted ID)</option>
+              <option value="bunny">Bunny Stream (Lib/VideoID)</option>
+              <option value="vimeo">Vimeo (Video ID)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Video Asset ID</label>
+            <input id="les-video-id" type="text" placeholder="e.g., dQw4w9WgXcQ" class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Lesson Notes / Summary (Malayalam / English)</label>
+          <textarea id="les-desc" rows="2" class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Private Study PDF (Optional)</label>
+          <input id="les-pdf" type="file" accept=".pdf" class="w-full text-xs" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Lesson Order</label>
+          <input id="les-order" type="number" min="1" value="1" required class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm" />
+        </div>
+
+        <button id="save-lesson-btn" type="submit" class="w-full py-2.5 rounded-xl bg-emeraldDeep hover:bg-forestGreen text-white text-sm font-semibold">
+          Publish Lesson
+        </button>
+      </form>
+
+    </div>
+
+    <!-- Existing Courses List -->
+    <section class="bg-white rounded-2xl border border-[#E4E2DA] p-6 space-y-4">
+      <h2 class="text-lg font-bold">Configured Courses</h2>
+      <div id="courses-table" class="divide-y divide-[#ECEAE3] text-sm"></div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { collection, getDocs, query, where } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+    import { db } from "../assets/js/firebase.js";
+    import { observeAuthState, logoutAccount } from "../assets/js/services/auth-service.js";
+    import {
+      verifyAdminAccess,
+      fetchAllAdminCourses,
+      createOrUpdateCourse,
+      createModule,
+      createLesson,
+      uploadLessonPrivatePdf
+    } from "../assets/js/services/admin-service.js";
+
+    let adminUser = null;
+    const alertEl = document.getElementById("content-alert");
+
+    function notify(msg, ok = true) {
+      alertEl.className = ok
+        ? "p-4 rounded-xl text-sm border bg-[#EDF7F2] border-[#A8D5BE] text-[#0F5132]"
+        : "p-4 rounded-xl text-sm border bg-[#FDF4F4] border-[#E5B8B8] text-[#7A2020]";
+      alertEl.textContent = msg;
+      alertEl.classList.remove("hidden");
+    }
+
+    async function refreshCoursesAndModules() {
+      const courses = await fetchAllAdminCourses();
+      const optionsHtml = courses.length === 0
+        ? `<option value="">Create a course first</option>`
+        : `<option value="">-- Select Course --</option>` + courses.map((c) => `<option value="${c.courseId}">${c.title}</option>`).join("");
+
+      document.getElementById("mod-course").innerHTML = optionsHtml;
+      document.getElementById("les-course").innerHTML = optionsHtml;
+
+      const tableEl = document.getElementById("courses-table");
+      if (courses.length === 0) {
+        tableEl.innerHTML = `<p class="py-4 text-[#5A605D]">No courses created yet.</p>`;
+      } else {
+        tableEl.innerHTML = courses.map((c) => `
+          <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <p class="font-bold text-charcoal">${c.title} ${c.titleMl ? `(${c.titleMl})` : ""}</p>
+              <p class="text-xs text-[#5A605D]">ID: <span class="font-mono">${c.courseId}</span> • Fee: ${typeof c.fee === "number" ? `₹${c.fee}` : "Not set"} • Scholarship: ${c.scholarshipAvailable ? "Yes" : "No"}</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${c.published ? "bg-[#D1E7DD] text-[#0F5132]" : "bg-[#FFF3CD] text-[#664D03]"}">
+                ${c.published ? "Published" : "Draft"}
+              </span>
+              <button type="button" data-toggle-pub="${c.courseId}" data-cur="${c.published}" class="px-3 py-1 rounded-lg border border-[#D4D1C7] text-xs font-semibold hover:bg-ivoryWarm">
+                ${c.published ? "Unpublish" : "Publish"}
+              </button>
+            </div>
+          </div>
+        `).join("");
+
+        tableEl.querySelectorAll("[data-toggle-pub]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const id = btn.getAttribute("data-toggle-pub");
+            const cur = btn.getAttribute("data-cur") === "true";
+            const course = courses.find((x) => x.courseId === id);
+            if (!course) return;
+            await createOrUpdateCourse(adminUser.uid, { ...course, published: !cur }, id);
+            notify(`Course visibility updated to ${!cur ? "Published" : "Draft"}.`);
+            await refreshCoursesAndModules();
+          });
+        });
+      }
+    }
+
+    document.getElementById("les-course").addEventListener("change", async (e) => {
+      const cid = e.target.value;
+      const modSelect = document.getElementById("les-module");
+      if (!cid) {
+        modSelect.innerHTML = `<option value="">Select a course first</option>`;
+        return;
+      }
+      const snap = await getDocs(query(collection(db, "modules"), where("courseId", "==", cid)));
+      const mods = [];
+      snap.forEach((d) => mods.push({ moduleId: d.id, ...d.data() }));
+      mods.sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
+
+      modSelect.innerHTML = mods.length === 0
+        ? `<option value="">No modules in this course yet</option>`
+        : mods.map((m) => `<option value="${m.moduleId}">${m.title}</option>`).join("");
+    });
+
+    document.getElementById("create-course-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        await createOrUpdateCourse(adminUser.uid, {
+          title: document.getElementById("crs-title").value,
+          titleMl: document.getElementById("crs-title-ml").value,
+          description: document.getElementById("crs-desc").value,
+          fee: document.getElementById("crs-fee").value,
+          language: document.getElementById("crs-lang").value,
+          scholarshipAvailable: document.getElementById("crs-schol").checked,
+          published: document.getElementById("crs-pub").checked
+        });
+        e.target.reset();
+        notify("Course saved to Firestore!");
+        await refreshCoursesAndModules();
+      } catch (err) {
+        notify("Error saving course: " + err.message, false);
+      }
+    });
+
+    document.getElementById("create-module-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        await createModule(adminUser.uid, {
+          courseId: document.getElementById("mod-course").value,
+          title: document.getElementById("mod-title").value,
+          order: document.getElementById("mod-order").value,
+          published: true
+        });
+        document.getElementById("mod-title").value = "";
+        notify("Module added successfully!");
+      } catch (err) {
+        notify("Error adding module: " + err.message, false);
+      }
+    });
+
+    document.getElementById("create-lesson-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("save-lesson-btn");
+      btn.disabled = true;
+      btn.textContent = "Saving Lesson...";
+
+      try {
+        const courseId = document.getElementById("les-course").value;
+        const moduleId = document.getElementById("les-module").value;
+        if (!courseId || !moduleId) throw new Error("Please select both a course and a module.");
+
+        let pdfPath = "";
+        const pdfFile = document.getElementById("les-pdf").files?.[0];
+        if (pdfFile) {
+          pdfPath = await uploadLessonPrivatePdf(courseId, pdfFile);
+        }
+
+        await createLesson(adminUser.uid, {
+          courseId,
+          moduleId,
+          title: document.getElementById("les-title").value,
+          titleMl: document.getElementById("les-title-ml").value,
+          description: document.getElementById("les-desc").value,
+          videoProvider: document.getElementById("les-provider").value,
+          videoAssetId: document.getElementById("les-video-id").value,
+          privateMaterialPath: pdfPath,
+          order: document.getElementById("les-order").value,
+          published: true
+        });
+
+        e.target.reset();
+        notify("Lesson published successfully!");
+      } catch (err) {
+        notify("Error publishing lesson: " + err.message, false);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Publish Lesson";
+      }
+    });
+
+    observeAuthState(async (user) => {
+      if (!user) {
+        window.location.href = "./login.html";
+        return;
+      }
+      const check = await verifyAdminAccess(user);
+      if (!check.isAdmin) {
+        await logoutAccount();
+        window.location.href = "./login.html";
+        return;
+      }
+      adminUser = user;
+      await refreshCoursesAndModules();
+    });
+  </script>
+</body>
+</html>
