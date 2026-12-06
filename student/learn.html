@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Course Player — Islamic Learning Academy</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23145A40'/%3E%3Crect x='18' y='18' width='28' height='28' fill='none' stroke='%23D6A641' stroke-width='3'/%3E%3Crect x='18' y='18' width='28' height='28' transform='rotate(45 32 32)' fill='none' stroke='%23D6A641' stroke-width='3'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emeraldDeep: '#145A40',
+            forestGreen: '#1B5E20',
+            ivoryWarm: '#FAF9F6',
+            goldMuted: '#D6A641',
+            charcoal: '#292929',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            malayalam: ['Noto Sans Malayalam', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background-color: #FAF9F6; color: #292929; font-family: 'Inter', system-ui, sans-serif; }
+    h1, h2, h3 { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+    .font-ml { font-family: 'Noto Sans Malayalam', 'Inter', sans-serif; }
+  </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+  <!-- Top Bar -->
+  <header class="sticky top-0 z-40 bg-white border-b border-[#E4E2DA]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="./index.html" class="px-3 py-1.5 rounded-xl border border-[#D4D1C7] hover:bg-ivoryWarm text-xs font-semibold text-charcoal shrink-0">
+          &larr; Dashboard
+        </a>
+        <h1 id="header-course-title" class="text-sm sm:text-base font-bold text-charcoal truncate">Loading Course...</h1>
+      </div>
+      <div id="progress-pill" class="text-xs font-semibold px-3 py-1 rounded-full bg-emeraldDeep/10 text-emeraldDeep shrink-0">
+        0% Completed
+      </div>
+    </div>
+  </header>
+
+  <main id="player-root" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <div class="p-8 rounded-2xl bg-white border border-[#E4E2DA] animate-pulse space-y-4">
+      <div class="h-64 bg-[#E4E2DA]/70 rounded-xl"></div>
+      <div class="h-6 w-1/2 bg-[#E4E2DA] rounded"></div>
+    </div>
+  </main>
+
+  <script type="module">
+    import {
+      collection,
+      query,
+      where,
+      getDocs
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+    import { db } from "../assets/js/firebase.js";
+    import { observeAuthState } from "../assets/js/services/auth-service.js";
+    import { getPublishedCourseById, fetchPublishedModules } from "../assets/js/services/course-service.js";
+    import { getActiveEnrollmentForCourse } from "../assets/js/services/enrollment-service.js";
+    import { fetchCourseProgress, markLessonProgress } from "../assets/js/services/progress-service.js";
+    import { resolveProtectedFileUrl } from "../assets/js/services/storage-service.js";
+
+    const params = new URLSearchParams(window.location.search);
+    const courseId = params.get("course");
+    const requestedLessonId = params.get("lesson");
+    const root = document.getElementById("player-root");
+
+    let currentUser = null;
+    let modules = [];
+    let lessons = [];
+    let progressMap = new Map();
+    let activeLesson = null;
+
+    function buildVideoEmbed(lesson) {
+      const provider = (lesson.videoProvider || "").toLowerCase();
+      const assetId = (lesson.videoAssetId || "").trim();
+
+      if (!assetId) {
+        return `
+          <div class="aspect-video rounded-2xl bg-[#102E23] text-white/85 flex flex-col items-center justify-center p-6 text-center">
+            <p class="text-sm font-semibold">Video Lesson Not Attached Yet</p>
+            <p class="text-xs text-white/65 mt-1">Study notes or description for this lesson are shown below.</p>
+          </div>
+        `;
+      }
+
+      if (provider === "youtube") {
+        return `
+          <div class="aspect-video rounded-2xl overflow-hidden bg-black">
+            <iframe
+              class="w-full h-full"
+              src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(assetId)}?rel=0"
+              title="${lesson.title}"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+          </div>
+        `;
+      }
+
+      if (provider === "vimeo") {
+        return `
+          <div class="aspect-video rounded-2xl overflow-hidden bg-black">
+            <iframe
+              class="w-full h-full"
+              src="https://player.vimeo.com/video/${encodeURIComponent(assetId)}"
+              title="${lesson.title}"
+              allow="autoplay; fullscreen; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+          </div>
+        `;
+      }
+
+      if (provider === "bunny" && assetId.includes("/")) {
+        return `
+          <div class="aspect-video rounded-2xl overflow-hidden bg-black">
+            <iframe
+              class="w-full h-full"
+              src="https://iframe.mediadelivery.net/embed/${assetId}"
+              title="${lesson.title}"
+              allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="aspect-video rounded-2xl bg-[#102E23] text-white p-6 flex flex-col items-center justify-center text-center">
+          <p class="text-sm font-semibold">Protected Video Reference Configured</p>
+          <p class="text-xs text-white/70 mt-1">Provider: ${lesson.videoProvider || "Custom"} • Asset ID: ${assetId}</p>
+        </div>
+      `;
+    }
+
+    function updateProgressHeader() {
+      if (lessons.length === 0) return;
+      const completed = lessons.filter((l) => progressMap.get(l.lessonId)?.completed).length;
+      const pct = Math.round((completed / lessons.length) * 100);
+      document.getElementById("progress-pill").textContent = `${pct}% Completed (${completed}/${lessons.length})`;
+    }
+
+    async function openPrivatePdf(storagePath, btn) {
+      btn.disabled = true;
+      const originalText = btn.textContent;
+      btn.textContent = "Authorizing PDF Access...";
+      try {
+        const url = await resolveProtectedFileUrl(storagePath);
+        window.open(url, "_blank", "noopener,noreferrer");
+      } catch (err) {
+        alert("Unable to open protected PDF: " + (err.message || "Permission denied."));
+      } finally {
+        btn.disabled = false;
+        btn.textContent = originalText;
+      }
+    }
+
+    function renderPlayer() {
+      updateProgressHeader();
+
+      if (lessons.length === 0) {
+        root.innerHTML = `
+          <div class="bg-white rounded-2xl border border-[#E4E2DA] p-8 text-center max-w-lg mx-auto">
+            <h2 class="text-lg font-bold text-charcoal">No Published Lessons Yet</h2>
+            <p class="mt-2 text-sm text-[#4A4F4D]">Your enrollment is active! Lessons will appear here as soon as the instructor publishes them.</p>
+          </div>
+        `;
+        return;
+      }
+
+      if (!activeLesson) {
+        activeLesson = lessons.find((l) => l.lessonId === requestedLessonId) || lessons[0];
+      }
+
+      const isCompleted = Boolean(progressMap.get(activeLesson.lessonId)?.completed);
+
+      const sidebarHtml = modules.map((mod, mIdx) => {
+        const modLessons = lessons.filter((l) => l.moduleId === mod.moduleId);
+        return `
+          <div class="border-b border-[#ECEAE3] last:border-b-0">
+            <div class="px-4 py-3 bg-ivoryWarm/80">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-emeraldDeep">Module ${mIdx + 1}</span>
+              <h3 class="text-sm font-bold text-charcoal">${mod.title}</h3>
+            </div>
+            <div class="divide-y divide-[#F2F0E8]">
+              ${modLessons.map((les) => {
+                const selected = les.lessonId === activeLesson.lessonId;
+                const done = Boolean(progressMap.get(les.lessonId)?.completed);
+                return `
+                  <button
+                    type="button"
+                    data-select-lesson="${les.lessonId}"
+                    class="w-full text-left px-4 py-3 flex items-start justify-between gap-2.5 transition-colors ${selected ? "bg-emeraldDeep/10 text-emeraldDeep font-semibold" : "hover:bg-ivoryWarm text-charcoal"}"
+                  >
+                    <span class="text-xs sm:text-sm leading-snug">${les.title}</span>
+                    <span class="shrink-0 mt-0.5 w-4 h-4 rounded-full flex items-center justify-center text-[10px] ${done ? "bg-emeraldDeep text-white" : "border border-[#C6C2B6] text-transparent"}">
+                      ✓
+                    </span>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      root.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Main Lesson Stage -->
+          <div class="lg:col-span-8 space-y-5">
+            ${buildVideoEmbed(activeLesson)}
+
+            <div class="bg-white rounded-2xl border border-[#E4E2DA] p-6 space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ECEAE3]">
+                <div>
+                  <h2 class="text-xl font-bold text-charcoal">${activeLesson.title}</h2>
+                  ${activeLesson.titleMl ? `<p class="font-ml text-sm text-emeraldDeep mt-1">${activeLesson.titleMl}</p>` : ""}
+                </div>
+
+                <button
+                  id="toggle-complete-btn"
+                  type="button"
+                  class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-colors shrink-0 ${isCompleted
+                    ? "bg-[#D1E7DD] text-[#0F5132]"
+                    : "bg-emeraldDeep hover:bg-forestGreen text-white"}"
+                >
+                  ${isCompleted ? "✓ Completed" : "Mark Lesson as Completed"}
+                </button>
+              </div>
+
+              ${activeLesson.description ? `
+                <div class="text-sm text-[#4A4F4D] leading-relaxed font-ml">
+                  ${activeLesson.description}
+                </div>
+              ` : ""}
+
+              ${activeLesson.privateMaterialPath ? `
+                <div class="pt-2">
+                  <button
+                    id="open-pdf-btn"
+                    type="button"
+                    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-emeraldDeep text-emeraldDeep hover:bg-emeraldDeep/5 text-xs sm:text-sm font-semibold transition-colors"
+                  >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                    <span>Open Protected Study Notes (PDF)</span>
+                  </button>
+                </div>
+              ` : ""}
+            </div>
+          </div>
+
+          <!-- Curriculum Sidebar -->
+          <aside class="lg:col-span-4 bg-white rounded-2xl border border-[#E4E2DA] overflow-hidden">
+            <div class="p-4 bg-emeraldDeep text-white">
+              <h2 class="text-sm font-bold uppercase tracking-wider">Course Curriculum</h2>
+            </div>
+            <div>${sidebarHtml}</div>
+          </aside>
+        </div>
+      `;
+
+      root.querySelectorAll("[data-select-lesson]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const lid = btn.getAttribute("data-select-lesson");
+          activeLesson = lessons.find((l) => l.lessonId === lid) || activeLesson;
+          renderPlayer();
+        });
+      });
+
+      document.getElementById("toggle-complete-btn")?.addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        btn.disabled = true;
+        const nextState = !Boolean(progressMap.get(activeLesson.lessonId)?.completed);
+        try {
+          await markLessonProgress({
+            studentUid: currentUser.uid,
+            courseId,
+            lessonId: activeLesson.lessonId,
+            completed: nextState
+          });
+          progressMap.set(activeLesson.lessonId, { completed: nextState });
+          renderPlayer();
+        } catch (err) {
+          alert("Could not save progress: " + err.message);
+          btn.disabled = false;
+        }
+      });
+
+      document.getElementById("open-pdf-btn")?.addEventListener("click", (e) => {
+        openPrivatePdf(activeLesson.privateMaterialPath, e.currentTarget);
+      });
+    }
+
+    observeAuthState(async (user) => {
+      if (!user) {
+        window.location.href = "../auth/login.html";
+        return;
+      }
+      currentUser = user;
+
+      if (!courseId) {
+        root.innerHTML = `<div class="p-8 bg-white rounded-2xl border border-[#E4E2DA] text-center">Invalid course link.</div>`;
+        return;
+      }
+
+      try {
+        // Server-verified enrollment gate
+        const enrollment = await getActiveEnrollmentForCourse(user.uid, courseId);
+        if (!enrollment) {
+          root.innerHTML = `
+            <div class="max-w-lg mx-auto bg-white rounded-2xl border border-[#E5B8B8] p-8 text-center space-y-4">
+              <span class="inline-block px-3 py-1 rounded-full bg-[#F8D7DA] text-[#842029] text-xs font-bold">Access Restricted</span>
+              <h2 class="text-xl font-bold text-charcoal">Active Enrollment Required</h2>
+              <p class="text-sm text-[#4A4F4D]">
+                You do not have an active approved enrollment for this course yet. Please submit an application or check your verification status.
+              </p>
+              <div class="pt-2 flex justify-center gap-3">
+                <a href="./applications.html?applyCourse=${encodeURIComponent(courseId)}" class="px-5 py-2.5 rounded-xl bg-emeraldDeep text-white text-sm font-semibold">
+                  Check Application / Apply
+                </a>
+                <a href="./index.html" class="px-4 py-2.5 rounded-xl border border-[#D4D1C7] text-sm font-semibold">
+                  Dashboard
+                </a>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        const [course, mods, lessonsSnap, progressList] = await Promise.all([
+          getPublishedCourseById(courseId),
+          fetchPublishedModules(courseId),
+          getDocs(query(
+            collection(db, "lessons"),
+            where("courseId", "==", courseId),
+            where("published", "==", true)
+          )),
+          fetchCourseProgress(user.uid, courseId)
+        ]);
+
+        document.getElementById("header-course-title").textContent = course?.title || "Course Player";
+        modules = mods;
+
+        const fetchedLessons = [];
+        lessonsSnap.forEach((d) => fetchedLessons.push({ lessonId: d.id, ...d.data() }));
+        fetchedLessons.sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
+        lessons = fetchedLessons;
+
+        progressMap = new Map(progressList.map((p) => [p.lessonId, p]));
+        renderPlayer();
+      } catch (err) {
+        console.error("Course player error:", err);
+        root.innerHTML = `
+          <div class="p-6 rounded-2xl bg-[#FDF4F4] border border-[#E5B8B8] text-sm text-[#7A2020]">
+            <strong>Access Denied or Error:</strong> ${err.message || "Unable to load protected lesson content."}
+          </div>
+        `;
+      }
+    });
+  </script>
+</body>
+</html>
