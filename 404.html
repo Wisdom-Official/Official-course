@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page Not Found — Islamic Learning Academy</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emeraldDeep: '#145A40',
+            forestGreen: '#1B5E20',
+            ivoryWarm: '#FAF9F6',
+            goldMuted: '#D6A641',
+            charcoal: '#292929',
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-ivoryWarm text-charcoal antialiased min-h-screen flex items-center justify-center p-6">
+  <div class="max-w-md w-full bg-white rounded-2xl border border-[#E4E2DA] p-8 text-center space-y-4 shadow-sm">
+    <div class="w-12 h-12 rounded-2xl bg-emeraldDeep/10 text-emeraldDeep font-bold flex items-center justify-center mx-auto">
+      404
+    </div>
+    <h1 class="text-2xl font-bold">Page Not Found</h1>
+    <p class="text-sm text-[#4A4F4D] leading-relaxed">
+      The page you are looking for does not exist or may have been moved.
+    </p>
+    <div class="pt-2 flex justify-center gap-3">
+      <a href="./index.html" class="px-5 py-2.5 rounded-xl bg-emeraldDeep hover:bg-forestGreen text-white text-sm font-semibold">
+        Go to Home
+      </a>
+      <a href="./courses/index.html" class="px-5 py-2.5 rounded-xl border border-[#D4D1C7] hover:bg-ivoryWarm text-sm font-semibold">
+        Browse Courses
+      </a>
+    </div>
+  </div>
+</body>
+</html>
