@@ -1,7 +1,7 @@
 /**
+ * FILE PATH: assets/js/services/user-service.js
  * Cloud Firestore User Profile Service
- * Stores student profiles under users/{uid} using Firebase Auth UID.
- * Never stores passwords or accepts client-supplied admin roles.
+ * Stores student profiles under users/{uid} including Arabic Name, Father's Name, and activeSessionId.
  */
 import {
   doc,
@@ -11,19 +11,12 @@ import {
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 import { db } from "../firebase.js";
-
-function sanitizeMobile(mobile) {
-  return String(mobile || "").trim();
-}
+import { getLocalSessionId } from "./storage-service.js";
 
 function sanitizeText(value) {
   return String(value || "").trim();
 }
 
-/**
- * Creates or idempotently recovers a student profile at users/{uid}.
- * Always assigns role: "student" on initial creation.
- */
 export async function createOrEnsureStudentProfile(uid, profileInput = {}) {
   if (!uid) {
     throw new Error("MISSING_UID");
@@ -44,19 +37,24 @@ export async function createOrEnsureStudentProfile(uid, profileInput = {}) {
 
   const cleanEmail = sanitizeText(profileInput.email).toLowerCase();
   const cleanName = sanitizeText(profileInput.fullName);
-  const cleanMobile = sanitizeMobile(profileInput.mobile);
+  const cleanArabicName = sanitizeText(profileInput.arabicName);
+  const cleanFatherName = sanitizeText(profileInput.fatherName);
+  const cleanMobile = sanitizeText(profileInput.mobile);
   const cleanPlace = sanitizeText(profileInput.place);
   const preferredLanguage = profileInput.preferredLanguage === "English" ? "English" : "Malayalam";
 
   const newProfile = {
     uid,
     fullName: cleanName,
+    arabicName: cleanArabicName,
+    fatherName: cleanFatherName,
     email: cleanEmail,
     mobile: cleanMobile,
     place: cleanPlace,
     preferredLanguage,
     role: "student",
     accountStatus: profileInput.emailVerified ? "active" : "pending_verification",
+    activeSessionId: getLocalSessionId(),
     createdAt: serverTimestamp(),
     updatedAt: serverTimestamp()
   };
