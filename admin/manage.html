@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Students, Certificates, Settings &amp; Audit Logs — Admin Portal</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23145A40'/%3E%3Crect x='18' y='18' width='28' height='28' fill='none' stroke='%23D6A641' stroke-width='3'/%3E%3Crect x='18' y='18' width='28' height='28' transform='rotate(45 32 32)' fill='none' stroke='%23D6A641' stroke-width='3'/%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emeraldDeep: '#145A40',
+            forestGreen: '#1B5E20',
+            ivoryWarm: '#FAF9F6',
+            goldMuted: '#D6A641',
+            charcoal: '#292929',
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-ivoryWarm text-charcoal antialiased min-h-screen flex flex-col">
+
+  <header class="sticky top-0 z-40 bg-emeraldDeep text-white border-b border-forestGreen">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span class="px-2.5 py-1 rounded bg-goldMuted text-charcoal text-xs font-bold uppercase">Admin</span>
+        <span class="font-bold text-sm sm:text-base">Platform Management</span>
+      </div>
+      <nav class="flex items-center gap-5 text-xs sm:text-sm">
+        <a href="./index.html" class="hover:text-goldMuted">Overview</a>
+        <a href="./reviews.html" class="hover:text-goldMuted">Reviews</a>
+        <a href="./content.html" class="hover:text-goldMuted">Content</a>
+        <a href="./manage.html" class="font-bold text-goldMuted">Manage</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <div id="manage-alert" class="hidden p-4 rounded-xl text-sm border"></div>
+
+    <!-- Settings & Announcements Row -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+      <!-- Platform Payment Settings -->
+      <form id="settings-form" class="bg-white rounded-2xl border border-[#E4E2DA] p-6 space-y-4">
+        <h2 class="text-lg font-bold border-b border-[#ECEAE3] pb-2">Platform UPI &amp; Payment Settings</h2>
+        <div>
+          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Official Academy UPI ID</label>
+          <input id="set-upi-id" type="text" placeholder="e.g., academy@upi" class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Account / Payee Display Name</label>
+          <input id="set-upi-name" type="text" placeholder="e.g., Islamic Learning Academy" class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm" />
+        </div>
+        <button type="submit" class="px-5 py-2.5 rounded-xl bg-emeraldDeep hover:bg-forestGreen text-white text-sm font-semibold">
+          Save Payment Settings
+        </button>
+      </form>
+
+      <!-- Publish Announcement -->
+      <form id="announcement-form" class="bg-white rounded-2xl border border-[#E4E2DA] p-6 space-y-4">
+        <h2 class="text-lg font-bold border-b border-[#ECEAE3] pb-2">Publish Student Announcement</h2>
+        <div>
+          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Announcement Title *</label>
+          <input id="ann-title" type="text" required class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Message *</label>
+          <textarea id="ann-body" rows="2" required class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm"></textarea>
+        </div>
+        <button type="submit" class="px-5 py-2.5 rounded-xl bg-emeraldDeep hover:bg-forestGreen text-white text-sm font-semibold">
+          Publish Announcement
+        </button>
+      </form>
+
+    </div>
+
+    <!-- Issue Certificate -->
+    <form id="certificate-form" class="bg-white rounded-2xl border border-[#E4E2DA] p-6 space-y-4">
+      <h2 class="text-lg font-bold border-b border-[#ECEAE3] pb-2">Issue Course Completion Certificate</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
+        <div>
+          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Student *</label>
+          <select id="cert-student" required class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm"></select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Course *</label>
+          <select id="cert-course" required class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm"></select>
+        </div>
+        <button type="submit" class="py-2.5 px-5 rounded-xl bg-goldMuted hover:bg-[#c59635] text-charcoal text-sm font-semibold">
+          Generate &amp; Issue Certificate
+        </button>
+      </div>
+    </form>
+
+    <!-- Student Directory & Account State Controls -->
+    <section class="bg-white rounded-2xl border border-[#E4E2DA] p-6 space-y-4">
+      <h2 class="text-lg font-bold">Student Directory &amp; Account States</h2>
+      <div id="students-list" class="divide-y divide-[#ECEAE3] text-sm"></div>
+    </section>
+
+    <!-- Active Enrollments Management -->
+    <section class="bg-white rounded-2xl border border-[#E4E2DA] p-6 space-y-4">
+      <h2 class="text-lg font-bold">Course Enrollments</h2>
+      <div id="enrollments-list" class="divide-y divide-[#ECEAE3] text-sm"></div>
+    </section>
+
+    <!-- Immutable Audit Logs -->
+    <section class="bg-white rounded-2xl border border-[#E4E2DA] p-6 space-y-4">
+      <h2 class="text-lg font-bold">Administrative Audit Logs (Recent 50)</h2>
+      <div id="audit-logs-list" class="divide-y divide-[#ECEAE3] text-xs font-mono"></div>
+    </section>
+
+  </main>
+
+  <script type="module">
+    import { observeAuthState, logoutAccount } from "../assets/js/services/auth-service.js";
+    import {
+      verifyAdminAccess,
+      fetchAllUsers,
+      updateStudentAccountStatus,
+      fetchAllAdminCourses,
+      fetchAllEnrollmentsAdmin,
+      updateEnrollmentStatusAdmin,
+      publishAnnouncementAdmin,
+      issueCertificateAdmin,
+      fetchAuditLogsAdmin,
+      savePlatformSettingsAdmin
+    } from "../assets/js/services/admin-service.js";
+    import { getPlatformPublicSettings } from "../assets/js/services/enrollment-service.js";
+
+    let adminUser = null;
+    const alertEl = document.getElementById("manage-alert");
+
+    function notify(msg, ok = true) {
+      alertEl.className = ok
+        ? "p-4 rounded-xl text-sm border bg-[#EDF7F2] border-[#A8D5BE] text-[#0F5132]"
+        : "p-4 rounded-xl text-sm border bg-[#FDF4F4] border-[#E5B8B8] text-[#7A2020]";
+      alertEl.textContent = msg;
+      alertEl.classList.remove("hidden");
+    }
+
+    async function loadAll() {
+      const [users, courses, enrollments, logs, settings] = await Promise.all([
+        fetchAllUsers(),
+        fetchAllAdminCourses(),
+        fetchAllEnrollmentsAdmin(),
+        fetchAuditLogsAdmin(50).catch(() => []),
+        getPlatformPublicSettings()
+      ]);
+
+      if (settings) {
+        document.getElementById("set-upi-id").value = settings.upiId || "";
+        document.getElementById("set-upi-name").value = settings.upiName || "";
+      }
+
+      const students = users.filter((u) => u.role !== "admin");
+      const userMap = new Map(users.map((u) => [u.id, u]));
+      const courseMap = new Map(courses.map((c) => [c.courseId, c]));
+
+      document.getElementById("cert-student").innerHTML =
+        `<option value="">-- Select Student --</option>` +
+        students.map((s) => `<option value="${s.id}">${s.fullName} (${s.email})</option>`).join("");
+
+      document.getElementById("cert-course").innerHTML =
+        `<option value="">-- Select Course --</option>` +
+        courses.map((c) => `<option value="${c.courseId}">${c.title}</option>`).join("");
+
+      // Render Students
+      const studentsEl = document.getElementById("students-list");
+      studentsEl.innerHTML = students.length === 0
+        ? `<p class="py-3 text-[#5A605D]">No registered students yet.</p>`
+        : students.map((s) => `
+          <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <p class="font-bold">${s.fullName || "Unnamed"} <span class="text-xs font-normal text-[#5A605D]">(${s.email})</span></p>
+              <p class="text-xs text-[#5A605D]">Mobile: ${s.mobile || "N/A"} • Place: ${s.place || "N/A"} • Status: <strong>${s.accountStatus || "active"}</strong></p>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" data-user-uid="${s.id}" data-cur="${s.accountStatus || "active"}" data-next="active" class="user-state-btn px-3 py-1 rounded-lg bg-[#D1E7DD] text-[#0F5132] text-xs font-semibold">Activate</button>
+              <button type="button" data-user-uid="${s.id}" data-cur="${s.accountStatus || "active"}" data-next="suspended" class="user-state-btn px-3 py-1 rounded-lg bg-[#F8D7DA] text-[#842029] text-xs font-semibold">Suspend</button>
+            </div>
+          </div>
+        `).join("");
+
+      studentsEl.querySelectorAll(".user-state-btn").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          await updateStudentAccountStatus(
+            adminUser.uid,
+            btn.getAttribute("data-user-uid"),
+            btn.getAttribute("data-next"),
+            btn.getAttribute("data-cur")
+          );
+          notify("Student account status updated.");
+          await loadAll();
+        });
+      });
+
+      // Render Enrollments
+      const enrEl = document.getElementById("enrollments-list");
+      enrEl.innerHTML = enrollments.length === 0
+        ? `<p class="py-3 text-[#5A605D]">No enrollments created yet.</p>`
+        : enrollments.map((e) => {
+          const st = userMap.get(e.studentUid);
+          const cr = courseMap.get(e.courseId);
+          return `
+            <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <p class="font-bold">${st?.fullName || e.studentUid} &rarr; ${cr?.title || e.courseId}</p>
+                <p class="text-xs text-[#5A605D]">Status: <strong>${e.status}</strong></p>
+              </div>
+              <div class="flex gap-2">
+                <button type="button" data-enr-id="${e.enrollmentId}" data-cur="${e.status}" data-next="completed" class="enr-btn px-3 py-1 rounded-lg bg-[#CFE2FF] text-[#084298] text-xs font-semibold">Mark Completed</button>
+                <button type="button" data-enr-id="${e.enrollmentId}" data-cur="${e.status}" data-next="revoked" class="enr-btn px-3 py-1 rounded-lg bg-[#F8D7DA] text-[#842029] text-xs font-semibold">Revoke</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+      enrEl.querySelectorAll(".enr-btn").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          await updateEnrollmentStatusAdmin(
+            adminUser.uid,
+            btn.getAttribute("data-enr-id"),
+            btn.getAttribute("data-next"),
+            btn.getAttribute("data-cur")
+          );
+          notify("Enrollment status updated.");
+          await loadAll();
+        });
+      });
+
+      // Render Audit Logs
+      const logsEl = document.getElementById("audit-logs-list");
+      logsEl.innerHTML = logs.length === 0
+        ? `<p class="py-3 font-sans text-sm text-[#5A605D]">No audit log entries recorded yet.</p>`
+        : logs.map((l) => `
+          <div class="py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-[#4A4F4D]">
+            <span><strong>${l.action}</strong> on ${l.targetCollection}/${l.targetId} ${l.newState ? `(${l.newState})` : ""}</span>
+            <span class="text-[#5A605D]">Actor: ${l.actorUid}</span>
+          </div>
+        `).join("");
+    }
+
+    document.getElementById("settings-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      await savePlatformSettingsAdmin(adminUser.uid, {
+        upiId: document.getElementById("set-upi-id").value,
+        upiName: document.getElementById("set-upi-name").value
+      });
+      notify("Platform UPI settings updated.");
+    });
+
+    document.getElementById("announcement-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      await publishAnnouncementAdmin(adminUser.uid, {
+        title: document.getElementById("ann-title").value,
+        body: document.getElementById("ann-body").value
+      });
+      e.target.reset();
+      notify("Announcement published to student dashboards.");
+    });
+
+    document.getElementById("certificate-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const code = await issueCertificateAdmin(adminUser.uid, {
+        studentUid: document.getElementById("cert-student").value,
+        courseId: document.getElementById("cert-course").value
+      });
+      e.target.reset();
+      notify(`Certificate issued! Verification Code: ${code}`);
+      await loadAll();
+    });
+
+    observeAuthState(async (user) => {
+      if (!user) {
+        window.location.href = "./login.html";
+        return;
+      }
+      const check = await verifyAdminAccess(user);
+      if (!check.isAdmin) {
+        await logoutAccount();
+        window.location.href = "./login.html";
+        return;
+      }
+      adminUser = user;
+      await loadAll();
+    });
+  </script>
+</body>
+</html>
