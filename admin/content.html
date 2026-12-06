@@ -147,14 +147,14 @@
           <div>
             <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Video Host</label>
             <select id="les-provider" class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm">
-              <option value="youtube">YouTube (Unlisted ID)</option>
+              <option value="youtube">YouTube (Link or ID)</option>
               <option value="bunny">Bunny Stream (Lib/VideoID)</option>
-              <option value="vimeo">Vimeo (Video ID)</option>
+              <option value="vimeo">Vimeo (Link or ID)</option>
             </select>
           </div>
           <div>
-            <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Video Asset ID</label>
-            <input id="les-video-id" type="text" placeholder="e.g., dQw4w9WgXcQ" class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm" />
+            <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">YouTube Link or Video ID</label>
+            <input id="les-video-id" type="text" placeholder="Paste YouTube URL or ID" class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm" />
           </div>
         </div>
 
@@ -211,6 +211,33 @@
       alertEl.classList.remove("hidden");
     }
 
+    function normalizeVideoAsset(provider, rawValue) {
+      const val = String(rawValue || "").trim();
+      if (!val) return "";
+      if (provider === "youtube" || val.includes("youtu")) {
+        const regExp = /(?:youtube\.com\/(?:watch\?v=|embed\/|v\/|shorts\/|live\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
+        const match = val.match(regExp);
+        if (match && match[1]) return match[1];
+      }
+      return val;
+    }
+
+    async function loadModulesForDropdown(cid) {
+      const modSelect = document.getElementById("les-module");
+      if (!cid) {
+        modSelect.innerHTML = `<option value="">Select a course first</option>`;
+        return;
+      }
+      const snap = await getDocs(query(collection(db, "modules"), where("courseId", "==", cid)));
+      const mods = [];
+      snap.forEach((d) => mods.push({ moduleId: d.id, ...d.data() }));
+      mods.sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
+
+      modSelect.innerHTML = mods.length === 0
+        ? `<option value="">No modules in this course yet</option>`
+        : mods.map((m) => `<option value="${m.moduleId}">${m.title}</option>`).join("");
+    }
+
     async function refreshCoursesAndModules() {
       const courses = await fetchAllAdminCourses();
       const optionsHtml = courses.length === 0
@@ -256,20 +283,7 @@
     }
 
     document.getElementById("les-course").addEventListener("change", async (e) => {
-      const cid = e.target.value;
-      const modSelect = document.getElementById("les-module");
-      if (!cid) {
-        modSelect.innerHTML = `<option value="">Select a course first</option>`;
-        return;
-      }
-      const snap = await getDocs(query(collection(db, "modules"), where("courseId", "==", cid)));
-      const mods = [];
-      snap.forEach((d) => mods.push({ moduleId: d.id, ...d.data() }));
-      mods.sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
-
-      modSelect.innerHTML = mods.length === 0
-        ? `<option value="">No modules in this course yet</option>`
-        : mods.map((m) => `<option value="${m.moduleId}">${m.title}</option>`).join("");
+      await loadModulesForDropdown(e.target.value);
     });
 
     document.getElementById("create-course-form").addEventListener("submit", async (e) => {
@@ -295,14 +309,18 @@
     document.getElementById("create-module-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       try {
+        const selectedCourseId = document.getElementById("mod-course").value;
         await createModule(adminUser.uid, {
-          courseId: document.getElementById("mod-course").value,
+          courseId: selectedCourseId,
           title: document.getElementById("mod-title").value,
           order: document.getElementById("mod-order").value,
           published: true
         });
         document.getElementById("mod-title").value = "";
         notify("Module added successfully!");
+        if (document.getElementById("les-course").value === selectedCourseId) {
+          await loadModulesForDropdown(selectedCourseId);
+        }
       } catch (err) {
         notify("Error adding module: " + err.message, false);
       }
@@ -325,14 +343,17 @@
           pdfPath = await uploadLessonPrivatePdf(courseId, pdfFile);
         }
 
+        const provider = document.getElementById("les-provider").value;
+        const cleanVideoId = normalizeVideoAsset(provider, document.getElementById("les-video-id").value);
+
         await createLesson(adminUser.uid, {
           courseId,
           moduleId,
           title: document.getElementById("les-title").value,
           titleMl: document.getElementById("les-title-ml").value,
           description: document.getElementById("les-desc").value,
-          videoProvider: document.getElementById("les-provider").value,
-          videoAssetId: document.getElementById("les-video-id").value,
+          videoProvider: provider,
+          videoAssetId: cleanVideoId,
           privateMaterialPath: pdfPath,
           order: document.getElementById("les-order").value,
           published: true
