@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment &amp; Scholarship Reviews — Admin Portal</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23145A40'/%3E%3Crect x='18' y='18' width='28' height='28' fill='none' stroke='%23D6A641' stroke-width='3'/%3E%3Crect x='18' y='18' width='28' height='28' transform='rotate(45 32 32)' fill='none' stroke='%23D6A641' stroke-width='3'/%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emeraldDeep: '#145A40',
+            forestGreen: '#1B5E20',
+            ivoryWarm: '#FAF9F6',
+            goldMuted: '#D6A641',
+            charcoal: '#292929',
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-ivoryWarm text-charcoal antialiased min-h-screen flex flex-col">
+
+  <header class="sticky top-0 z-40 bg-emeraldDeep text-white border-b border-forestGreen">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span class="px-2.5 py-1 rounded bg-goldMuted text-charcoal text-xs font-bold uppercase">Admin</span>
+        <span class="font-bold text-sm sm:text-base">Reviews &amp; Verifications</span>
+      </div>
+      <nav class="flex items-center gap-5 text-xs sm:text-sm">
+        <a href="./index.html" class="hover:text-goldMuted">Overview</a>
+        <a href="./reviews.html" class="font-bold text-goldMuted">Reviews</a>
+        <a href="./content.html" class="hover:text-goldMuted">Content</a>
+        <a href="./manage.html" class="hover:text-goldMuted">Manage</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <h1 class="text-2xl font-bold">Payment Verification &amp; Scholarship Review</h1>
+        <p class="text-xs sm:text-sm text-[#4A4F4D] mt-1">
+          Approving an application atomically activates the student's course enrollment and records an audit log entry.
+        </p>
+      </div>
+
+      <select id="status-filter" class="px-4 py-2 rounded-xl border border-[#D4D1C7] bg-white text-sm font-semibold">
+        <option value="PENDING_ONLY">Pending &amp; Under Review</option>
+        <option value="ALL">All Applications</option>
+      </select>
+    </div>
+
+    <div id="review-alert" class="hidden p-4 rounded-xl text-sm border"></div>
+
+    <div id="reviews-list" class="space-y-4">
+      <div class="p-8 bg-white rounded-2xl border border-[#E4E2DA] text-sm text-[#5A605D]">Loading applications...</div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { observeAuthState, logoutAccount } from "../assets/js/services/auth-service.js";
+    import {
+      verifyAdminAccess,
+      fetchAllUsers,
+      fetchAllAdminCourses,
+      fetchAllApplicationsAdmin,
+      processApplicationDecision
+    } from "../assets/js/services/admin-service.js";
+    import { resolveProtectedFileUrl } from "../assets/js/services/storage-service.js";
+
+    let adminUser = null;
+    let cache = { users: new Map(), courses: new Map(), apps: [], payments: new Map(), scholarships: new Map() };
+
+    const alertEl = document.getElementById("review-alert");
+    const listEl = document.getElementById("reviews-list");
+    const filterEl = document.getElementById("status-filter");
+
+    function notify(msg, ok = true) {
+      alertEl.className = ok
+        ? "p-4 rounded-xl text-sm border bg-[#EDF7F2] border-[#A8D5BE] text-[#0F5132]"
+        : "p-4 rounded-xl text-sm border bg-[#FDF4F4] border-[#E5B8B8] text-[#7A2020]";
+      alertEl.textContent = msg;
+      alertEl.classList.remove("hidden");
+    }
+
+    function renderReviews() {
+      const mode = filterEl.value;
+      const filtered = cache.apps.filter((a) => {
+        if (mode === "PENDING_ONLY") {
+          return ["pending", "under_review", "more_info_required"].includes(a.status);
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="bg-white rounded-2xl border border-[#E4E2DA] p-8 text-center text-sm text-[#5A605D]">No applications match the selected filter.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map((app) => {
+        const student = cache.users.get(app.studentUid);
+        const course = cache.courses.get(app.courseId);
+        const pay = cache.payments.get(app.applicationId);
+        const schol = cache.scholarships.get(app.applicationId);
+
+        const docsHtml = schol && Array.isArray(schol.documentPaths)
+          ? schol.documentPaths.map((path, idx) => `
+              <button
+                type="button"
+                data-open-doc="${path}"
+                class="px-3 py-1.5 rounded-lg bg-emeraldDeep/10 text-emeraldDeep hover:bg-emeraldDeep/20 text-xs font-semibold"
+              >
+                Inspect Private Document #${idx + 1}
+              </button>
+            `).join(" ")
+          : "";
+
+        return `
+          <div class="bg-white rounded-2xl border border-[#E4E2DA] p-6 space-y-4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-[#ECEAE3] pb-3">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase ${app.applicationType === "scholarship" ? "bg-[#FFF3CD] text-[#664D03]" : "bg-[#CFE2FF] text-[#084298]"}">
+                    ${app.applicationType}
+                  </span>
+                  <h2 class="text-base font-bold text-charcoal">${course ? course.title : app.courseId}</h2>
+                </div>
+                <p class="text-xs text-[#4A4F4D] mt-1">
+                  Applicant: <strong>${student?.fullName || app.studentUid}</strong> (${student?.email || ""}) • Mobile: <strong>${student?.mobile || "N/A"}</strong>
+                </p>
+              </div>
+              <span class="text-xs font-bold uppercase px-3 py-1 rounded-full bg-ivoryWarm border border-[#D4D1C7] self-start">
+                Status: ${app.status.replace(/_/g, " ")}
+              </span>
+            </div>
+
+            ${pay ? `
+              <div class="p-4 rounded-xl bg-ivoryWarm border border-[#E4E2DA] text-xs sm:text-sm grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <div><span class="text-[#5A605D]">UPI Ref:</span> <strong class="font-mono">${pay.upiReference}</strong></div>
+                <div><span class="text-[#5A605D]">Amount:</span> <strong>₹${pay.amount}</strong></div>
+                <div><span class="text-[#5A605D]">Txn Date:</span> <strong>${pay.transactionDate}</strong></div>
+              </div>
+            ` : ""}
+
+            ${schol ? `
+              <div class="p-4 rounded-xl bg-ivoryWarm border border-[#E4E2DA] space-y-2.5 text-xs sm:text-sm">
+                <p><strong>Applicant Statement:</strong> ${schol.statement || "No statement provided."}</p>
+                <div class="flex flex-wrap gap-2 pt-1">${docsHtml}</div>
+              </div>
+            ` : ""}
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+              <input
+                type="text"
+                id="note-${app.applicationId}"
+                value="${app.reviewNote || ""}"
+                placeholder="Optional reviewer note / reason..."
+                class="flex-1 px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-xs sm:text-sm"
+              />
+              <div class="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  data-decision="approved"
+                  data-app-id="${app.applicationId}"
+                  class="decision-btn px-4 py-2 rounded-xl bg-emeraldDeep hover:bg-forestGreen text-white text-xs font-semibold"
+                >
+                  Approve &amp; Enroll
+                </button>
+                <button
+                  type="button"
+                  data-decision="more_info_required"
+                  data-app-id="${app.applicationId}"
+                  class="decision-btn px-3.5 py-2 rounded-xl bg-[#FFF3CD] hover:bg-[#ffe69c] text-[#664D03] text-xs font-semibold"
+                >
+                  Request Info
+                </button>
+                <button
+                  type="button"
+                  data-decision="rejected"
+                  data-app-id="${app.applicationId}"
+                  class="decision-btn px-3.5 py-2 rounded-xl bg-[#F8D7DA] hover:bg-[#f1aeb5] text-[#842029] text-xs font-semibold"
+                >
+                  Reject
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      listEl.querySelectorAll("[data-open-doc]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const path = btn.getAttribute("data-open-doc");
+          btn.disabled = true;
+          try {
+            const url = await resolveProtectedFileUrl(path);
+            window.open(url, "_blank", "noopener,noreferrer");
+          } catch (err) {
+            notify("Unable to open private document: " + err.message, false);
+          } finally {
+            btn.disabled = false;
+          }
+        });
+      });
+
+      listEl.querySelectorAll(".decision-btn").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const appId = btn.getAttribute("data-app-id");
+          const decision = btn.getAttribute("data-decision");
+          const application = cache.apps.find((a) => a.applicationId === appId);
+          if (!application) return;
+
+          const note = document.getElementById(`note-${appId}`)?.value || "";
+          btn.disabled = true;
+
+          try {
+            await processApplicationDecision({
+              adminUid: adminUser.uid,
+              application,
+              paymentRecord: cache.payments.get(appId) || null,
+              scholarshipRecord: cache.scholarships.get(appId) || null,
+              decision,
+              reviewNote: note
+            });
+            notify(`Application ${appId} updated to "${decision.replace(/_/g, " ")}"${decision === "approved" ? " and student enrollment activated!" : "."}`, true);
+            await reloadData();
+          } catch (err) {
+            notify("Decision failed: " + err.message, false);
+            btn.disabled = false;
+          }
+        });
+      });
+    }
+
+    async function reloadData() {
+      const [users, courses, bundle] = await Promise.all([
+        fetchAllUsers(),
+        fetchAllAdminCourses(),
+        fetchAllApplicationsAdmin()
+      ]);
+
+      cache.users = new Map(users.map((u) => [u.id, u]));
+      cache.courses = new Map(courses.map((c) => [c.courseId, c]));
+      cache.apps = bundle.applications;
+      cache.payments = new Map(bundle.payments.map((p) => [p.applicationId, p]));
+      cache.scholarships = new Map(bundle.scholarships.map((s) => [s.applicationId, s]));
+      renderReviews();
+    }
+
+    filterEl.addEventListener("change", renderReviews);
+
+    observeAuthState(async (user) => {
+      if (!user) {
+        window.location.href = "./login.html";
+        return;
+      }
+      const check = await verifyAdminAccess(user);
+      if (!check.isAdmin) {
+        await logoutAccount();
+        window.location.href = "./login.html";
+        return;
+      }
+      adminUser = user;
+      await reloadData();
+    });
+  </script>
+</body>
+</html>
