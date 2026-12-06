@@ -958,19 +958,11 @@
     })();
     window.InfoModal = InfoModal;
 
+    // Navigation links must navigate to their real href.
+    // Do not intercept them with the old "Page Scheduled" modal.
     function bindPendingRouteLinks() {
       document.querySelectorAll('[data-route-pending]').forEach((link) => {
-        if (link.dataset.bound === 'true') return;
-        link.dataset.bound = 'true';
-        link.addEventListener('click', (e) => {
-          e.preventDefault();
-          const targetLabel = link.getAttribute('data-route-pending');
-          const routePath = link.getAttribute('href');
-          InfoModal.open(
-            'Page Scheduled in Next Step',
-            `Route "${routePath}" (${targetLabel}) will be created in our upcoming step.`
-          );
-        });
+        link.removeAttribute('data-route-pending');
       });
     }
     bindPendingRouteLinks();
@@ -1177,10 +1169,8 @@
         container.querySelectorAll('.view-course-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
             const cid = btn.getAttribute('data-course-id');
-            InfoModal.open(
-              'Course Details Page Scheduled',
-              `The Course Details page (/courses/detail.html?id=${cid}) will be created in our upcoming step.`
-            );
+            // Open the actual course details route and pass the selected course ID.
+            window.location.href = `./courses/detail.html?id=${encodeURIComponent(cid)}`;
           });
         });
       }
