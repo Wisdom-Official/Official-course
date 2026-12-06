@@ -341,7 +341,6 @@
         courseId: "DEMO_CRS_01",
         title: "Sample Course Template A (Placeholder)",
         titleMl: "മാതൃകാ കോഴ്‌സ് ഘടന (ഡെമോ)",
-        introImageUrl: "",
         description: "This is a placeholder preview showing how a structured Malayalam course outline, module breakdown, and enrollment rules appear to prospective students.",
         instructor: "To Be Announced",
         language: "Malayalam",
@@ -361,7 +360,6 @@
         courseId: "DEMO_CRS_02",
         title: "Sample Course Template B (Placeholder)",
         titleMl: "രണ്ടാമത്തെ മാതൃകാ കോഴ്‌സ് (ഡെമോ)",
-        introImageUrl: "",
         description: "Demonstrates a course with configured fee and scholarship application support subject to administrative review.",
         instructor: "To Be Announced",
         language: "Malayalam",
@@ -378,7 +376,6 @@
         courseId: "DEMO_CRS_03",
         title: "Sample Course Template C (Placeholder)",
         titleMl: "മൂന്നാമത്തെ മാതൃകാ കോഴ്‌സ് (ഡെമോ)",
-        introImageUrl: "",
         description: "Demonstrates standard enrollment workflow where payment verification is required prior to unlocking lessons.",
         instructor: "To Be Announced",
         language: "Malayalam",
@@ -431,7 +428,7 @@
 
     function renderCourseDetail(course, modules, lessons) {
       document.title = `${course.title} — ${SITE_SETTINGS.academyName}`;
-      const hasPhoto = Boolean(course.introImageUrl && String(course.introImageUrl).trim());
+      const hasImage = Boolean(course.imageUrl && course.imageUrl.trim());
 
       const syllabusHtml = modules.length === 0
         ? `<p class="text-xs sm:text-sm text-slateMuted">Module outline will be published soon.</p>`
@@ -476,30 +473,27 @@
           <!-- Left Column: Course Overview & Syllabus -->
           <div class="lg:col-span-8 space-y-6">
             <div class="bg-white rounded-2xl border border-[#E5E1D8] overflow-hidden shadow-soft">
-              <div class="bg-gradient-to-br from-emeraldRich via-emeraldDeep to-emeraldDark p-5 sm:p-7 text-white relative overflow-hidden">
-                ${hasPhoto ? `
-                  <img src="${course.introImageUrl}" alt="${course.title}" class="absolute inset-0 w-full h-full object-cover" />
-                  <div class="absolute inset-0 bg-gradient-to-t from-emeraldDark/90 via-emeraldDark/55 to-emeraldDark/35"></div>
+              <div class="${hasImage ? "min-h-[13rem] sm:min-h-[16rem] bg-emeraldDark flex flex-col justify-end" : "bg-gradient-to-br from-emeraldRich via-emeraldDeep to-emeraldDark"} p-5 sm:p-7 text-white relative overflow-hidden">
+                ${hasImage ? `
+                  <img
+                    src="${course.imageUrl}"
+                    alt="${course.title || "Course banner"}"
+                    class="absolute inset-0 w-full h-full object-cover"
+                    onerror="this.style.display='none'"
+                  />
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/25 pointer-events-none"></div>
                 ` : ""}
                 <div class="relative z-10">
                   <div class="flex flex-wrap items-center gap-2 mb-3">
-                    <span class="px-3 py-1 rounded-full bg-white/15 backdrop-blur-xs text-xs font-medium">
+                    <span class="px-3 py-1 rounded-full ${hasImage ? "bg-black/45 backdrop-blur-xs" : "bg-white/15 backdrop-blur-xs"} text-xs font-medium">
                       ${course.language || "Malayalam"} Lessons
                     </span>
                     ${isDemo ? `<span class="px-3 py-1 rounded-full bg-goldBright text-charcoal text-[11px] font-bold uppercase tracking-wide">Demo Preview</span>` : ""}
                   </div>
-                  <h1 class="text-xl sm:text-2xl font-extrabold leading-tight">${course.title}</h1>
-                  ${course.titleMl ? `<p class="font-ml text-sm sm:text-base text-white/90 mt-1.5">${course.titleMl}</p>` : ""}
+                  <h1 class="text-xl sm:text-2xl font-extrabold leading-tight drop-shadow-xs">${course.title}</h1>
+                  ${course.titleMl ? `<p class="font-ml text-sm sm:text-base text-white/95 mt-1.5 drop-shadow-xs">${course.titleMl}</p>` : ""}
                 </div>
               </div>
-
-              ${hasPhoto ? `
-                <div class="px-5 pt-5 sm:px-7 sm:pt-6">
-                  <div class="rounded-xl overflow-hidden border border-[#E5E1D8] bg-ivoryWarm">
-                    <img src="${course.introImageUrl}" alt="${course.title} Intro" class="w-full max-h-80 object-cover" />
-                  </div>
-                </div>
-              ` : ""}
 
               <div class="p-5 sm:p-7 space-y-3">
                 <h2 class="text-base sm:text-lg font-bold text-charcoal">Course Overview</h2>
