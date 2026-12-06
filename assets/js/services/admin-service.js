@@ -1,7 +1,8 @@
 /**
+ * FILE PATH: assets/js/services/admin-service.js
  * Admin Portal Service Layer
- * Enforces server-verified admin role checks, atomic batch approvals,
- * content management, certificate issuance with Google Drive links, and audit logging.
+ * Supports 5-set Lesson Quizzes, 5-set Course Final Exams (80% pass),
+ * Base64 Firestore document storage, Student Progress monitoring, and Certificate management.
  */
 import {
   collection,
@@ -13,18 +14,13 @@ import {
   updateDoc,
   writeBatch,
   query,
-  where,
   orderBy,
   limit,
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
-import { ref, uploadBytes } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-storage.js";
-import { db, storage } from "../firebase.js";
+import { db } from "../firebase.js";
+import { uploadLessonBase64Material } from "./storage-service.js";
 
-/**
- * Verifies whether the signed-in Firebase user holds admin authorization
- * via Firebase Custom Claims or an active admin profile in users/{uid}.
- */
 export async function verifyAdminAccess(user) {
   if (!user) return { isAdmin: false, reason: "Not signed in." };
 
@@ -97,6 +93,27 @@ export async function fetchAllAdminCourses() {
   return list;
 }
 
+export async function fetchAllAdminLessons() {
+  const snap = await getDocs(collection(db, "lessons"));
+  const list = [];
+  snap.forEach((d) => list.push({ lessonId: d.id, ...d.data() }));
+  return list;
+}
+
+export async function fetchAllAdminProgressAndExams() {
+  const [progSnap, examSnap] = await Promise.all([
+    getDocs(collection(db, "progress")),
+    getDocs(collection(db, "examResults"))
+  ]);
+  const progress = [];
+  progSnap.forEach((d) => progress.push({ id: d.id, ...d.data() }));
+
+  const examResults = [];
+  examSnap.forEach((d) => examResults.push({ id: d.id, ...d.data() }));
+
+  return { progress, examResults };
+}
+
 export async function fetchAllApplicationsAdmin() {
   const [appsSnap, paysSnap, scholsSnap] = await Promise.all([
     getDocs(collection(db, "applications")),
@@ -122,16 +139,12 @@ export async function fetchAllApplicationsAdmin() {
   return { applications, payments, scholarships };
 }
 
-/**
- * Atomically reviews a Payment or Scholarship application.
- * On "approved", creates an active enrollment record in the same Firestore batch.
- */
 export async function processApplicationDecision({
   adminUid,
   application,
   paymentRecord = null,
   scholarshipRecord = null,
-  decision, // "approved" | "rejected" | "more_info_required"
+  decision,
   reviewNote = ""
 }) {
   const batch = writeBatch(db);
@@ -198,7 +211,6 @@ export async function createOrUpdateCourse(adminUid, courseData, existingId = nu
     courseId: courseRef.id,
     title: String(courseData.title || "").trim(),
     titleMl: String(courseData.titleMl || "").trim(),
-    imageUrl: String(courseData.imageUrl || "").trim(),
     description: String(courseData.description || "").trim(),
     instructor: String(courseData.instructor || "").trim(),
     language: courseData.language || "Malayalam",
@@ -248,12 +260,8 @@ export async function createModule(adminUid, { courseId, title, description = ""
   return modRef.id;
 }
 
-export async function uploadLessonPrivatePdf(courseId, file) {
-  const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-  const path = `course-materials/${courseId}/${Date.now()}_${safeName}`;
-  const fileRef = ref(storage, path);
-  await uploadBytes(fileRef, file, { contentType: file.type });
-  return path;
+export async function uploadLessonPrivatePdf(adminUid, courseId, file) {
+  return await uploadLessonBase64Material(adminUid, courseId, file);
 }
 
 export async function createLesson(adminUid, lessonInput) {
@@ -268,6 +276,7 @@ export async function createLesson(adminUid, lessonInput) {
     videoProvider: String(lessonInput.videoProvider || "youtube").trim(),
     videoAssetId: String(lessonInput.videoAssetId || "").trim(),
     privateMaterialPath: String(lessonInput.privateMaterialPath || "").trim(),
+    quizSets: Array.isArray(lessonInput.quizSets) ? lessonInput.quizSets : [],
     order: Number(lessonInput.order) || 1,
     published: Boolean(lessonInput.published),
     createdAt: serverTimestamp()
@@ -281,6 +290,35 @@ export async function createLesson(adminUid, lessonInput) {
     newState: lessonInput.courseId
   });
   return lessonRef.id;
+}
+
+export async function saveLessonQuizSetsAdmin(adminUid, lessonId, quizSets) {
+  await updateDoc(doc(db, "lessons", lessonId), {
+    quizSets,
+    updatedAt: serverTimestamp()
+  });
+  await writeAuditLog({
+    actorUid: adminUid,
+    action: "SAVE_LESSON_QUIZ_SETS",
+    targetCollection: "lessons",
+    targetId: lessonId,
+    newState: `${quizSets.length} sets`
+  });
+}
+
+export async function saveCourseFinalExamSetsAdmin(adminUid, courseId, finalExamSets) {
+  await updateDoc(doc(db, "courses", courseId), {
+    finalExamSets,
+    passingPercentage: 80,
+    updatedAt: serverTimestamp()
+  });
+  await writeAuditLog({
+    actorUid: adminUid,
+    action: "SAVE_COURSE_FINAL_EXAM",
+    targetCollection: "courses",
+    targetId: courseId,
+    newState: `${finalExamSets.length} sets (80% pass)`
+  });
 }
 
 export async function fetchAllEnrollmentsAdmin() {
