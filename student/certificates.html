@@ -32,9 +32,14 @@
   </header>
 
   <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-10 space-y-6">
-    <div>
-      <h1 class="text-2xl font-bold">My Course Certificates</h1>
-      <p class="text-sm text-[#4A4F4D] mt-1">Official certificates issued upon verified course completion.</p>
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div>
+        <h1 class="text-2xl font-bold">My Course Certificates</h1>
+        <p class="text-sm text-[#4A4F4D] mt-1">Official certificates issued upon verified course completion.</p>
+      </div>
+      <a href="../pages/verify.html" class="px-4 py-2 rounded-xl border border-emeraldDeep text-emeraldDeep hover:bg-emeraldDeep/5 text-xs sm:text-sm font-semibold self-start">
+        Public Certificate Verification Page
+      </a>
     </div>
 
     <div id="certs-container" class="space-y-4">
@@ -81,19 +86,49 @@
 
         container.innerHTML = certs.map((cert) => {
           const course = courseMap.get(cert.courseId);
+          const title = cert.courseTitle || (course ? course.title : cert.courseId);
           return `
-            <div class="bg-white rounded-2xl border border-[#E4E2DA] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div>
-                <span class="text-xs font-bold uppercase text-emeraldDeep">Verified Certificate</span>
-                <h2 class="text-lg font-bold mt-1">${course ? course.title : cert.courseId}</h2>
-                <p class="text-xs text-[#5A605D] mt-1">Verification Code: <strong class="font-mono text-charcoal">${cert.verificationCode}</strong></p>
+            <div class="bg-white rounded-2xl border border-[#E4E2DA] p-6 space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <span class="text-xs font-bold uppercase text-emeraldDeep">Verified Certificate</span>
+                  <h2 class="text-lg font-bold mt-1">${title}</h2>
+                  <p class="text-xs text-[#5A605D] mt-1">
+                    Verification Code: <strong class="font-mono text-charcoal">${cert.verificationCode}</strong>
+                  </p>
+                </div>
+                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-[#D1E7DD] text-[#0F5132] capitalize self-start sm:self-center">
+                  ${cert.status || "issued"}
+                </span>
               </div>
-              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-[#D1E7DD] text-[#0F5132] capitalize self-start sm:self-center">
-                ${cert.status || "issued"}
-              </span>
+
+              <div class="pt-3 border-t border-[#ECEAE3] flex flex-wrap items-center gap-3">
+                <a
+                  href="../pages/verify.html?code=${encodeURIComponent(cert.verificationCode)}"
+                  class="px-4 py-2 rounded-xl bg-emeraldDeep hover:bg-forestGreen text-white text-xs sm:text-sm font-semibold transition-colors"
+                >
+                  Verify &amp; Download Certificate
+                </a>
+                <button
+                  type="button"
+                  data-copy-code="${cert.verificationCode}"
+                  class="copy-code-btn px-3.5 py-2 rounded-xl border border-[#D4D1C7] hover:bg-ivoryWarm text-charcoal text-xs font-semibold"
+                >
+                  Copy Verification Code
+                </button>
+              </div>
             </div>
           `;
         }).join("");
+
+        container.querySelectorAll(".copy-code-btn").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const code = btn.getAttribute("data-copy-code");
+            await navigator.clipboard.writeText(code);
+            btn.textContent = "Copied!";
+            setTimeout(() => { btn.textContent = "Copy Verification Code"; }, 2000);
+          });
+        });
       } catch (err) {
         container.innerHTML = `<p class="text-sm text-[#7A2020]">Unable to load certificates: ${err.message}</p>`;
       }
