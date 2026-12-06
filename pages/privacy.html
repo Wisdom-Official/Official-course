@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Islamic Learning Academy</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emeraldDeep: '#145A40',
+            ivoryWarm: '#FAF9F6',
+            goldMuted: '#D6A641',
+            charcoal: '#292929',
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-ivoryWarm text-charcoal antialiased min-h-screen flex flex-col">
+  <header class="bg-white border-b border-[#E4E2DA]">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="../index.html" class="font-bold text-base sm:text-lg text-charcoal" data-brand-name>Islamic Learning Academy</a>
+      <a href="../index.html" class="text-sm font-semibold text-emeraldDeep hover:underline">Back to Home</a>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-4xl mx-auto px-4 sm:px-6 py-12">
+    <div class="bg-white rounded-2xl border border-[#E4E2DA] p-6 sm:p-10 space-y-6">
+      <div class="inline-block px-3 py-1 rounded-full bg-[#FFF8E6] border border-goldMuted/60 text-xs font-semibold text-[#5C410C]">
+        Draft Template — Customize with Official Legal Text Before Public Launch
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold">Privacy Policy</h1>
+      <p class="text-sm text-[#4A4F4D] leading-relaxed">
+        This Privacy Policy explains how <span data-brand-name>Islamic Learning Academy</span> collects, stores, and protects student account information, course applications, and learning progress using Firebase Authentication, Cloud Firestore, and Firebase Storage.
+      </p>
+      <section class="space-y-2">
+        <h2 class="text-lg font-bold">1. Information We Collect</h2>
+        <p class="text-sm text-[#4A4F4D] leading-relaxed">
+          When you create a student account, we collect your full name, email address, mobile number, optional city/place, and preferred language. Passwords are handled exclusively by Firebase Authentication and are never stored in our database.
+        </p>
+      </section>
+      <section class="space-y-2">
+        <h2 class="text-lg font-bold">2. Payment &amp; Scholarship Records</h2>
+        <p class="text-sm text-[#4A4F4D] leading-relaxed">
+          For course enrollment verification, we store only UPI transaction reference numbers, amounts, and transaction dates. We never collect or store bank passwords, UPI PINs, or payment card numbers. Documents submitted for scholarship review are stored in private, access-controlled storage accessible only to the applicant and authorized administrators.
+        </p>
+      </section>
+      <section class="space-y-2">
+        <h2 class="text-lg font-bold">3. Data Security &amp; Access Control</h2>
+        <p class="text-sm text-[#4A4F4D] leading-relaxed">
+          Student records are protected by server-enforced Firebase Security Rules. We do not sell or rent student personal data to third parties.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <script type="module">
+    import { SITE_SETTINGS } from "../assets/js/firebase-config.js";
+    document.querySelectorAll("[data-brand-name]").forEach((el) => el.textContent = SITE_SETTINGS.academyName);
+  </script>
+</body>
+</html>
