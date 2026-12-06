@@ -255,78 +255,17 @@ export async function uploadLessonPrivatePdf(courseId, file) {
   return path;
 }
 
-/**
- * Accepts a YouTube video ID or common YouTube URL formats and returns the ID.
- * Other providers keep their provider-specific asset ID unchanged.
- */
-function normalizeYouTubeVideoId(value) {
-  const input = String(value || "").trim();
-  if (!input) return "";
-
-  // Plain YouTube ID
-  if (/^[A-Za-z0-9_-]{11}$/.test(input)) return input;
-
-  try {
-    const url = new URL(input);
-    const host = url.hostname.toLowerCase().replace(/^www\./, "");
-
-    if (host === "youtu.be") {
-      return url.pathname.split("/").filter(Boolean)[0] || "";
-    }
-    if (host === "youtube.com" || host === "m.youtube.com" || host === "youtube-nocookie.com") {
-      if (url.pathname === "/watch") return url.searchParams.get("v") || "";
-      const parts = url.pathname.split("/").filter(Boolean);
-      if (["embed", "shorts", "live"].includes(parts[0])) return parts[1] || "";
-    }
-  } catch {
-    // Not a URL; validation below returns a useful message.
-  }
-
-  return "";
-}
-
 export async function createLesson(adminUid, lessonInput) {
-  if (!adminUid) throw new Error("Administrator session is missing.");
-  if (!lessonInput?.courseId || !lessonInput?.moduleId) {
-    throw new Error("Please select both a course and a module.");
-  }
-
-  const title = String(lessonInput.title || "").trim();
-  if (!title) throw new Error("Please enter a lesson title.");
-
-  const videoProvider = String(lessonInput.videoProvider || "youtube").trim().toLowerCase();
-  const rawVideoAssetId = String(lessonInput.videoAssetId || "").trim();
-  let videoAssetId = rawVideoAssetId;
-
-  if (videoProvider === "youtube" && rawVideoAssetId) {
-    videoAssetId = normalizeYouTubeVideoId(rawVideoAssetId);
-    if (!videoAssetId || !/^[A-Za-z0-9_-]{11}$/.test(videoAssetId)) {
-      throw new Error("Enter a valid YouTube video ID or YouTube video URL.");
-    }
-  }
-
-  if (!["youtube", "bunny", "vimeo"].includes(videoProvider)) {
-    throw new Error("Unsupported video host. Choose YouTube, Bunny Stream, or Vimeo.");
-  }
-
-  if (videoProvider === "bunny" && videoAssetId && !videoAssetId.includes("/")) {
-    throw new Error("For Bunny Stream, enter the Library ID and Video ID in the format LibraryID/VideoID.");
-  }
-
-  if (videoProvider === "vimeo" && videoAssetId && !/^\d+$/.test(videoAssetId)) {
-    throw new Error("For Vimeo, enter the numeric Vimeo video ID.");
-  }
-
   const lessonRef = doc(collection(db, "lessons"));
   await setDoc(lessonRef, {
     lessonId: lessonRef.id,
-    courseId: String(lessonInput.courseId).trim(),
-    moduleId: String(lessonInput.moduleId).trim(),
-    title,
+    courseId: lessonInput.courseId,
+    moduleId: lessonInput.moduleId,
+    title: String(lessonInput.title || "").trim(),
     titleMl: String(lessonInput.titleMl || "").trim(),
     description: String(lessonInput.description || "").trim(),
-    videoProvider,
-    videoAssetId,
+    videoProvider: String(lessonInput.videoProvider || "youtube").trim(),
+    videoAssetId: String(lessonInput.videoAssetId || "").trim(),
     privateMaterialPath: String(lessonInput.privateMaterialPath || "").trim(),
     order: Number(lessonInput.order) || 1,
     published: Boolean(lessonInput.published),
