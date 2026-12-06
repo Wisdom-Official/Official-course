@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Course Catalogue — Islamic Learning Academy</title>
+  <meta name="description" content="Browse published Islamic Studies courses delivered primarily in Malayalam." />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23145A40'/%3E%3Crect x='18' y='18' width='28' height='28' fill='none' stroke='%23D6A641' stroke-width='3'/%3E%3Crect x='18' y='18' width='28' height='28' transform='rotate(45 32 32)' fill='none' stroke='%23D6A641' stroke-width='3'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emeraldDeep: '#145A40',
+            forestGreen: '#1B5E20',
+            ivoryWarm: '#FAF9F6',
+            goldMuted: '#D6A641',
+            charcoal: '#292929',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            malayalam: ['Noto Sans Malayalam', 'sans-serif'],
+          },
+          boxShadow: {
+            card: '0 2px 10px rgba(20, 90, 64, 0.06)',
+            cardHover: '0 8px 24px rgba(20, 90, 64, 0.10)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF9F6;
+      color: #292929;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+    h1, h2, h3 {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+    .font-ml {
+      font-family: 'Noto Sans Malayalam', 'Inter', sans-serif;
+    }
+    :focus-visible {
+      outline: 2px solid #D6A641;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+  <!-- Shared Public Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-[#E4E2DA]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="../index.html" class="flex items-center gap-2.5 rounded-lg">
+        <div class="w-9 h-9 rounded-xl bg-emeraldDeep flex items-center justify-center text-goldMuted">
+          <svg class="w-5 h-5" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect x="7" y="7" width="18" height="18" stroke="currentColor" stroke-width="1.8" />
+            <rect x="7" y="7" width="18" height="18" transform="rotate(45 16 16)" stroke="currentColor" stroke-width="1.8" />
+          </svg>
+        </div>
+        <span data-brand-name class="font-display font-bold text-base sm:text-lg text-charcoal">Islamic Learning Academy</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6" aria-label="Catalogue Navigation">
+        <a href="../index.html" class="text-sm font-medium text-charcoal hover:text-emeraldDeep">Home</a>
+        <a href="./index.html" class="text-sm font-semibold text-emeraldDeep">Courses</a>
+        <a href="../index.html#how-it-works" class="text-sm font-medium text-charcoal hover:text-emeraldDeep">How It Works</a>
+        <a href="../index.html#faq" class="text-sm font-medium text-charcoal hover:text-emeraldDeep">FAQ</a>
+      </nav>
+
+      <div id="header-auth-area" class="flex items-center gap-2.5">
+        <a href="../auth/login.html" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-emeraldDeep hover:bg-emeraldDeep/5">Login</a>
+        <a href="../auth/register.html" class="px-4 py-2 rounded-xl bg-emeraldDeep hover:bg-forestGreen text-white text-sm font-semibold">Get Started</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 py-10 sm:py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Page Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-[#E4E2DA]">
+        <div>
+          <nav class="text-xs text-[#5A605D] mb-2" aria-label="Breadcrumb">
+            <a href="../index.html" class="hover:text-emeraldDeep">Home</a>
+            <span class="mx-1.5">/</span>
+            <span class="text-charcoal font-medium">Course Catalogue</span>
+          </nav>
+          <h1 class="text-2xl sm:text-3xl font-bold text-charcoal">Course Catalogue</h1>
+          <p class="mt-1.5 text-sm sm:text-base text-[#4A4F4D]">
+            Browse all published Islamic Studies courses and review syllabus details before applying.
+          </p>
+        </div>
+
+        <button
+          id="demo-toggle-btn"
+          type="button"
+          class="self-start md:self-auto inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold border border-[#D4D1C7] bg-white hover:bg-ivoryWarm text-charcoal transition-colors"
+        >
+          <span class="w-2 h-2 rounded-full bg-goldMuted"></span>
+          <span id="demo-toggle-text">Preview Sample Courses (Demo)</span>
+        </button>
+      </div>
+
+      <!-- Search & Filters -->
+      <div class="mt-6 bg-white rounded-2xl border border-[#E4E2DA] p-4 sm:p-5 shadow-card grid grid-cols-1 sm:grid-cols-12 gap-4">
+        <div class="sm:col-span-6">
+          <label for="search-input" class="sr-only">Search courses</label>
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Search by course title or topic..."
+            class="w-full px-4 py-2.5 rounded-xl border border-[#D4D1C7] bg-ivoryWarm/50 text-sm text-charcoal focus:bg-white focus:border-emeraldDeep focus:outline-none"
+          />
+        </div>
+
+        <div class="sm:col-span-3">
+          <label for="language-filter" class="sr-only">Filter by language</label>
+          <select
+            id="language-filter"
+            class="w-full px-4 py-2.5 rounded-xl border border-[#D4D1C7] bg-ivoryWarm/50 text-sm text-charcoal focus:bg-white focus:border-emeraldDeep focus:outline-none"
+          >
+            <option value="ALL">All Languages</option>
+            <option value="Malayalam">Malayalam</option>
+            <option value="English">English</option>
+          </select>
+        </div>
+
+        <div class="sm:col-span-3">
+          <label for="scholarship-filter" class="sr-only">Filter by scholarship availability</label>
+          <select
+            id="scholarship-filter"
+            class="w-full px-4 py-2.5 rounded-xl border border-[#D4D1C7] bg-ivoryWarm/50 text-sm text-charcoal focus:bg-white focus:border-emeraldDeep focus:outline-none"
+          >
+            <option value="ALL">All Enrollment Options</option>
+            <option value="SCHOLARSHIP">Scholarship Available</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Demo Mode Banner -->
+      <div id="demo-banner" class="hidden mt-5 p-4 rounded-xl bg-[#FFF8E6] border border-goldMuted/60 text-xs sm:text-sm text-[#5C410C] flex items-center justify-between gap-3">
+        <span><strong>Demo Preview Mode:</strong> Showing sample placeholder courses. Live courses from Firestore <code class="font-mono">courses</code> collection will display when published.</span>
+        <button id="exit-demo-btn" type="button" class="font-semibold underline shrink-0">Exit Demo</button>
+      </div>
+
+      <!-- Results Grid -->
+      <div id="catalogue-grid" class="mt-8" aria-live="polite">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="rounded-2xl border border-[#E4E2DA] bg-white p-6 animate-pulse space-y-4">
+            <div class="h-36 rounded-xl bg-[#E4E2DA]/60"></div>
+            <div class="h-5 w-3/4 rounded bg-[#E4E2DA]"></div>
+            <div class="h-12 w-full rounded bg-[#E4E2DA]/60"></div>
+          </div>
+          <div class="rounded-2xl border border-[#E4E2DA] bg-white p-6 animate-pulse space-y-4 hidden md:block">
+            <div class="h-36 rounded-xl bg-[#E4E2DA]/60"></div>
+            <div class="h-5 w-3/4 rounded bg-[#E4E2DA]"></div>
+            <div class="h-12 w-full rounded bg-[#E4E2DA]/60"></div>
+          </div>
+          <div class="rounded-2xl border border-[#E4E2DA] bg-white p-6 animate-pulse space-y-4 hidden md:block">
+            <div class="h-36 rounded-xl bg-[#E4E2DA]/60"></div>
+            <div class="h-5 w-3/4 rounded bg-[#E4E2DA]"></div>
+            <div class="h-12 w-full rounded bg-[#E4E2DA]/60"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="bg-emeraldDeep text-white py-8 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/80">
+      <p>&copy; <span id="year"></span> <span data-brand-name>Islamic Learning Academy</span></p>
+      <div class="flex gap-5">
+        <a href="../index.html" class="hover:text-white">Home</a>
+        <a href="./index.html" class="hover:text-white">Courses</a>
+        <a href="../pages/privacy.html" class="hover:text-white">Privacy Policy</a>
+        <a href="../pages/terms.html" class="hover:text-white">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { SITE_SETTINGS } from "../assets/js/firebase-config.js";
+    import { fetchPublishedCourses } from "../assets/js/services/course-service.js";
+    import { observeAuthState } from "../assets/js/services/auth-service.js";
+
+    document.querySelectorAll("[data-brand-name]").forEach((el) => {
+      el.textContent = SITE_SETTINGS.academyName;
+    });
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    observeAuthState((user) => {
+      if (user) {
+        document.getElementById("header-auth-area").innerHTML = `
+          <a href="../student/index.html" class="px-4 py-2 rounded-xl bg-emeraldDeep hover:bg-forestGreen text-white text-sm font-semibold">
+            Student Portal
+          </a>
+        `;
+      }
+    });
+
+    const DEMO_COURSES = [
+      {
+        courseId: "DEMO_CRS_01",
+        title: "Sample Course Template A (Placeholder)",
+        titleMl: "മാതൃകാ കോഴ്‌സ് ഘടന (ഡെമോ)",
+        description: "Placeholder layout demonstrating how a published Malayalam course with structured modules will appear from Firestore.",
+        language: "Malayalam",
+        fee: null,
+        scholarshipAvailable: false,
+        published: true
+      },
+      {
+        courseId: "DEMO_CRS_02",
+        title: "Sample Course Template B (Placeholder)",
+        titleMl: "രണ്ടാമത്തെ മാതൃകാ കോഴ്‌സ് (ഡെമോ)",
+        description: "Demonstrates optional metadata display when fee and scholarship fields are configured in Firestore.",
+        language: "Malayalam",
+        fee: 500,
+        scholarshipAvailable: true,
+        published: true
+      },
+      {
+        courseId: "DEMO_CRS_03",
+        title: "Sample Course Template C (Placeholder)",
+        titleMl: "മൂന്നാമത്തെ മാതൃകാ കോഴ്‌സ് (ഡെമോ)",
+        description: "Demonstrates a course card where scholarship support is not enabled and fee details are configured.",
+        language: "Malayalam",
+        fee: 350,
+        scholarshipAvailable: false,
+        published: true
+      }
+    ];
+
+    let allCourses = [];
+    let demoMode = false;
+
+    const gridEl = document.getElementById("catalogue-grid");
+    const searchInput = document.getElementById("search-input");
+    const langFilter = document.getElementById("language-filter");
+    const scholFilter = document.getElementById("scholarship-filter");
+    const demoBanner = document.getElementById("demo-banner");
+    const demoToggleText = document.getElementById("demo-toggle-text");
+
+    function renderFilteredCourses() {
+      const q = searchInput.value.trim().toLowerCase();
+      const lang = langFilter.value;
+      const schol = scholFilter.value;
+
+      const filtered = allCourses.filter((c) => {
+        if (c.published !== true) return false;
+        if (lang !== "ALL" && (c.language || "Malayalam") !== lang) return false;
+        if (schol === "SCHOLARSHIP" && c.scholarshipAvailable !== true) return false;
+        if (q) {
+          const haystack = `${c.title || ""} ${c.titleMl || ""} ${c.description || ""}`.toLowerCase();
+          if (!haystack.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (!filtered.length) {
+        gridEl.innerHTML = `
+          <div class="rounded-2xl border border-[#E4E2DA] bg-white p-10 text-center max-w-xl mx-auto">
+            <h2 class="text-lg font-bold text-charcoal">No Matching Courses Found</h2>
+            <p class="mt-2 text-sm text-[#4A4F4D]">
+              ${allCourses.length === 0
+                ? "No published courses have been added to Firestore yet. Click 'Preview Sample Courses (Demo)' above to inspect the layout."
+                : "Try clearing your search keyword or changing the filter options."}
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      gridEl.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          ${filtered.map((course) => `
+            <article class="bg-white rounded-2xl border border-[#E4E2DA] overflow-hidden shadow-card hover:shadow-cardHover transition-shadow flex flex-col">
+              <div class="h-40 bg-gradient-to-br from-emeraldDeep to-[#0E432F] p-5 flex flex-col justify-between">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2.5 py-1 rounded-full bg-white/15 text-white text-xs font-medium">
+                    ${course.language || "Malayalam"}
+                  </span>
+                  ${demoMode ? `<span class="px-2.5 py-1 rounded-full bg-goldMuted text-charcoal text-[11px] font-bold uppercase">Demo</span>` : ""}
+                </div>
+                <p class="font-ml text-base text-white/95 font-semibold line-clamp-1">
+                  ${course.titleMl || ""}
+                </p>
+              </div>
+
+              <div class="p-6 flex-1 flex flex-col">
+                <h2 class="text-lg font-bold text-charcoal leading-snug">${course.title}</h2>
+                <p class="mt-2 text-sm text-[#4A4F4D] leading-relaxed flex-1">${course.description || ""}</p>
+
+                <div class="mt-4 pt-4 border-t border-[#ECEAE3] space-y-2 text-xs text-[#4A4F4D]">
+                  ${typeof course.fee === "number" ? `
+                    <div class="flex justify-between">
+                      <span>Course Fee:</span>
+                      <span class="font-semibold text-charcoal">₹${course.fee}</span>
+                    </div>
+                  ` : ""}
+                  ${course.scholarshipAvailable === true ? `
+                    <div class="flex justify-between">
+                      <span>Scholarship:</span>
+                      <span class="font-semibold text-emeraldDeep">Available (Review Required)</span>
+                    </div>
+                  ` : ""}
+                </div>
+
+                <div class="mt-5">
+                  <a
+                    href="./detail.html?id=${encodeURIComponent(course.courseId)}${demoMode ? "&demo=1" : ""}"
+                    class="block text-center w-full py-2.5 px-4 rounded-xl bg-emeraldDeep hover:bg-forestGreen text-white text-sm font-semibold transition-colors"
+                  >
+                    View Course Details
+                  </a>
+                </div>
+              </div>
+            </article>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    async function loadLiveCourses() {
+      demoMode = false;
+      demoBanner.classList.add("hidden");
+      demoToggleText.textContent = "Preview Sample Courses (Demo)";
+      try {
+        allCourses = await fetchPublishedCourses();
+        renderFilteredCourses();
+      } catch (err) {
+        console.warn("Courses load notice:", err);
+        allCourses = [];
+        gridEl.innerHTML = `
+          <div class="rounded-2xl border border-[#E5B8B8] bg-[#FDF4F4] p-8 text-center max-w-xl mx-auto">
+            <h2 class="text-base font-bold text-[#7A2020]">Unable to Load Courses</h2>
+            <p class="mt-2 text-sm text-[#5E2626]">
+              Could not retrieve published courses from Firestore. Ensure Firestore rules are published or preview sample courses using Demo mode.
+            </p>
+          </div>
+        `;
+      }
+    }
+
+    function enableDemo() {
+      demoMode = true;
+      demoBanner.classList.remove("hidden");
+      demoToggleText.textContent = "Demo Active";
+      allCourses = DEMO_COURSES;
+      renderFilteredCourses();
+    }
+
+    document.getElementById("demo-toggle-btn").addEventListener("click", () => {
+      if (demoMode) loadLiveCourses();
+      else enableDemo();
+    });
+    document.getElementById("exit-demo-btn").addEventListener("click", loadLiveCourses);
+
+    searchInput.addEventListener("input", renderFilteredCourses);
+    langFilter.addEventListener("change", renderFilteredCourses);
+    scholFilter.addEventListener("change", renderFilteredCourses);
+
+    loadLiveCourses();
+  </script>
+</body>
+</html>
