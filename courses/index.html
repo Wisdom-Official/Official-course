@@ -79,7 +79,7 @@
 </head>
 <body class="antialiased min-h-screen flex flex-col pb-20 md:pb-0">
 
-  <!-- Top Header matching profile.html -->
+  <!-- Top Header -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E5E1D8] shadow-[0_2px_12px_rgba(15,76,54,0.03)]">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-15 flex items-center justify-between gap-3">
       <a href="../index.html" class="flex items-center gap-2.5 shrink-0">
@@ -161,7 +161,6 @@
           </button>
         </div>
 
-        <!-- Drawer Auth Actions -->
         <div id="drawer-auth-content" class="mt-5 space-y-2.5">
           <p class="text-xs text-slateMuted mb-3 leading-relaxed">Sign in to your student account or register to enroll in courses.</p>
           <a href="../auth/login.html" class="block w-full text-center py-2.5 px-4 rounded-xl border border-[#D8D3C8] hover:bg-ivoryWarm text-xs font-semibold text-charcoal transition-colors">
@@ -172,7 +171,6 @@
           </a>
         </div>
 
-        <!-- Quick Links inside Drawer -->
         <div class="mt-6 pt-5 border-t border-[#ECE8DF] space-y-1">
           <p class="px-2 text-[10px] font-bold uppercase tracking-wider text-slateMuted mb-2">Quick Navigation</p>
           <a href="../index.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-charcoal hover:bg-ivoryWarm hover:text-emeraldDeep transition-colors">
@@ -199,7 +197,6 @@
   <main class="flex-1 py-6 sm:py-9">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
 
-      <!-- Page Header Card -->
       <div class="bg-white rounded-2xl border border-[#E5E1D8] p-5 sm:p-6 shadow-soft relative overflow-hidden">
         <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emeraldDeep via-goldMuted to-emeraldRich"></div>
 
@@ -226,7 +223,6 @@
           </button>
         </div>
 
-        <!-- Search & Filters -->
         <div class="mt-5 pt-5 border-t border-[#ECE8DF] grid grid-cols-1 sm:grid-cols-12 gap-3">
           <div class="sm:col-span-6 relative">
             <label for="search-input" class="sr-only">Search courses</label>
@@ -266,13 +262,11 @@
         </div>
       </div>
 
-      <!-- Demo Mode Banner -->
       <div id="demo-banner" class="hidden mt-5 p-3.5 rounded-xl bg-[#FFF8E6] border border-goldMuted/60 text-xs sm:text-sm text-[#5C410C] flex items-center justify-between gap-3 shadow-xs">
         <span><strong>Demo Preview Mode:</strong> Showing sample placeholder courses. Live courses from Firestore <code class="font-mono">courses</code> collection will display when published.</span>
         <button id="exit-demo-btn" type="button" class="font-bold underline shrink-0 hover:text-charcoal">Exit Demo</button>
       </div>
 
-      <!-- Results Grid -->
       <div id="catalogue-grid" class="mt-6" aria-live="polite">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
           <div class="rounded-2xl border border-[#E5E1D8] bg-white p-5 animate-pulse space-y-4 shadow-soft">
@@ -296,7 +290,6 @@
     </div>
   </main>
 
-  <!-- Footer -->
   <footer class="bg-emeraldDark text-white py-7 mt-10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/80">
       <p>&copy; <span id="year"></span> <span data-brand-name>Islamic Learning Academy</span></p>
@@ -309,7 +302,7 @@
     </div>
   </footer>
 
-  <!-- Reference-Style 5-Icon Mobile Bottom Navigation Bar (Courses Active) -->
+  <!-- Mobile Bottom Navigation Bar -->
   <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/98 backdrop-blur-md border-t border-[#E5E1D8] shadow-nav safe-bottom" aria-label="Mobile Bottom Navigation">
     <div class="grid grid-cols-5 items-center h-16 px-1">
       <a href="../student/index.html" class="flex flex-col items-center justify-center gap-1 py-1 text-slateMuted hover:text-emeraldDeep transition-colors">
@@ -351,7 +344,6 @@
     </div>
   </nav>
 
-  <!-- Immediate Standalone Drawer Script so menu button always works instantly -->
   <script>
     (function () {
       const drawerOverlay = document.getElementById("auth-drawer-overlay");
@@ -495,15 +487,16 @@
       gridEl.innerHTML = `
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           ${filtered.map((course) => {
-            const hasImage = Boolean(course.imageUrl && course.imageUrl.trim());
+            const coverImg = String(course.thumbnailUrl || course.imageUrl || "").trim();
+            const hasImage = Boolean(coverImg);
             return `
-            <article class="bg-white rounded-2xl border border-[#E5E1D8] overflow-hidden shadow-soft hover:shadow-cardHover transition-all flex flex-col">
+            <article class="group bg-white rounded-2xl border border-[#E5E1D8] overflow-hidden shadow-soft hover:shadow-cardHover transition-all flex flex-col">
               <div class="${hasImage ? "h-44 bg-emeraldDark" : "h-36 bg-gradient-to-br from-emeraldRich via-emeraldDeep to-emeraldDark"} p-5 flex flex-col justify-between relative overflow-hidden">
                 ${hasImage ? `
                   <img
-                    src="${course.imageUrl}"
+                    src="${coverImg}"
                     alt="${course.title || "Course cover"}"
-                    class="absolute inset-0 w-full h-full object-cover"
+                    class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     loading="lazy"
                     onerror="this.style.display='none'"
                   />
