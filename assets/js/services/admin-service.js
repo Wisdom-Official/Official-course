@@ -2,7 +2,7 @@
  * FILE PATH: assets/js/services/admin-service.js
  * Admin Portal Service Layer
  * Supports 5-set Lesson Quizzes, 5-set Course Final Exams (80% pass),
- * Base64 Firestore document storage, Student Progress monitoring, and Certificate management.
+ * ImgBB Course Thumbnail URLs, Base64 Firestore document storage, Student Progress monitoring, and Certificate management.
  */
 import {
   collection,
@@ -207,14 +207,18 @@ export async function processApplicationDecision({
 
 export async function createOrUpdateCourse(adminUid, courseData, existingId = null) {
   const courseRef = existingId ? doc(db, "courses", existingId) : doc(collection(db, "courses"));
+  const cleanThumb = String(courseData.thumbnailUrl ?? courseData.imageUrl ?? "").trim();
+
   const payload = {
     courseId: courseRef.id,
     title: String(courseData.title || "").trim(),
     titleMl: String(courseData.titleMl || "").trim(),
     description: String(courseData.description || "").trim(),
+    thumbnailUrl: cleanThumb,
+    imageUrl: cleanThumb,
     instructor: String(courseData.instructor || "").trim(),
     language: courseData.language || "Malayalam",
-    fee: courseData.fee !== "" && courseData.fee !== null ? Number(courseData.fee) : null,
+    fee: courseData.fee !== "" && courseData.fee !== null && courseData.fee !== undefined ? Number(courseData.fee) : null,
     scholarshipAvailable: Boolean(courseData.scholarshipAvailable),
     published: Boolean(courseData.published),
     updatedAt: serverTimestamp()
