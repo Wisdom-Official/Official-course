@@ -1,7 +1,7 @@
 /**
  * FILE PATH: assets/js/services/auth-service.js
  * Firebase Authentication Service
- * Handles registration (with Arabic Name & Father's Name), single-device session claiming, and logout.
+ * Fixes re-login after logout by clearing activeSessionId cleanly on sign-out and awaiting session claim before redirect.
  */
 import {
   createUserWithEmailAndPassword,
@@ -12,7 +12,8 @@ import {
   onAuthStateChanged,
   updateProfile
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-import { auth } from "../firebase.js";
+import { doc, updateDoc } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+import { auth, db } from "../firebase.js";
 import { createOrEnsureStudentProfile, getUserProfile } from "./user-service.js";
 import { claimSingleDeviceSession } from "./storage-service.js";
 
@@ -106,7 +107,7 @@ export async function loginStudentAccount(email, password) {
   const credential = await signInWithEmailAndPassword(auth, email.trim(), password);
   const user = credential.user;
 
-  // Claim this device as the sole active session
+  // Claim this device BEFORE any listener checks activeSessionId
   await claimSingleDeviceSession(user.uid);
 
   let profile = null;
@@ -134,6 +135,16 @@ export async function sendPasswordReset(email) {
 }
 
 export async function logoutAccount() {
+  const currentUser = auth.currentUser;
+  if (currentUser) {
+    try {
+      await updateDoc(doc(db, "users", currentUser.uid), {
+        activeSessionId: ""
+      });
+    } catch (e) {
+      // Ignore if offline or rule prevents
+    }
+  }
   localStorage.removeItem("ila_device_session_id");
   await signOut(auth);
 }
