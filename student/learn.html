@@ -4,7 +4,7 @@
   <!-- FILE PATH: student/learn.html -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Course Player, Quizzes &amp; Final Exam — Islamic Learning Academy</title>
+  <title>Course Player, Study Material Download &amp; Final Exam — Islamic Learning Academy</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23145A40'/%3E%3Crect x='18' y='18' width='28' height='28' fill='none' stroke='%23D6A641' stroke-width='3'/%3E%3Crect x='18' y='18' width='28' height='28' transform='rotate(45 32 32)' fill='none' stroke='%23D6A641' stroke-width='3'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -74,7 +74,7 @@
     import { db } from "../assets/js/firebase.js";
     import { observeAuthState } from "../assets/js/services/auth-service.js";
     import { fetchCourseProgress, markLessonProgress } from "../assets/js/services/progress-service.js";
-    import { resolveProtectedFileUrl, enforceSingleDeviceSession } from "../assets/js/services/storage-service.js";
+    import { resolveProtectedFileUrl, convertGoogleDriveToDirectDownload, enforceSingleDeviceSession } from "../assets/js/services/storage-service.js";
 
     const params = new URLSearchParams(window.location.search);
     const courseId = params.get("course");
@@ -87,7 +87,7 @@
     let orderedLessons = [];
     let progressMap = new Map();
     let activeLesson = null;
-    let viewMode = "lesson"; // "lesson" | "final_exam"
+    let viewMode = "lesson";
     let existingExamResult = null;
 
     let ytPlayer = null;
@@ -136,10 +136,6 @@
       return raw;
     }
 
-    /**
-     * Sequential Lesson Unlock Rule:
-     * Lesson 0 is always unlocked. Lesson N unlocks ONLY after Lesson N-1 is marked completed.
-     */
     function isLessonUnlocked(lessonIndex) {
       if (lessonIndex <= 0) return true;
       const prevLesson = orderedLessons[lessonIndex - 1];
@@ -150,9 +146,6 @@
       return orderedLessons.length > 0 && orderedLessons.every((l) => Boolean(progressMap.get(l.lessonId)?.completed));
     }
 
-    /**
-     * Randomly selects 1 question set from the 5 sets for this student.
-     */
     function pickRandomQuizSet(quizSets) {
       if (!Array.isArray(quizSets) || quizSets.length === 0) return null;
       const validSets = quizSets.filter((s) => Array.isArray(s.questions) && s.questions.length > 0);
@@ -461,6 +454,9 @@
       const chosenLessonQuizSet = hasQuiz ? pickRandomQuizSet(activeLesson.quizSets) : null;
       const courseFinished = allLessonsCompleted();
       const hasFinalExam = Array.isArray(courseData?.finalExamSets) && courseData.finalExamSets.some((s) => s.questions?.length > 0);
+      const rawMaterial = String(activeLesson.privateMaterialPath || "").trim();
+      const isDirectExternalUrl = rawMaterial && !rawMaterial.startsWith("b64doc:") && !rawMaterial.startsWith("data:");
+      const directDownloadHref = isDirectExternalUrl ? convertGoogleDriveToDirectDownload(rawMaterial) : "";
 
       const sidebarHtml = orderedLessons.map((les, idx) => {
         const unlocked = isLessonUnlocked(idx);
@@ -522,11 +518,11 @@
             ` : `
               <div class="aspect-video rounded-2xl bg-[#102E23] text-white/85 flex flex-col items-center justify-center p-6 text-center">
                 <p class="text-sm font-semibold">Reading / Study Material Lesson</p>
-                <p class="text-xs text-white/65 mt-1">Review the lesson notes below${hasQuiz ? " and complete the lesson quiz" : ""} to unlock the next lesson.</p>
+                <p class="text-xs text-white/65 mt-1">Download and review the lesson notes below${hasQuiz ? " and complete the lesson quiz" : ""} to unlock the next lesson.</p>
               </div>
             `}
 
-            <!-- Lesson Details & Notes -->
+            <!-- Lesson Details, Notes & Direct Study Material Download -->
             <div class="bg-white rounded-2xl border border-[#E4E2DA] p-6 space-y-4">
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ECEAE3]">
                 <div>
@@ -556,15 +552,35 @@
                 </div>
               ` : ""}
 
-              ${activeLesson.privateMaterialPath ? `
-                <div class="pt-2">
-                  <button
-                    id="open-pdf-btn"
-                    type="button"
-                    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-emeraldDeep text-emeraldDeep hover:bg-emeraldDeep/5 text-xs sm:text-sm font-semibold transition-colors"
-                  >
-                    <span>Open Base64 Study Material</span>
-                  </button>
+              ${rawMaterial ? `
+                <div class="pt-3 border-t border-[#ECEAE3] flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-ivoryWarm/60 p-4 rounded-xl border">
+                  <div>
+                    <p class="text-xs font-bold uppercase text-emeraldDeep">Lesson PDF Study Material</p>
+                    <p class="text-xs text-[#4A4F4D] mt-0.5">Click below to download the study material PDF directly to your device.</p>
+                  </div>
+                  ${isDirectExternalUrl ? `
+                    <a
+                      href="${directDownloadHref}"
+                      download="${(activeLesson.title || "study-material").replace(/[^a-z0-9]/gi, "_")}.pdf"
+                      class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emeraldDeep hover:bg-forestGreen text-white text-xs sm:text-sm font-semibold shadow-xs transition-colors shrink-0"
+                    >
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                      </svg>
+                      <span>Download Study Material (PDF)</span>
+                    </a>
+                  ` : `
+                    <button
+                      id="download-b64-btn"
+                      type="button"
+                      class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emeraldDeep hover:bg-forestGreen text-white text-xs sm:text-sm font-semibold shadow-xs transition-colors shrink-0"
+                    >
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                      </svg>
+                      <span>Download Study Material</span>
+                    </button>
+                  `}
                 </div>
               ` : ""}
             </div>
@@ -636,17 +652,19 @@
         await completeLessonAndUnlockNext();
       });
 
-      document.getElementById("open-pdf-btn")?.addEventListener("click", async (e) => {
+      document.getElementById("download-b64-btn")?.addEventListener("click", async (e) => {
         const btn = e.currentTarget;
         btn.disabled = true;
         try {
-          const url = await resolveProtectedFileUrl(activeLesson.privateMaterialPath);
-          const win = window.open();
-          if (win) {
-            win.document.write(`<iframe src="${url}" frameborder="0" style="border:0; width:100%; height:100vh;" allowfullscreen></iframe>`);
-          }
+          const dataUrl = await resolveProtectedFileUrl(activeLesson.privateMaterialPath);
+          const a = document.createElement("a");
+          a.href = dataUrl;
+          a.download = `${(activeLesson.title || "study-material").replace(/[^a-z0-9]/gi, "_")}.pdf`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
         } catch (err) {
-          alert("Unable to open study material: " + err.message);
+          alert("Unable to download study material: " + err.message);
         } finally {
           btn.disabled = false;
         }
