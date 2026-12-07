@@ -5,71 +5,156 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Payment &amp; Scholarship Reviews — Admin Portal</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23145A40'/%3E%3Crect x='18' y='18' width='28' height='28' fill='none' stroke='%23D6A641' stroke-width='3'/%3E%3Crect x='18' y='18' width='28' height='28' transform='rotate(45 32 32)' fill='none' stroke='%23D6A641' stroke-width='3'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230F4C36'/%3E%3Cstop offset='100%25' stop-color='%2308291D'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Crect x='18' y='18' width='28' height='28' fill='none' stroke='%23E2B14C' stroke-width='3'/%3E%3Crect x='18' y='18' width='28' height='28' transform='rotate(45 32 32)' fill='none' stroke='%23E2B14C' stroke-width='3'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            emeraldDeep: '#145A40',
-            forestGreen: '#1B5E20',
-            ivoryWarm: '#FAF9F6',
-            goldMuted: '#D6A641',
-            charcoal: '#292929',
+            emeraldDeep: '#0F4C36',
+            emeraldRich: '#146146',
+            emeraldDark: '#07271B',
+            forestGreen: '#195E3E',
+            ivoryWarm: '#FBF9F5',
+            ivorySoft: '#F4F1EA',
+            goldMuted: '#D6A33E',
+            goldBright: '#E8BD62',
+            charcoal: '#1C2421',
+            slateMuted: '#53605B',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 4px 20px -2px rgba(15, 76, 54, 0.06)',
           }
         }
       }
     };
   </script>
+  <style>
+    body { background-color: #FBF9F5; color: #1C2421; font-family: 'Inter', system-ui, sans-serif; }
+    h1, h2, h3 { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+  </style>
 </head>
-<body class="bg-ivoryWarm text-charcoal antialiased min-h-screen flex flex-col">
+<body class="antialiased min-h-screen flex flex-col overflow-x-hidden">
 
-  <header class="sticky top-0 z-40 bg-emeraldDeep text-white border-b border-forestGreen">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <span class="px-2.5 py-1 rounded bg-goldMuted text-charcoal text-xs font-bold uppercase">Admin</span>
-        <span class="font-bold text-sm sm:text-base">Reviews &amp; Verifications</span>
-      </div>
-      <nav class="flex items-center gap-5 text-xs sm:text-sm">
-        <a href="./index.html" class="hover:text-goldMuted">Overview</a>
-        <a href="./reviews.html" class="font-bold text-goldMuted">Reviews</a>
-        <a href="./content.html" class="hover:text-goldMuted">Content</a>
-        <a href="./manage.html" class="hover:text-goldMuted">Manage</a>
-      </nav>
+  <!-- Top Header with Top-Right 3-Line Hamburger Button -->
+  <header class="sticky top-0 z-40 bg-gradient-to-r from-emeraldDark via-emeraldDeep to-emeraldRich text-white shadow-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="./index.html" class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-white/10 border border-goldMuted/40 flex items-center justify-center text-goldBright shrink-0 shadow-xs">
+          <svg class="w-5 h-5" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect x="7" y="7" width="18" height="18" stroke="currentColor" stroke-width="2" />
+            <rect x="7" y="7" width="18" height="18" transform="rotate(45 16 16)" stroke="currentColor" stroke-width="2" />
+          </svg>
+        </div>
+        <div class="leading-tight truncate">
+          <span class="font-display font-bold text-sm sm:text-base text-white block truncate tracking-tight">Reviews &amp; Verifications</span>
+          <span class="text-[10px] font-bold text-goldBright uppercase tracking-widest block">Admin Portal</span>
+        </div>
+      </a>
+
+      <button id="drawer-open-btn" type="button" aria-label="Open Navigation Menu" class="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white transition-all active:scale-95 shrink-0">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+        </svg>
+      </button>
     </div>
   </header>
 
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-      <div>
-        <h1 class="text-2xl font-bold">Payment Verification &amp; Scholarship Review</h1>
-        <p class="text-xs sm:text-sm text-[#4A4F4D] mt-1">
-          Approving an application atomically activates the student's course enrollment and records an audit log entry.
-        </p>
+  <!-- Slide-Over Navigation Drawer & Outside-Click Backdrop -->
+  <div id="drawer-backdrop" class="fixed inset-0 z-50 bg-charcoal/60 backdrop-blur-xs opacity-0 pointer-events-none transition-opacity duration-300"></div>
+  <aside id="nav-drawer" aria-label="Admin Navigation Drawer" class="fixed top-0 right-0 bottom-0 z-50 w-72 sm:w-80 bg-white shadow-2xl border-l border-[#E5E1D8] transform translate-x-full transition-transform duration-300 ease-out flex flex-col">
+    <div class="h-16 px-5 bg-gradient-to-r from-emeraldDark to-emeraldDeep text-white flex items-center justify-between border-b border-white/10">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2 h-2 rounded-full bg-goldBright"></span>
+        <span class="font-display font-bold text-sm tracking-wide uppercase">Admin Navigation</span>
       </div>
-
-      <select id="status-filter" class="px-4 py-2 rounded-xl border border-[#D4D1C7] bg-white text-sm font-semibold">
-        <option value="PENDING_ONLY">Pending &amp; Under Review</option>
-        <option value="ALL">All Applications</option>
-      </select>
+      <button id="drawer-close-btn" type="button" aria-label="Close Navigation Menu" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
     </div>
 
-    <div id="review-alert" class="hidden p-4 rounded-xl text-sm border"></div>
+    <nav class="flex-1 p-4 space-y-1.5 overflow-y-auto">
+      <a href="./index.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-charcoal hover:bg-ivorySoft font-medium text-sm transition-colors">
+        <svg class="w-5 h-5 text-emeraldDeep shrink-0" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/>
+        </svg>
+        <span>Overview</span>
+      </a>
+
+      <a href="./reviews.html" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-emeraldDeep text-white font-semibold text-sm shadow-xs">
+        <svg class="w-5 h-5 text-goldBright shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span>Reviews &amp; Verifications</span>
+      </a>
+
+      <a href="./content.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-charcoal hover:bg-ivorySoft font-medium text-sm transition-colors">
+        <svg class="w-5 h-5 text-emeraldDeep shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+        </svg>
+        <span>Courses &amp; Assessments</span>
+      </a>
+
+      <a href="./manage.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-charcoal hover:bg-ivorySoft font-medium text-sm transition-colors">
+        <svg class="w-5 h-5 text-emeraldDeep shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75" />
+        </svg>
+        <span>Students &amp; Certificates</span>
+      </a>
+    </nav>
+
+    <div class="p-4 border-t border-[#E5E1D8] bg-ivoryWarm">
+      <button id="admin-logout-btn" type="button" class="w-full flex items-center justify-center gap-2.5 px-4 py-3 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 font-semibold text-sm transition-colors">
+        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" />
+        </svg>
+        <span>Sign Out</span>
+      </button>
+    </div>
+  </aside>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+    <!-- Page Title & Filter Bar -->
+    <div class="bg-white rounded-2xl border border-[#E5E1D8] p-5 sm:p-6 shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <span class="text-[11px] font-bold uppercase tracking-wider text-emeraldDeep">Enrollment Approvals</span>
+        <h1 class="text-xl sm:text-2xl font-extrabold text-charcoal mt-0.5">Payment &amp; Scholarship Reviews</h1>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <label for="status-filter" class="text-xs font-bold uppercase text-slateMuted shrink-0">Filter:</label>
+        <select id="status-filter" class="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-[#D8D3C8] bg-ivoryWarm/60 text-xs sm:text-sm font-semibold text-charcoal focus:outline-none focus:border-emeraldDeep">
+          <option value="PENDING_ONLY">Pending &amp; Under Review</option>
+          <option value="ALL">All Applications</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="review-alert" class="hidden p-4 rounded-2xl text-xs sm:text-sm font-medium border shadow-xs"></div>
 
     <div id="reviews-list" class="space-y-4">
-      <div class="p-8 bg-white rounded-2xl border border-[#E4E2DA] text-sm text-[#5A605D]">Loading applications...</div>
+      <div class="p-8 bg-white rounded-2xl border border-[#E5E1D8] text-sm text-slateMuted shadow-soft">Loading applications...</div>
     </div>
   </main>
 
   <!-- Base64 Document Preview Modal -->
-  <div id="doc-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-    <div class="bg-white rounded-2xl border border-[#E4E2DA] max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-xl">
-      <div class="px-5 py-3.5 border-b border-[#E4E2DA] flex items-center justify-between">
-        <h3 class="text-sm font-bold text-charcoal">Base64 Encoded Scholarship Proof</h3>
-        <button id="close-doc-modal" type="button" class="px-3 py-1 rounded-lg bg-ivoryWarm text-xs font-semibold hover:bg-[#ECEAE3]">Close</button>
+  <div id="doc-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/70 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl border border-[#E5E1D8] max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-5 py-3.5 border-b border-[#E5E1D8] flex items-center justify-between bg-ivoryWarm">
+        <h3 class="text-sm font-bold text-charcoal">Scholarship Proof Document</h3>
+        <button id="close-doc-modal" type="button" class="px-3.5 py-1.5 rounded-xl bg-white border border-[#D8D3C8] text-xs font-semibold hover:bg-ivorySoft transition-colors">Close</button>
       </div>
-      <div id="doc-modal-body" class="p-4 flex-1 overflow-auto flex items-center justify-center bg-ivoryWarm"></div>
+      <div id="doc-modal-body" class="p-4 flex-1 overflow-auto flex items-center justify-center bg-ivoryWarm/50"></div>
     </div>
   </div>
 
@@ -84,6 +169,36 @@
     } from "../assets/js/services/admin-service.js";
     import { resolveProtectedFileUrl } from "../assets/js/services/storage-service.js";
 
+    // Slide-Over Navigation Drawer Controller
+    const drawerOpenBtn = document.getElementById("drawer-open-btn");
+    const drawerCloseBtn = document.getElementById("drawer-close-btn");
+    const navDrawer = document.getElementById("nav-drawer");
+    const drawerBackdrop = document.getElementById("drawer-backdrop");
+
+    function openDrawer() {
+      navDrawer.classList.remove("translate-x-full");
+      drawerBackdrop.classList.remove("opacity-0", "pointer-events-none");
+      document.body.classList.add("overflow-hidden");
+    }
+
+    function closeDrawer() {
+      navDrawer.classList.add("translate-x-full");
+      drawerBackdrop.classList.add("opacity-0", "pointer-events-none");
+      document.body.classList.remove("overflow-hidden");
+    }
+
+    drawerOpenBtn.addEventListener("click", openDrawer);
+    drawerCloseBtn.addEventListener("click", closeDrawer);
+    drawerBackdrop.addEventListener("click", closeDrawer);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeDrawer();
+    });
+
+    document.getElementById("admin-logout-btn").addEventListener("click", async () => {
+      await logoutAccount();
+      window.location.href = "./login.html";
+    });
+
     let adminUser = null;
     let cache = { users: new Map(), courses: new Map(), apps: [], payments: new Map(), scholarships: new Map() };
 
@@ -93,16 +208,21 @@
     const docModal = document.getElementById("doc-modal");
     const docModalBody = document.getElementById("doc-modal-body");
 
-    document.getElementById("close-doc-modal").addEventListener("click", () => {
+    function closeModal() {
       docModal.classList.add("hidden");
       docModal.classList.remove("flex");
       docModalBody.innerHTML = "";
+    }
+
+    document.getElementById("close-doc-modal").addEventListener("click", closeModal);
+    docModal.addEventListener("click", (e) => {
+      if (e.target === docModal) closeModal();
     });
 
     function notify(msg, ok = true) {
       alertEl.className = ok
-        ? "p-4 rounded-xl text-sm border bg-[#EDF7F2] border-[#A8D5BE] text-[#0F5132]"
-        : "p-4 rounded-xl text-sm border bg-[#FDF4F4] border-[#E5B8B8] text-[#7A2020]";
+        ? "p-4 rounded-2xl text-xs sm:text-sm font-medium border bg-[#EDF7F2] border-[#A8D5BE] text-[#0F5132] shadow-xs"
+        : "p-4 rounded-2xl text-xs sm:text-sm font-medium border bg-[#FDF4F4] border-[#E5B8B8] text-[#7A2020] shadow-xs";
       alertEl.textContent = msg;
       alertEl.classList.remove("hidden");
     }
@@ -117,7 +237,7 @@
       });
 
       if (filtered.length === 0) {
-        listEl.innerHTML = `<div class="bg-white rounded-2xl border border-[#E4E2DA] p-8 text-center text-sm text-[#5A605D]">No applications match the selected filter.</div>`;
+        listEl.innerHTML = `<div class="bg-white rounded-2xl border border-[#E5E1D8] p-8 text-center text-sm text-slateMuted shadow-soft">No applications match the selected filter.</div>`;
         return;
       }
 
@@ -132,80 +252,83 @@
               <button
                 type="button"
                 data-open-doc="${path}"
-                class="px-3 py-1.5 rounded-lg bg-emeraldDeep/10 text-emeraldDeep hover:bg-emeraldDeep/20 text-xs font-semibold"
+                class="px-3.5 py-2 rounded-xl bg-emeraldDeep/10 text-emeraldDeep hover:bg-emeraldDeep hover:text-white text-xs font-semibold transition-colors"
               >
-                View Base64 Proof #${idx + 1}
+                View Proof #${idx + 1}
               </button>
             `).join(" ")
           : "";
 
         return `
-          <div class="bg-white rounded-2xl border border-[#E4E2DA] p-6 space-y-4">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-[#ECEAE3] pb-3">
-              <div>
+          <div class="bg-white rounded-2xl border border-[#E5E1D8] p-5 sm:p-6 shadow-soft space-y-4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-[#ECE8DF] pb-4">
+              <div class="space-y-1">
                 <div class="flex flex-wrap items-center gap-2">
-                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase ${app.applicationType === "scholarship" ? "bg-[#FFF3CD] text-[#664D03]" : "bg-[#CFE2FF] text-[#084298]"}">
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wide ${app.applicationType === "scholarship" ? "bg-[#FFF3CD] text-[#664D03]" : "bg-[#CFE2FF] text-[#084298]"}">
                     ${app.applicationType}
                   </span>
-                  <h2 class="text-base font-bold text-charcoal">${course ? course.title : app.courseId}</h2>
+                  <h2 class="text-base sm:text-lg font-bold text-charcoal">${course ? course.title : app.courseId}</h2>
                 </div>
-                <p class="text-xs text-[#4A4F4D] mt-1">
-                  Applicant: <strong>${student?.fullName || app.studentUid}</strong>
+                <p class="text-xs text-slateMuted">
+                  Applicant: <strong class="text-charcoal">${student?.fullName || app.studentUid}</strong>
                   ${student?.arabicName ? ` (${student.arabicName})` : ""}
-                  ${student?.fatherName ? ` • Father: <strong>${student.fatherName}</strong>` : ""}
-                  • Mobile: <strong>${student?.mobile || "N/A"}</strong>
+                  ${student?.fatherName ? ` • Father: <strong class="text-charcoal">${student.fatherName}</strong>` : ""}
+                  • Mobile: <strong class="text-charcoal">${student?.mobile || "N/A"}</strong>
                 </p>
               </div>
-              <span class="text-xs font-bold uppercase px-3 py-1 rounded-full bg-ivoryWarm border border-[#D4D1C7] self-start">
-                Status: ${app.status.replace(/_/g, " ")}
+              <span class="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-ivoryWarm border border-[#D8D3C8] text-charcoal self-start md:self-center shrink-0">
+                ${app.status.replace(/_/g, " ")}
               </span>
             </div>
 
             ${pay ? `
-              <div class="p-4 rounded-xl bg-ivoryWarm border border-[#E4E2DA] text-xs sm:text-sm grid grid-cols-1 sm:grid-cols-3 gap-2">
-                <div><span class="text-[#5A605D]">UPI Ref:</span> <strong class="font-mono">${pay.upiReference}</strong></div>
-                <div><span class="text-[#5A605D]">Amount:</span> <strong>₹${pay.amount}</strong></div>
-                <div><span class="text-[#5A605D]">Txn Date:</span> <strong>${pay.transactionDate}</strong></div>
+              <div class="p-4 rounded-xl bg-ivoryWarm border border-[#E5E1D8] text-xs sm:text-sm grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div><span class="text-slateMuted block text-[11px] uppercase font-bold">UPI Reference</span><strong class="font-mono text-charcoal">${pay.upiReference}</strong></div>
+                <div><span class="text-slateMuted block text-[11px] uppercase font-bold">Amount</span><strong class="text-emeraldDeep">₹${pay.amount}</strong></div>
+                <div><span class="text-slateMuted block text-[11px] uppercase font-bold">Transaction Date</span><strong class="text-charcoal">${pay.transactionDate}</strong></div>
               </div>
             ` : ""}
 
             ${schol ? `
-              <div class="p-4 rounded-xl bg-ivoryWarm border border-[#E4E2DA] space-y-2.5 text-xs sm:text-sm">
-                <p><strong>Applicant Statement:</strong> ${schol.statement || "No statement provided."}</p>
-                <div class="flex flex-wrap gap-2 pt-1">${docsHtml}</div>
+              <div class="p-4 rounded-xl bg-ivoryWarm border border-[#E5E1D8] space-y-3 text-xs sm:text-sm">
+                <div>
+                  <span class="text-slateMuted block text-[11px] uppercase font-bold mb-1">Applicant Statement</span>
+                  <p class="text-charcoal leading-relaxed">${schol.statement || "No statement provided."}</p>
+                </div>
+                ${docsHtml ? `<div class="flex flex-wrap gap-2 pt-1">${docsHtml}</div>` : ""}
               </div>
             ` : ""}
 
-            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+            <div class="flex flex-col lg:flex-row items-stretch lg:items-center gap-3 pt-1">
               <input
                 type="text"
                 id="note-${app.applicationId}"
                 value="${app.reviewNote || ""}"
-                placeholder="Optional reviewer note / reason..."
-                class="flex-1 px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-xs sm:text-sm"
+                placeholder="Reviewer note (optional)..."
+                class="flex-1 px-3.5 py-2.5 rounded-xl border border-[#D8D3C8] bg-ivoryWarm/40 text-xs sm:text-sm focus:bg-white focus:border-emeraldDeep focus:outline-none"
               />
-              <div class="flex flex-wrap gap-2">
+              <div class="grid grid-cols-3 sm:flex sm:flex-wrap gap-2 shrink-0">
                 <button
                   type="button"
                   data-decision="approved"
                   data-app-id="${app.applicationId}"
-                  class="decision-btn px-4 py-2 rounded-xl bg-emeraldDeep hover:bg-forestGreen text-white text-xs font-semibold"
+                  class="decision-btn px-4 py-2.5 rounded-xl bg-emeraldDeep hover:bg-forestGreen text-white text-xs font-semibold transition-colors text-center"
                 >
-                  Approve &amp; Enroll
+                  Approve
                 </button>
                 <button
                   type="button"
                   data-decision="more_info_required"
                   data-app-id="${app.applicationId}"
-                  class="decision-btn px-3.5 py-2 rounded-xl bg-[#FFF3CD] hover:bg-[#ffe69c] text-[#664D03] text-xs font-semibold"
+                  class="decision-btn px-3.5 py-2.5 rounded-xl bg-[#FFF3CD] hover:bg-[#ffe69c] text-[#664D03] text-xs font-semibold transition-colors text-center"
                 >
-                  Request Info
+                  More Info
                 </button>
                 <button
                   type="button"
                   data-decision="rejected"
                   data-app-id="${app.applicationId}"
-                  class="decision-btn px-3.5 py-2 rounded-xl bg-[#F8D7DA] hover:bg-[#f1aeb5] text-[#842029] text-xs font-semibold"
+                  class="decision-btn px-3.5 py-2.5 rounded-xl bg-[#F8D7DA] hover:bg-[#f1aeb5] text-[#842029] text-xs font-semibold transition-colors text-center"
                 >
                   Reject
                 </button>
@@ -222,14 +345,14 @@
           try {
             const dataUrl = await resolveProtectedFileUrl(path);
             if (dataUrl.startsWith("data:application/pdf")) {
-              docModalBody.innerHTML = `<iframe src="${dataUrl}" class="w-full h-[75vh] rounded-lg"></iframe>`;
+              docModalBody.innerHTML = `<iframe src="${dataUrl}" class="w-full h-[75vh] rounded-xl"></iframe>`;
             } else {
-              docModalBody.innerHTML = `<img src="${dataUrl}" alt="Base64 Scholarship Proof" class="max-h-[75vh] w-auto rounded-lg shadow-sm" />`;
+              docModalBody.innerHTML = `<img src="${dataUrl}" alt="Scholarship Proof" class="max-h-[75vh] w-auto rounded-xl shadow-sm" />`;
             }
             docModal.classList.remove("hidden");
             docModal.classList.add("flex");
           } catch (err) {
-            notify("Unable to decode Base64 document: " + err.message, false);
+            notify("Unable to decode document: " + err.message, false);
           } finally {
             btn.disabled = false;
           }
@@ -255,7 +378,7 @@
               decision,
               reviewNote: note
             });
-            notify(`Application ${appId} updated to "${decision.replace(/_/g, " ")}"${decision === "approved" ? " and student enrollment activated!" : "."}`, true);
+            notify(`Application updated to "${decision.replace(/_/g, " ")}"${decision === "approved" ? " and student enrolled!" : "."}`, true);
             await reloadData();
           } catch (err) {
             notify("Decision failed: " + err.message, false);
