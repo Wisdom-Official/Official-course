@@ -253,7 +253,7 @@
       mapAuthError
     } from "../assets/js/services/auth-service.js";
     import { getUserProfile } from "../assets/js/services/user-service.js";
-    import { enforceSingleDeviceSession } from "../assets/js/services/storage-service.js";
+    import { claimSingleDeviceSession, enforceSingleDeviceSession } from "../assets/js/services/storage-service.js";
 
     document.querySelectorAll("[data-brand-name]").forEach((el) => {
       el.textContent = SITE_SETTINGS.academyName;
@@ -272,6 +272,8 @@
 
     const resetPanel = document.getElementById("reset-panel");
     const resetEmailInput = document.getElementById("resetEmail");
+
+    let isExplicitLoginInProgress = false;
 
     function showMessage(message, type = "error") {
       const styles = {
@@ -351,6 +353,11 @@
         return;
       }
 
+      // Ensure local session ID is synced if user returned to login page while still authenticated
+      if (!localStorage.getItem("ila_device_session_id")) {
+        await claimSingleDeviceSession(user.uid);
+      }
+
       unsubscribeSession = enforceSingleDeviceSession(user.uid, () => {
         showMessage("You were signed out because this account logged in on another device.", "info");
       });
@@ -382,6 +389,7 @@
     }
 
     observeAuthState((user) => {
+      if (isExplicitLoginInProgress) return;
       renderAuthenticatedUser(user);
     });
 
@@ -397,11 +405,13 @@
         return;
       }
 
+      isExplicitLoginInProgress = true;
       loginBtn.disabled = true;
       loginBtn.textContent = "Signing In...";
 
       try {
         const { user } = await loginStudentAccount(email, password);
+        isExplicitLoginInProgress = false;
         await renderAuthenticatedUser(user);
         if (user.emailVerified) {
           window.location.href = "../student/index.html";
@@ -409,6 +419,7 @@
           showMessage("Signed in, but your email address is not yet verified.", "info");
         }
       } catch (err) {
+        isExplicitLoginInProgress = false;
         showMessage(mapAuthError(err), "error");
       } finally {
         loginBtn.disabled = false;
