@@ -86,7 +86,6 @@
       outline-offset: 2px;
     }
 
-    /* Refined Islamic Geometric Pattern */
     .islamic-geo-bg {
       background-image: 
         radial-gradient(circle at 15% 20%, rgba(15, 76, 54, 0.06) 0%, transparent 45%),
@@ -94,12 +93,10 @@
         url("data:image/svg+xml,%3Csvg width='84' height='84' viewBox='0 0 84 84' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%230F4C36' stroke-opacity='0.045' stroke-width='1'%3E%3Crect x='24' y='24' width='36' height='36'/%3E%3Crect x='24' y='24' width='36' height='36' transform='rotate(45 42 42)'/%3E%3Ccircle cx='42' cy='42' r='11'/%3E%3C/g%3E%3C/svg%3E");
     }
 
-    /* Subtle Dark Pattern for Emerald Cards */
     .islamic-geo-dark {
       background-image: url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23D6A33E' stroke-opacity='0.08' stroke-width='1'%3E%3Crect x='20' y='20' width='32' height='32'/%3E%3Crect x='20' y='20' width='32' height='32' transform='rotate(45 36 36)'/%3E%3C/g%3E%3C/svg%3E");
     }
 
-    /* Custom Gradient Utilities */
     .btn-emerald-gradient {
       background: linear-gradient(135deg, #146146 0%, #0F4C36 55%, #0A3827 100%);
       transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
@@ -142,14 +139,11 @@
     Skip to main content
   </a>
 
-  <!-- ========================================================================
-       SHARED PUBLIC HEADER & NAVIGATION
-       ======================================================================== -->
+  <!-- SHARED PUBLIC HEADER & NAVIGATION -->
   <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-[#E5E1D8]/80 shadow-[0_2px_15px_rgba(15,76,54,0.03)]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-20">
 
-        <!-- Brand Logo -->
         <a href="./index.html" class="flex items-center gap-3.5 group rounded-xl focus:outline-none" aria-label="Islamic Learning Academy Home">
           <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-emeraldRich via-emeraldDeep to-emeraldDark flex items-center justify-center shrink-0 shadow-md ring-1 ring-goldMuted/30 group-hover:scale-105 transition-transform duration-300">
             <svg class="w-6 h-6 text-goldBright" viewBox="0 0 32 32" fill="none" aria-hidden="true">
@@ -168,7 +162,6 @@
           </div>
         </a>
 
-        <!-- Desktop Navigation -->
         <nav class="hidden lg:flex items-center gap-8" aria-label="Primary Navigation">
           <a href="#home" class="text-sm font-medium text-charcoal/85 hover:text-emeraldDeep transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-goldMuted hover:after:w-full after:transition-all">Home</a>
           <a href="#courses" class="text-sm font-medium text-charcoal/85 hover:text-emeraldDeep transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-goldMuted hover:after:w-full after:transition-all">Courses</a>
@@ -178,17 +171,15 @@
           <a href="#contact" class="text-sm font-medium text-charcoal/85 hover:text-emeraldDeep transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-goldMuted hover:after:w-full after:transition-all">Contact</a>
         </nav>
 
-        <!-- Desktop Auth Actions (Updates dynamically if user is already logged in via Firebase Auth) -->
         <div id="desktop-auth-actions" class="hidden lg:flex items-center gap-3.5">
-          <a href="./auth/login.html" data-route-pending="Login Page (Next Step)" class="px-4 py-2.5 text-sm font-semibold text-emeraldDeep hover:bg-emeraldDeep/5 rounded-xl transition-colors">
+          <a href="./auth/login.html" class="px-4 py-2.5 text-sm font-semibold text-emeraldDeep hover:bg-emeraldDeep/5 rounded-xl transition-colors">
             Login
           </a>
-          <a href="./auth/register.html" data-route-pending="Sign Up Page (Next Step)" class="btn-emerald-gradient px-5 py-2.5 text-sm font-semibold text-white rounded-xl shadow-sm">
+          <a href="./auth/register.html" class="btn-emerald-gradient px-5 py-2.5 text-sm font-semibold text-white rounded-xl shadow-sm">
             Get Started
           </a>
         </div>
 
-        <!-- Mobile Menu Button -->
         <button
           id="mobile-menu-btn"
           type="button"
@@ -207,7 +198,6 @@
       </div>
     </div>
 
-    <!-- Mobile Navigation Drawer -->
     <div id="mobile-nav-drawer" class="hidden lg:hidden bg-white/98 backdrop-blur-md border-b border-[#E5E1D8] px-4 pt-3 pb-6 space-y-1 shadow-xl">
       <nav class="flex flex-col space-y-1" aria-label="Mobile Navigation">
         <a href="#home" class="mobile-nav-link px-3.5 py-2.5 rounded-xl text-base font-medium text-charcoal hover:bg-ivoryWarm hover:text-emeraldDeep transition-colors">Home</a>
@@ -218,10 +208,10 @@
         <a href="#contact" class="mobile-nav-link px-3.5 py-2.5 rounded-xl text-base font-medium text-charcoal hover:bg-ivoryWarm hover:text-emeraldDeep transition-colors">Contact</a>
       </nav>
       <div id="mobile-auth-actions" class="pt-4 mt-3 border-t border-[#E5E1D8] grid grid-cols-2 gap-3">
-        <a href="./auth/login.html" data-route-pending="Login Page (Next Step)" class="text-center py-3 px-4 rounded-xl border border-emeraldDeep/30 text-emeraldDeep font-semibold text-sm hover:bg-emeraldDeep/5 transition-colors">
+        <a href="./auth/login.html" class="text-center py-3 px-4 rounded-xl border border-emeraldDeep/30 text-emeraldDeep font-semibold text-sm hover:bg-emeraldDeep/5 transition-colors">
           Login
         </a>
-        <a href="./auth/register.html" data-route-pending="Sign Up Page (Next Step)" class="btn-emerald-gradient text-center py-3 px-4 rounded-xl text-white font-semibold text-sm shadow-sm">
+        <a href="./auth/register.html" class="btn-emerald-gradient text-center py-3 px-4 rounded-xl text-white font-semibold text-sm shadow-sm">
           Get Started
         </a>
       </div>
@@ -230,11 +220,8 @@
 
   <main id="main-content">
 
-    <!-- ======================================================================
-         HERO SECTION
-         ====================================================================== -->
+    <!-- HERO SECTION -->
     <section id="home" class="relative islamic-geo-bg border-b border-[#E5E1D8] py-16 sm:py-24 lg:py-28 overflow-hidden">
-      <!-- Subtle Decorative Blur Orbs -->
       <div class="absolute -top-24 -left-24 w-96 h-96 bg-emeraldDeep/5 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
       <div class="absolute -bottom-24 right-0 w-96 h-96 bg-goldMuted/10 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
 
@@ -262,7 +249,7 @@
                   <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
                 </svg>
               </a>
-              <a href="./auth/register.html" data-route-pending="Sign Up Page (Next Step)" class="inline-flex items-center justify-center px-7 py-4 rounded-xl bg-white hover:bg-ivorySoft text-charcoal border border-[#D8D3C8] hover:border-emeraldDeep/30 font-semibold text-base shadow-soft transition-all">
+              <a href="./auth/register.html" class="inline-flex items-center justify-center px-7 py-4 rounded-xl bg-white hover:bg-ivorySoft text-charcoal border border-[#D8D3C8] hover:border-emeraldDeep/30 font-semibold text-base shadow-soft transition-all">
                 Create Your Account
               </a>
             </div>
@@ -277,7 +264,6 @@
 
           <div class="lg:col-span-5">
             <div class="relative bg-white/95 backdrop-blur-sm rounded-3xl border border-[#E5E1D8] p-6 sm:p-8 shadow-card">
-              <!-- Top Gold Gradient Accent Line -->
               <div class="w-20 h-1.5 bg-gradient-to-r from-goldMuted to-goldBright rounded-full mb-6"></div>
 
               <div class="aspect-[4/3] rounded-2xl bg-gradient-to-br from-emeraldRich via-emeraldDeep to-emeraldDark islamic-geo-dark p-6 sm:p-8 flex flex-col items-center justify-center text-center relative overflow-hidden shadow-inner ring-1 ring-inset ring-white/10">
@@ -324,9 +310,7 @@
       </div>
     </section>
 
-    <!-- ======================================================================
-         TRUST & LEARNING BENEFITS ("Why Learn With Us?")
-         ====================================================================== -->
+    <!-- TRUST & LEARNING BENEFITS ("Why Learn With Us?") -->
     <section class="py-18 sm:py-24 bg-gradient-to-b from-ivoryWarm to-ivorySoft/60 border-b border-[#E5E1D8]">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-2xl">
@@ -434,9 +418,7 @@
       </div>
     </section>
 
-    <!-- ======================================================================
-         FEATURED COURSES ("Explore Our Courses" — Live Cloud Firestore Query)
-         ====================================================================== -->
+    <!-- FEATURED COURSES ("Explore Our Courses" — Live Cloud Firestore Query with Course Preview Thumbnails) -->
     <section id="courses" class="py-18 sm:py-24 bg-white border-b border-[#E5E1D8]">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -463,7 +445,7 @@
               <span id="demo-toggle-label">Preview Sample Course Layout (Demo)</span>
             </button>
 
-            <a href="./courses/index.html" data-route-pending="Full Course Catalogue Page" class="inline-flex items-center gap-1.5 text-sm font-semibold text-emeraldDeep hover:text-emeraldRich px-4 py-2.5 rounded-xl bg-emeraldDeep/5 hover:bg-emeraldDeep/10 transition-colors">
+            <a href="./courses/index.html" class="inline-flex items-center gap-1.5 text-sm font-semibold text-emeraldDeep hover:text-emeraldRich px-4 py-2.5 rounded-xl bg-emeraldDeep/5 hover:bg-emeraldDeep/10 transition-colors">
               <span>View All Courses</span>
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
@@ -491,7 +473,6 @@
 
         <!-- Dynamic Firestore Course Container -->
         <div id="courses-container" class="mt-10" aria-live="polite">
-          <!-- Loading Skeleton initially shown while querying Firestore -->
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7" aria-label="Loading courses from Firestore">
             <div class="rounded-2xl border border-[#E5E1D8] bg-ivoryWarm p-6 animate-pulse space-y-4">
               <div class="h-40 rounded-xl bg-[#E5E1D8]/70"></div>
@@ -517,9 +498,7 @@
       </div>
     </section>
 
-    <!-- ======================================================================
-         HOW IT WORKS
-         ====================================================================== -->
+    <!-- HOW IT WORKS -->
     <section id="how-it-works" class="py-18 sm:py-24 bg-gradient-to-b from-ivoryWarm to-ivorySoft/50 border-b border-[#E5E1D8]">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-2xl">
@@ -574,20 +553,17 @@
               Ready to register your student profile and explore available enrollment paths?
             </p>
           </div>
-          <a href="./auth/register.html" data-route-pending="Sign Up Page (Next Step)" class="btn-emerald-gradient inline-flex items-center justify-center px-7 py-3.5 rounded-xl text-white font-semibold text-sm shadow-sm shrink-0 w-full sm:w-auto">
+          <a href="./auth/register.html" class="btn-emerald-gradient inline-flex items-center justify-center px-7 py-3.5 rounded-xl text-white font-semibold text-sm shadow-sm shrink-0 w-full sm:w-auto">
             Get Started
           </a>
         </div>
       </div>
     </section>
 
-    <!-- ======================================================================
-         SCHOLARSHIP INFORMATION SECTION
-         ====================================================================== -->
+    <!-- SCHOLARSHIP INFORMATION SECTION -->
     <section id="scholarships" class="py-18 sm:py-24 bg-white border-b border-[#E5E1D8]">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="rounded-3xl bg-gradient-to-br from-emeraldRich via-emeraldDeep to-emeraldDark islamic-geo-dark text-white p-8 sm:p-12 lg:p-14 relative overflow-hidden shadow-card ring-1 ring-goldMuted/25">
-          <!-- Decorative Islamic Star Vector -->
           <svg class="hidden md:block absolute -right-12 -bottom-12 w-80 h-80 text-goldBright/15 pointer-events-none" viewBox="0 0 200 200" fill="none" aria-hidden="true">
             <rect x="35" y="35" width="130" height="130" stroke="currentColor" stroke-width="2" />
             <rect x="35" y="35" width="130" height="130" transform="rotate(45 100 100)" stroke="currentColor" stroke-width="2" />
@@ -629,9 +605,7 @@
       </div>
     </section>
 
-    <!-- ======================================================================
-         ABOUT SECTION
-         ====================================================================== -->
+    <!-- ABOUT SECTION -->
     <section id="about" class="py-18 sm:py-24 bg-ivoryWarm border-b border-[#E5E1D8]">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
@@ -664,9 +638,7 @@
       </div>
     </section>
 
-    <!-- ======================================================================
-         FAQ SECTION
-         ====================================================================== -->
+    <!-- FAQ SECTION -->
     <section id="faq" class="py-18 sm:py-24 bg-white border-b border-[#E5E1D8]">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto">
@@ -799,9 +771,7 @@
       </div>
     </section>
 
-    <!-- ======================================================================
-         CONTACT SECTION
-         ====================================================================== -->
+    <!-- CONTACT SECTION -->
     <section id="contact" class="py-18 sm:py-24 bg-gradient-to-b from-ivoryWarm to-ivorySoft/70">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
@@ -871,9 +841,7 @@
 
   </main>
 
-  <!-- ========================================================================
-       SHARED PUBLIC FOOTER
-       ======================================================================== -->
+  <!-- SHARED PUBLIC FOOTER -->
   <footer class="bg-gradient-to-b from-emeraldDeep to-emeraldDark text-white border-t border-emeraldRich/40">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-18">
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
@@ -909,12 +877,12 @@
           <h3 class="text-xs font-bold uppercase tracking-widest text-goldBright mb-4">Student Access</h3>
           <ul class="space-y-3 text-sm text-white/85">
             <li>
-              <a href="./auth/login.html" data-route-pending="Login Page (Next Step)" class="hover:text-goldBright transition-colors">
+              <a href="./auth/login.html" class="hover:text-goldBright transition-colors">
                 Student Login
               </a>
             </li>
             <li>
-              <a href="./auth/register.html" data-route-pending="Sign Up Page (Next Step)" class="hover:text-goldBright transition-colors">
+              <a href="./auth/register.html" class="hover:text-goldBright transition-colors">
                 Create Account
               </a>
             </li>
@@ -926,15 +894,13 @@
           <h3 class="text-xs font-bold uppercase tracking-widest text-goldBright mb-4">Policies</h3>
           <ul class="space-y-3 text-sm text-white/85">
             <li>
-              <a href="./pages/privacy.html" data-route-pending="Privacy Policy Page" class="hover:text-goldBright transition-colors inline-flex items-center gap-2">
+              <a href="./pages/privacy.html" class="hover:text-goldBright transition-colors inline-flex items-center gap-2">
                 <span>Privacy Policy</span>
-                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white/10 text-white/80">Pending</span>
               </a>
             </li>
             <li>
-              <a href="./pages/terms.html" data-route-pending="Terms & Conditions Page" class="hover:text-goldBright transition-colors inline-flex items-center gap-2">
+              <a href="./pages/terms.html" class="hover:text-goldBright transition-colors inline-flex items-center gap-2">
                 <span>Terms &amp; Conditions</span>
-                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white/10 text-white/80">Pending</span>
               </a>
             </li>
           </ul>
@@ -949,9 +915,7 @@
     </div>
   </footer>
 
-  <!-- ========================================================================
-       SHARED ACCESSIBLE DIALOG MODAL
-       ======================================================================== -->
+  <!-- SHARED ACCESSIBLE DIALOG MODAL -->
   <div id="info-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-emeraldDark/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="info-modal-title">
     <div class="bg-white rounded-3xl border border-[#E5E1D8] max-w-md w-full p-6 sm:p-7 shadow-2xl">
       <div class="flex items-start justify-between gap-4">
@@ -974,16 +938,13 @@
     </div>
   </div>
 
-  <!-- ========================================================================
-       MODULAR FIREBASE & LANDING PAGE CONTROLLER
-       ======================================================================== -->
+  <!-- MODULAR FIREBASE & LANDING PAGE CONTROLLER -->
   <script type="module">
     import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
     import { SITE_SETTINGS } from "./assets/js/firebase-config.js";
     import { auth } from "./assets/js/firebase.js";
     import { fetchPublishedCourses } from "./assets/js/services/course-service.js";
 
-    // Apply Brand & Contact Settings
     document.querySelectorAll('[data-brand-name]').forEach((el) => {
       el.textContent = SITE_SETTINGS.academyName;
     });
@@ -997,30 +958,27 @@
       document.getElementById('contact-phone-display').textContent = SITE_SETTINGS.supportPhone;
     }
 
-    // Observe Firebase Auth state so signed-in users see a quick link to Student Portal
     onAuthStateChanged(auth, (user) => {
       if (user) {
         const desktopActions = document.getElementById('desktop-auth-actions');
         const mobileActions = document.getElementById('mobile-auth-actions');
         if (desktopActions) {
           desktopActions.innerHTML = `
-            <a href="./student/index.html" data-route-pending="Student Dashboard" class="btn-emerald-gradient px-5 py-2.5 text-sm font-semibold text-white rounded-xl shadow-sm">
+            <a href="./student/index.html" class="btn-emerald-gradient px-5 py-2.5 text-sm font-semibold text-white rounded-xl shadow-sm">
               Student Dashboard
             </a>
           `;
         }
         if (mobileActions) {
           mobileActions.innerHTML = `
-            <a href="./student/index.html" data-route-pending="Student Dashboard" class="btn-emerald-gradient col-span-2 text-center py-3 px-4 rounded-xl text-white font-semibold text-sm shadow-sm">
+            <a href="./student/index.html" class="btn-emerald-gradient col-span-2 text-center py-3 px-4 rounded-xl text-white font-semibold text-sm shadow-sm">
               Student Dashboard
             </a>
           `;
         }
-        bindPendingRouteLinks();
       }
     });
 
-    // Accessible Modal Controller
     const InfoModal = (() => {
       const modal = document.getElementById('info-modal');
       const titleEl = document.getElementById('info-modal-title');
@@ -1056,15 +1014,6 @@
     })();
     window.InfoModal = InfoModal;
 
-    // Navigation links must navigate to their real href.
-    // Do not intercept them with the old "Page Scheduled" modal.
-    function bindPendingRouteLinks() {
-      document.querySelectorAll('[data-route-pending]').forEach((link) => {
-        link.removeAttribute('data-route-pending');
-      });
-    }
-    bindPendingRouteLinks();
-
     document.getElementById('scholarship-info-btn').addEventListener('click', () => {
       InfoModal.open(
         'Scholarship Information',
@@ -1072,7 +1021,6 @@
       );
     });
 
-    // Mobile Menu Toggle
     (() => {
       const menuBtn = document.getElementById('mobile-menu-btn');
       const drawer = document.getElementById('mobile-nav-drawer');
@@ -1096,7 +1044,6 @@
       });
     })();
 
-    // Accessible FAQ Accordion
     document.querySelectorAll('.faq-trigger').forEach((trigger) => {
       trigger.addEventListener('click', () => {
         const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
@@ -1109,7 +1056,6 @@
       });
     });
 
-    // Featured Courses Renderer (Connected to Cloud Firestore)
     const CourseCatalogue = (() => {
       const container = document.getElementById('courses-container');
       const banner = document.getElementById('demo-mode-banner');
@@ -1206,11 +1152,24 @@
 
         container.innerHTML = `
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-            ${visibleCourses.map((course) => `
+            ${visibleCourses.map((course) => {
+              const coverImg = String(course.thumbnailUrl || course.imageUrl || "").trim();
+              const hasImage = Boolean(coverImg);
+              return `
               <article class="group bg-white rounded-3xl border border-[#E5E1D8] hover:border-emeraldDeep/35 overflow-hidden shadow-soft hover:shadow-cardHover transition-all duration-300 flex flex-col">
-                <div class="h-44 bg-gradient-to-br from-emeraldRich via-emeraldDeep to-emeraldDark islamic-geo-dark p-6 flex flex-col justify-between relative overflow-hidden">
+                <div class="${hasImage ? "h-48 bg-emeraldDark" : "h-44 bg-gradient-to-br from-emeraldRich via-emeraldDeep to-emeraldDark islamic-geo-dark"} p-6 flex flex-col justify-between relative overflow-hidden">
+                  ${hasImage ? `
+                    <img
+                      src="${coverImg}"
+                      alt="${course.title || "Course preview"}"
+                      class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      loading="lazy"
+                      onerror="this.style.display='none'"
+                    />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/30 pointer-events-none"></div>
+                  ` : ""}
                   <div class="flex items-center justify-between gap-2 relative z-10">
-                    <span class="px-3 py-1 rounded-full bg-white/15 backdrop-blur-xs border border-white/15 text-white text-xs font-semibold">
+                    <span class="px-3 py-1 rounded-full ${hasImage ? "bg-black/45 backdrop-blur-xs" : "bg-white/15 backdrop-blur-xs"} border border-white/15 text-white text-xs font-semibold">
                       ${course.language || 'Malayalam'}
                     </span>
                     ${isDemo ? `<span class="px-3 py-1 rounded-full bg-gradient-to-r from-goldBright to-goldMuted text-charcoal text-[11px] font-extrabold uppercase shadow-xs">Demo Sample</span>` : ''}
@@ -1260,15 +1219,15 @@
                   </div>
                 </div>
               </article>
-            `).join('')}
+            `;
+            }).join('')}
           </div>
         `;
 
         container.querySelectorAll('.view-course-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
             const cid = btn.getAttribute('data-course-id');
-            // Open the actual course details route and pass the selected course ID.
-            window.location.href = `./courses/detail.html?id=${encodeURIComponent(cid)}`;
+            window.location.href = `./courses/detail.html?id=${encodeURIComponent(cid)}${isDemo ? '&demo=1' : ''}`;
           });
         });
       }
@@ -1301,7 +1260,7 @@
         } catch (err) {
           console.warn('Firestore courses query notice:', err);
           if (err.code === 'permission-denied') {
-            renderError('Firestore permission denied. Please publish the Firestore Security Rules (we will provide the complete rules file after building all pages).');
+            renderError('Firestore permission denied. Please publish the Firestore Security Rules.');
           } else {
             renderError('Could not load courses from Cloud Firestore yet. You can preview the card layout using Demo Mode.');
           }
