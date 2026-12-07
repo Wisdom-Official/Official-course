@@ -1,16 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- FILE PATH: student/index.html -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Student Dashboard — Islamic Learning Academy</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230F4C36'/%3E%3Cstop offset='100%25' stop-color='%2308291D'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Crect x='18' y='18' width='28' height='28' fill='none' stroke='%23E2B14C' stroke-width='3'/%3E%3Crect x='18' y='18' width='28' height='28' transform='rotate(45 32 32)' fill='none' stroke='%23E2B14C' stroke-width='3'/%3E%3C/svg%3E" />
-
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -35,6 +32,7 @@
           },
           boxShadow: {
             soft: '0 4px 18px -2px rgba(15, 76, 54, 0.06)',
+            card: '0 10px 28px -6px rgba(15, 76, 54, 0.08), 0 4px 10px -3px rgba(15, 76, 54, 0.03)',
             nav: '0 -4px 20px -4px rgba(15, 76, 54, 0.08)',
           }
         }
@@ -46,6 +44,7 @@
       background-color: #FBF9F5;
       color: #1C2421;
       font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
     }
     h1, h2, h3 {
       font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
@@ -60,6 +59,7 @@
     .btn-emerald-gradient:hover {
       background: linear-gradient(135deg, #187252 0%, #12583F 60%, #0C422E 100%);
       transform: translateY(-1px);
+      box-shadow: 0 8px 20px -4px rgba(15, 76, 54, 0.3);
     }
     .nav-pill-active {
       background: linear-gradient(135deg, rgba(20, 97, 70, 0.14) 0%, rgba(15, 76, 54, 0.08) 100%);
@@ -72,10 +72,10 @@
 </head>
 <body class="antialiased min-h-screen flex flex-col pb-20 md:pb-0">
 
-  <!-- Top Header -->
+  <!-- Top Student Header -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E5E1D8] shadow-[0_2px_12px_rgba(15,76,54,0.03)]">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-15 flex items-center justify-between gap-3">
-      <a href="../index.html" class="flex items-center gap-2.5 shrink-0">
+      <a href="../index.html" class="flex items-center gap-2.5 group shrink-0">
         <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emeraldRich via-emeraldDeep to-emeraldDark flex items-center justify-center text-goldBright shadow-xs ring-1 ring-goldMuted/25">
           <svg class="w-5 h-5" viewBox="0 0 32 32" fill="none" aria-hidden="true">
             <rect x="7" y="7" width="18" height="18" stroke="currentColor" stroke-width="1.8" />
@@ -123,25 +123,20 @@
         </a>
       </nav>
 
-      <div class="flex items-center gap-2 shrink-0">
-        <a id="admin-link" href="../admin/index.html" class="hidden px-3 py-1.5 rounded-lg bg-gradient-to-r from-goldBright to-goldMuted text-charcoal text-xs font-bold shadow-xs">
-          Admin
-        </a>
-        <button id="logout-btn" type="button" class="px-3 py-1.5 rounded-xl border border-[#D8D3C8] hover:bg-ivoryWarm text-xs font-semibold text-charcoal transition-colors">
-          Logout
-        </button>
-      </div>
+      <button id="logout-btn" type="button" class="px-3 py-1.5 rounded-xl border border-[#D8D3C8] hover:bg-ivoryWarm text-xs font-semibold text-charcoal transition-colors shrink-0">
+        Logout
+      </button>
     </div>
   </header>
 
-  <main id="dashboard-root" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-9 space-y-6">
-    <div class="rounded-2xl border border-[#E5E1D8] bg-white p-7 animate-pulse space-y-3 shadow-soft">
-      <div class="h-6 w-48 rounded bg-[#E5E1D8]"></div>
-      <div class="h-4 w-72 rounded bg-[#E5E1D8]/70"></div>
+  <main id="dashboard-root" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <div class="p-6 rounded-2xl bg-white border border-[#E5E1D8] animate-pulse space-y-3 shadow-soft">
+      <div class="h-5 w-44 bg-[#E5E1D8] rounded"></div>
+      <div class="h-4 w-64 bg-[#E5E1D8]/70 rounded"></div>
     </div>
   </main>
 
-  <!-- Mobile Bottom Navigation Bar -->
+  <!-- Reference-Style 5-Icon Mobile Bottom Navigation Bar -->
   <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/98 backdrop-blur-md border-t border-[#E5E1D8] shadow-nav safe-bottom" aria-label="Mobile Bottom Navigation">
     <div class="grid grid-cols-5 items-center h-16 px-1">
       <a href="./index.html" class="flex flex-col items-center justify-center gap-0.5 py-1 text-emeraldDeep">
@@ -186,57 +181,33 @@
 
   <script type="module">
     import { SITE_SETTINGS } from "../assets/js/firebase-config.js";
-    import {
-      observeAuthState,
-      getUserProfile,
-      logoutAccount,
-      resendVerificationEmail
-    } from "../assets/js/services/auth-service.js";
-    import { fetchPublishedCourses, getCourseByIdAny } from "../assets/js/services/course-service.js";
-    import {
-      fetchStudentEnrollments,
-      fetchStudentApplications,
-      fetchStudentAnnouncements,
-      fetchStudentCertificates,
-      fetchCourseProgress
-    } from "../assets/js/services/student-service.js";
+    import { observeAuthState, logoutAccount } from "../assets/js/services/auth-service.js";
+    import { getUserProfile } from "../assets/js/services/user-service.js";
+    import { fetchPublishedCourses } from "../assets/js/services/course-service.js";
+    import { fetchStudentEnrollments, fetchStudentApplications } from "../assets/js/services/enrollment-service.js";
+    import { fetchAllStudentProgress, fetchPublishedAnnouncements } from "../assets/js/services/progress-service.js";
 
-    document.querySelectorAll("[data-brand-name]").forEach((el) => {
-      el.textContent = SITE_SETTINGS.academyName;
-    });
+    document.querySelectorAll("[data-brand-name]").forEach((el) => el.textContent = SITE_SETTINGS.academyName);
 
     document.getElementById("logout-btn").addEventListener("click", async () => {
-      try {
-        await logoutAccount();
-      } catch (_) {}
+      await logoutAccount();
       window.location.href = "../auth/login.html";
     });
 
     const root = document.getElementById("dashboard-root");
 
-    function resolveCoursePreviewImage(course) {
-      return String(course?.thumbnailUrl || course?.imageUrl || "").trim();
-    }
-
-    function statusBadge(status) {
-      const s = String(status || "pending").toLowerCase();
-      if (s === "approved" || s === "active" || s === "completed") {
-        return `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#D1E7DD] text-[#0F5132] capitalize">${s}</span>`;
+    function badgeForStatus(status) {
+      const s = String(status || "").toLowerCase();
+      if (["active", "approved", "completed"].includes(s)) {
+        return `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#D1E7DD] text-[#0F5132] capitalize">${s.replace(/_/g, " ")}</span>`;
       }
-      if (s === "rejected" || s === "suspended" || s === "revoked") {
-        return `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#F8D7DA] text-[#842029] capitalize">${s}</span>`;
+      if (["more_info_required", "awaiting_approval"].includes(s)) {
+        return `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#FFF3CD] text-[#664D03] capitalize">${s.replace(/_/g, " ")}</span>`;
       }
-      return `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#FFF3CD] text-[#664D03] capitalize">${s.replace("_", " ")}</span>`;
-    }
-
-    async function safeLoad(promiseFn, fallbackValue) {
-      try {
-        const res = await promiseFn();
-        return res ?? fallbackValue;
-      } catch (err) {
-        console.warn("Dashboard data load fallback:", err);
-        return fallbackValue;
+      if (["rejected", "suspended", "revoked", "disabled"].includes(s)) {
+        return `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#F8D7DA] text-[#842029] capitalize">${s.replace(/_/g, " ")}</span>`;
       }
+      return `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#CFE2FF] text-[#084298] capitalize">${s.replace(/_/g, " ") || "pending"}</span>`;
     }
 
     observeAuthState(async (user) => {
@@ -245,230 +216,207 @@
         return;
       }
 
-      try {
-        const profile = await safeLoad(() => getUserProfile(user.uid), null);
-        if (profile?.role === "admin") {
-          document.getElementById("admin-link")?.classList.remove("hidden");
-        }
-
-        if (profile?.accountStatus === "suspended" || profile?.accountStatus === "disabled") {
-          root.innerHTML = `
-            <div class="rounded-2xl border border-[#E5B8B8] bg-[#FDF4F4] p-7 text-center max-w-xl mx-auto shadow-soft">
-              <h1 class="text-lg font-bold text-[#7A2020]">Account Restricted</h1>
-              <p class="mt-2 text-xs sm:text-sm text-[#5E2626]">
-                Your student account is currently marked as <strong>${profile.accountStatus}</strong>. Please contact academy administration for support.
-              </p>
-            </div>
-          `;
-          return;
-        }
-
-        const [enrollments, applications, announcements, certificates, publishedCourses] = await Promise.all([
-          safeLoad(() => fetchStudentEnrollments(user.uid), []),
-          safeLoad(() => fetchStudentApplications(user.uid), []),
-          safeLoad(() => fetchStudentAnnouncements(10), []),
-          safeLoad(() => fetchStudentCertificates(user.uid), []),
-          safeLoad(() => fetchPublishedCourses(20), [])
-        ]);
-
-        const courseMap = {};
-        (publishedCourses || []).forEach((c) => {
-          if (c?.courseId) courseMap[c.courseId] = c;
-          if (c?.id) courseMap[c.id] = c;
-        });
-
-        const activeEnrollments = (enrollments || []).filter((e) => {
-          const st = String(e?.status || "active").toLowerCase();
-          return st === "active" || st === "completed" || st === "approved";
-        });
-
-        const enrolledCards = await Promise.all(activeEnrollments.map(async (enr) => {
-          const cid = enr.courseId || enr.id;
-          const course = courseMap[cid] || await safeLoad(() => getCourseByIdAny(cid), null);
-          const prog = await safeLoad(() => fetchCourseProgress(user.uid, cid), null);
-          const pct = Number(prog?.completionPercentage ?? prog?.progressPercentage ?? 0) || 0;
-          const previewImg = resolveCoursePreviewImage(course);
-
-          return `
-            <article class="bg-white rounded-2xl border border-[#E5E1D8] overflow-hidden shadow-soft flex flex-col justify-between">
-              <div>
-                ${previewImg ? `
-                  <div class="h-36 bg-emeraldDark relative overflow-hidden">
-                    <img src="${previewImg}" alt="${course?.title || "Course preview"}" class="w-full h-full object-cover object-center" loading="lazy" onerror="this.parentElement.style.display='none'" />
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent"></div>
-                    <div class="absolute top-3 right-3">${statusBadge(enr.status || "active")}</div>
-                  </div>
-                ` : ""}
-                <div class="p-5">
-                  <div class="flex items-start justify-between gap-2">
-                    <div>
-                      <h3 class="font-bold text-base text-charcoal leading-snug">${course?.title || enr.courseTitle || cid}</h3>
-                      ${course?.titleMl ? `<p class="font-ml text-xs text-slateMuted mt-0.5">${course.titleMl}</p>` : ""}
-                    </div>
-                    ${!previewImg ? statusBadge(enr.status || "active") : ""}
-                  </div>
-                  <div class="mt-4">
-                    <div class="flex justify-between text-xs text-slateMuted mb-1.5">
-                      <span>Course Progress</span>
-                      <span class="font-bold text-charcoal">${pct}%</span>
-                    </div>
-                    <div class="w-full h-2 rounded-full bg-ivorySoft overflow-hidden">
-                      <div class="h-full bg-gradient-to-r from-emeraldDeep to-emeraldRich rounded-full transition-all" style="width: ${pct}%"></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="px-5 pb-5">
-                <a href="./course.html?id=${encodeURIComponent(cid)}" class="btn-emerald-gradient block w-full text-center py-2.5 px-4 rounded-xl text-white text-xs sm:text-sm font-semibold shadow-xs">
-                  Open Course Lessons
-                </a>
-              </div>
-            </article>
-          `;
-        }));
-
-        const relevantAnnouncements = (announcements || []).filter((a) =>
-          !a.courseId || a.courseId === "ALL" || activeEnrollments.some((e) => e.courseId === a.courseId)
-        );
-
+      if (!user.emailVerified) {
         root.innerHTML = `
-          ${!user.emailVerified ? `
-            <div class="rounded-2xl border border-goldMuted bg-[#FFF8E6] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
-              <div class="text-xs sm:text-sm text-[#5C410C]">
-                <strong>Email Verification Pending:</strong> Please verify <strong>${user.email || "your email"}</strong> to keep your account fully active.
-              </div>
-              <button id="resend-verify-btn" type="button" class="px-3.5 py-2 rounded-xl bg-charcoal text-white text-xs font-semibold shrink-0">
-                Resend Verification Email
-              </button>
-            </div>
-          ` : ""}
-
-          <!-- Welcome Header Card -->
-          <div class="bg-white rounded-2xl border border-[#E5E1D8] p-5 sm:p-6 shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative overflow-hidden">
-            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emeraldDeep via-goldMuted to-emeraldRich"></div>
-            <div>
-              <span class="text-[11px] font-bold uppercase tracking-wider text-emeraldDeep">Student Dashboard</span>
-              <h1 class="text-xl sm:text-2xl font-extrabold text-charcoal mt-0.5 tracking-tight">
-                Assalamu Alaikum, ${profile?.fullName || user.displayName || "Student"}
-              </h1>
-              <p class="text-xs sm:text-sm text-slateMuted mt-1">
-                Manage your active courses, review application statuses, and access study materials.
-              </p>
-            </div>
-            <div class="flex flex-wrap gap-2.5">
-              <a href="../courses/index.html" class="px-4 py-2 rounded-xl border border-[#D8D3C8] hover:bg-ivoryWarm text-xs sm:text-sm font-semibold text-charcoal transition-colors">
-                Browse Courses
-              </a>
-              <a href="./applications.html" class="btn-emerald-gradient px-4 py-2 rounded-xl text-white text-xs sm:text-sm font-semibold shadow-xs">
-                Apply for a Course
+          <div class="max-w-md mx-auto bg-white rounded-2xl border border-[#E5E1D8] p-6 text-center space-y-3 shadow-soft">
+            <span class="inline-block px-3 py-1 rounded-full bg-[#FFF3CD] text-[#664D03] text-xs font-bold">Email Verification Required</span>
+            <h1 class="text-lg font-bold text-charcoal">Please Verify Your Email Address</h1>
+            <p class="text-xs sm:text-sm text-slateMuted">
+              We sent a verification link to <strong>${user.email}</strong>. Verify your email to access your student dashboard and apply for courses.
+            </p>
+            <div class="pt-2">
+              <a href="../auth/login.html" class="btn-emerald-gradient inline-block px-5 py-2.5 rounded-xl text-white text-xs sm:text-sm font-semibold">
+                Go to Verification &amp; Login Page
               </a>
             </div>
-          </div>
-
-          <!-- Quick Stats -->
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
-            <div class="bg-white rounded-2xl border border-[#E5E1D8] p-4 sm:p-5 shadow-soft">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-slateMuted">Active Courses</span>
-              <p class="text-xl sm:text-2xl font-extrabold text-emeraldDeep mt-1">${activeEnrollments.length}</p>
-            </div>
-            <div class="bg-white rounded-2xl border border-[#E5E1D8] p-4 sm:p-5 shadow-soft">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-slateMuted">Applications</span>
-              <p class="text-xl sm:text-2xl font-extrabold text-charcoal mt-1">${(applications || []).length}</p>
-            </div>
-            <div class="bg-white rounded-2xl border border-[#E5E1D8] p-4 sm:p-5 shadow-soft">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-slateMuted">Certificates</span>
-              <p class="text-xl sm:text-2xl font-extrabold text-charcoal mt-1">${(certificates || []).length}</p>
-            </div>
-            <div class="bg-white rounded-2xl border border-[#E5E1D8] p-4 sm:p-5 shadow-soft">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-slateMuted">Account Status</span>
-              <p class="text-base sm:text-lg font-extrabold text-emeraldDeep mt-1.5 capitalize">${profile?.accountStatus || "Active"}</p>
-            </div>
-          </div>
-
-          <!-- Active Enrolled Courses -->
-          <section class="space-y-3.5">
-            <h2 class="text-lg sm:text-xl font-bold text-charcoal">My Enrolled Courses</h2>
-            ${enrolledCards.length > 0
-              ? `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">${enrolledCards.join("")}</div>`
-              : `
-                <div class="bg-white rounded-2xl border border-[#E5E1D8] p-7 text-center space-y-3 shadow-soft">
-                  <h3 class="font-bold text-base text-charcoal">No Active Course Enrollments Yet</h3>
-                  <p class="text-xs sm:text-sm text-slateMuted max-w-lg mx-auto leading-relaxed">
-                    Course lessons and downloadable study notes appear here once your enrollment application is verified and approved by the administration.
-                  </p>
-                  <div class="pt-1">
-                    <a href="./applications.html" class="btn-emerald-gradient inline-block px-5 py-2.5 rounded-xl text-white text-xs sm:text-sm font-semibold shadow-xs">
-                      Submit an Enrollment Application
-                    </a>
-                  </div>
-                </div>
-              `
-            }
-          </section>
-
-          <!-- Applications & Announcements Split -->
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <section class="lg:col-span-7 bg-white rounded-2xl border border-[#E5E1D8] p-5 sm:p-6 shadow-soft space-y-4">
-              <div class="flex items-center justify-between border-b border-[#ECE8DF] pb-3">
-                <h2 class="text-base sm:text-lg font-bold text-charcoal">Recent Enrollment Applications</h2>
-                <a href="./applications.html" class="text-xs font-bold text-emeraldDeep hover:underline">Manage All</a>
-              </div>
-              ${!(applications || []).length
-                ? `<p class="text-xs sm:text-sm text-slateMuted">You have not submitted any course enrollment applications yet.</p>`
-                : `
-                  <div class="divide-y divide-[#ECE8DF]">
-                    ${applications.slice(0, 4).map((app) => `
-                      <div class="py-3 flex items-center justify-between gap-3">
-                        <div>
-                          <p class="text-xs sm:text-sm font-bold text-charcoal">${app.courseTitle || app.courseId}</p>
-                          <p class="text-[11px] text-slateMuted capitalize mt-0.5">${app.applicationType || "enrollment"} Application</p>
-                        </div>
-                        ${statusBadge(app.status)}
-                      </div>
-                    `).join("")}
-                  </div>
-                `
-              }
-            </section>
-
-            <section class="lg:col-span-5 bg-white rounded-2xl border border-[#E5E1D8] p-5 sm:p-6 shadow-soft space-y-4">
-              <h2 class="text-base sm:text-lg font-bold text-charcoal border-b border-[#ECE8DF] pb-3">Academy Announcements</h2>
-              ${!relevantAnnouncements.length
-                ? `<p class="text-xs sm:text-sm text-slateMuted">No announcements posted at this time.</p>`
-                : `
-                  <div class="space-y-3">
-                    ${relevantAnnouncements.slice(0, 3).map((ann) => `
-                      <article class="p-3.5 rounded-xl bg-ivoryWarm border border-[#E5E1D8]">
-                        <h3 class="text-xs sm:text-sm font-bold text-charcoal">${ann.title || "Announcement"}</h3>
-                        <p class="text-xs text-slateMuted mt-1 leading-relaxed">${ann.body || ""}</p>
-                      </article>
-                    `).join("")}
-                  </div>
-                `
-              }
-            </section>
           </div>
         `;
+        return;
+      }
 
-        document.getElementById("resend-verify-btn")?.addEventListener("click", async (e) => {
-          const btn = e.target;
-          btn.disabled = true;
-          try {
-            await resendVerificationEmail();
-            btn.textContent = "Verification Email Sent";
-          } catch (err) {
-            btn.textContent = "Try Again Later";
-          }
-        });
-      } catch (err) {
-        console.error("Student dashboard fatal render error:", err);
+      try {
+        const [profile, enrollments, applications, courses, progressList, announcements] = await Promise.all([
+          getUserProfile(user.uid),
+          fetchStudentEnrollments(user.uid),
+          fetchStudentApplications(user.uid),
+          fetchPublishedCourses(),
+          fetchAllStudentProgress(user.uid),
+          fetchPublishedAnnouncements().catch(() => [])
+        ]);
+
+        const courseMap = new Map(courses.map((c) => [c.courseId, c]));
+        const activeEnrollments = enrollments.filter((e) => ["active", "completed"].includes(e.status));
+        const pendingApps = applications.filter((a) => ["pending", "under_review", "more_info_required"].includes(a.status));
+
+        const enrolledCardsHtml = activeEnrollments.length === 0
+          ? `
+            <div class="bg-white rounded-2xl border border-[#E5E1D8] p-6 sm:p-7 text-center space-y-2.5 shadow-soft">
+              <h3 class="text-base font-bold text-charcoal">No Active Course Enrollments Yet</h3>
+              <p class="text-xs sm:text-sm text-slateMuted max-w-md mx-auto">
+                Browse our published courses and submit a payment reference or scholarship application. Courses unlock here once approved by an administrator.
+              </p>
+              <div class="pt-2 flex flex-wrap justify-center gap-2.5">
+                <a href="../courses/index.html" class="btn-emerald-gradient px-4 py-2 rounded-xl text-white text-xs font-semibold">
+                  Explore Courses
+                </a>
+                <a href="./applications.html" class="px-4 py-2 rounded-xl border border-[#D8D3C8] hover:bg-ivoryWarm text-charcoal text-xs font-semibold">
+                  Check My Applications
+                </a>
+              </div>
+            </div>
+          `
+          : `
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              ${activeEnrollments.map((enr) => {
+                const course = courseMap.get(enr.courseId) || { title: enr.courseId, language: "Malayalam" };
+                const completedCount = progressList.filter((p) => p.courseId === enr.courseId && p.completed).length;
+                const hasImage = Boolean(course.imageUrl && course.imageUrl.trim());
+                return `
+                  <article class="bg-white rounded-2xl border border-[#E5E1D8] overflow-hidden shadow-soft hover:shadow-card transition-all flex flex-col">
+                    <div class="${hasImage ? "min-h-[10rem] bg-emeraldDark flex flex-col justify-between" : "bg-gradient-to-br from-emeraldRich via-emeraldDeep to-emeraldDark"} p-4 text-white relative overflow-hidden">
+                      ${hasImage ? `
+                        <img
+                          src="${course.imageUrl}"
+                          alt="${course.title || "Course cover"}"
+                          class="absolute inset-0 w-full h-full object-cover"
+                          loading="lazy"
+                          onerror="this.style.display='none'"
+                        />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/30 pointer-events-none"></div>
+                      ` : ""}
+                      <div class="relative z-10 flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full ${hasImage ? "bg-black/45 backdrop-blur-xs" : "bg-white/15"}">${course.language || "Malayalam"}</span>
+                        ${badgeForStatus(enr.status)}
+                      </div>
+                      <div class="relative z-10 mt-2.5">
+                        <h3 class="text-sm sm:text-base font-bold leading-snug drop-shadow-xs">${course.title}</h3>
+                        ${course.titleMl ? `<p class="font-ml text-xs text-white/90 mt-0.5 drop-shadow-xs">${course.titleMl}</p>` : ""}
+                      </div>
+                    </div>
+                    <div class="p-4 flex-1 flex flex-col justify-between space-y-3.5">
+                      <div class="text-xs text-slateMuted flex items-center justify-between">
+                        <span>Lessons Completed:</span>
+                        <span class="font-bold text-charcoal">${completedCount}</span>
+                      </div>
+                      <a
+                        href="./learn.html?course=${encodeURIComponent(enr.courseId)}"
+                        class="btn-emerald-gradient block text-center w-full py-2 px-4 rounded-xl text-white text-xs sm:text-sm font-semibold"
+                      >
+                        Open Course Player
+                      </a>
+                    </div>
+                  </article>
+                `;
+              }).join("")}
+            </div>
+          `;
+
+        const recentAppsHtml = applications.length === 0
+          ? `<p class="text-xs sm:text-sm text-slateMuted">No applications submitted yet.</p>`
+          : `
+            <div class="divide-y divide-[#ECE8DF]">
+              ${applications.slice(0, 5).map((app) => {
+                const course = courseMap.get(app.courseId);
+                return `
+                  <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                      <p class="text-xs sm:text-sm font-semibold text-charcoal">${course ? course.title : app.courseId}</p>
+                      <p class="text-[11px] text-slateMuted capitalize">Track: ${app.applicationType}</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                      ${badgeForStatus(app.status)}
+                      <a href="./applications.html" class="text-xs font-semibold text-emeraldDeep hover:underline">Details</a>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          `;
+
+        const announcementsHtml = announcements.length === 0
+          ? `<p class="text-xs sm:text-sm text-slateMuted">No new announcements at this time.</p>`
+          : `
+            <div class="space-y-2.5">
+              ${announcements.slice(0, 3).map((ann) => `
+                <div class="p-3.5 rounded-xl bg-ivoryWarm border border-[#E5E1D8]">
+                  <h4 class="text-xs sm:text-sm font-bold text-charcoal">${ann.title}</h4>
+                  <p class="mt-1 text-xs text-slateMuted leading-relaxed">${ann.body}</p>
+                </div>
+              `).join("")}
+            </div>
+          `;
+
         root.innerHTML = `
-          <div class="rounded-2xl border border-[#E5B8B8] bg-[#FDF4F4] p-7 text-center max-w-xl mx-auto shadow-soft space-y-3">
-            <h1 class="text-lg font-bold text-[#7A2020]">Unable to Load Student Dashboard</h1>
-            <p class="text-xs sm:text-sm text-[#5E2626]">${err?.message || "A connection or Firestore permission issue occurred."}</p>
-            <button type="button" onclick="window.location.reload()" class="px-4 py-2 rounded-xl bg-white border border-[#D8A3A3] text-xs font-bold text-[#7A2020]">
-              Reload Dashboard
-            </button>
+          <div class="space-y-6">
+            <!-- Welcome Header -->
+            <div class="bg-white rounded-2xl border border-[#E5E1D8] p-5 sm:p-6 shadow-soft flex flex-col md:flex-row md:items-center justify-between gap-4 relative overflow-hidden">
+              <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emeraldDeep via-goldMuted to-emeraldRich"></div>
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-emeraldDeep">Student Dashboard</span>
+                <h1 class="mt-0.5 text-xl sm:text-2xl font-extrabold text-charcoal">
+                  Welcome, ${profile?.fullName || user.displayName || "Student"}
+                </h1>
+                <p class="mt-1 text-xs text-slateMuted">
+                  ${user.email} • Preferred Language: <strong class="text-charcoal">${profile?.preferredLanguage || "Malayalam"}</strong>
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-2.5">
+                <a href="./applications.html" class="btn-emerald-gradient px-4 py-2 rounded-xl text-white text-xs font-semibold">
+                  Apply for a Course
+                </a>
+                <a href="./profile.html" class="px-4 py-2 rounded-xl border border-[#D8D3C8] hover:bg-ivoryWarm text-charcoal text-xs font-semibold transition-colors">
+                  Account Settings
+                </a>
+              </div>
+            </div>
+
+            <!-- Summary Metrics -->
+            <div class="grid grid-cols-3 gap-3 sm:gap-5">
+              <div class="bg-white rounded-2xl border border-[#E5E1D8] p-4 sm:p-5 shadow-soft">
+                <span class="text-[10px] sm:text-xs font-bold text-slateMuted uppercase tracking-wide block truncate">Active Courses</span>
+                <p class="mt-1.5 text-xl sm:text-2xl font-extrabold text-emeraldDeep">${activeEnrollments.length}</p>
+              </div>
+              <div class="bg-white rounded-2xl border border-[#E5E1D8] p-4 sm:p-5 shadow-soft">
+                <span class="text-[10px] sm:text-xs font-bold text-slateMuted uppercase tracking-wide block truncate">Pending Apps</span>
+                <p class="mt-1.5 text-xl sm:text-2xl font-extrabold text-charcoal">${pendingApps.length}</p>
+              </div>
+              <div class="bg-white rounded-2xl border border-[#E5E1D8] p-4 sm:p-5 shadow-soft">
+                <span class="text-[10px] sm:text-xs font-bold text-slateMuted uppercase tracking-wide block truncate">Completed</span>
+                <p class="mt-1.5 text-xl sm:text-2xl font-extrabold text-charcoal">${progressList.filter((p) => p.completed).length}</p>
+              </div>
+            </div>
+
+            <!-- My Enrolled Courses -->
+            <section class="space-y-3.5">
+              <div class="flex items-center justify-between">
+                <h2 class="text-base sm:text-lg font-bold text-charcoal">My Enrolled Courses</h2>
+                <a href="../courses/index.html" class="text-xs font-semibold text-emeraldDeep hover:underline">Browse Catalogue</a>
+              </div>
+              ${enrolledCardsHtml}
+            </section>
+
+            <!-- Applications & Announcements -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+              <section class="lg:col-span-7 bg-white rounded-2xl border border-[#E5E1D8] p-5 sm:p-6 shadow-soft space-y-3">
+                <div class="flex items-center justify-between">
+                  <h2 class="text-sm sm:text-base font-bold text-charcoal">Recent Applications</h2>
+                  <a href="./applications.html" class="text-xs font-semibold text-emeraldDeep hover:underline">View All</a>
+                </div>
+                ${recentAppsHtml}
+              </section>
+
+              <section class="lg:col-span-5 bg-white rounded-2xl border border-[#E5E1D8] p-5 sm:p-6 shadow-soft space-y-3">
+                <h2 class="text-sm sm:text-base font-bold text-charcoal">Academy Announcements</h2>
+                ${announcementsHtml}
+              </section>
+            </div>
+          </div>
+        `;
+      } catch (err) {
+        console.error("Dashboard load error:", err);
+        root.innerHTML = `
+          <div class="p-5 rounded-2xl bg-[#FDF4F4] border border-[#E5B8B8] text-xs sm:text-sm text-[#7A2020]">
+            <strong>Unable to load dashboard data:</strong> ${err.message || "Please check Firestore Security Rules."}
           </div>
         `;
       }
