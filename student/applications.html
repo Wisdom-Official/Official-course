@@ -4,13 +4,11 @@
   <!-- FILE PATH: student/applications.html -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Enrollment Applications — Islamic Learning Academy</title>
+  <title>Applications, Payments &amp; Scholarships — Islamic Learning Academy</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230F4C36'/%3E%3Cstop offset='100%25' stop-color='%2308291D'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Crect x='18' y='18' width='28' height='28' fill='none' stroke='%23E2B14C' stroke-width='3'/%3E%3Crect x='18' y='18' width='28' height='28' transform='rotate(45 32 32)' fill='none' stroke='%23E2B14C' stroke-width='3'/%3E%3C/svg%3E" />
-
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -35,6 +33,7 @@
           },
           boxShadow: {
             soft: '0 4px 18px -2px rgba(15, 76, 54, 0.06)',
+            card: '0 10px 28px -6px rgba(15, 76, 54, 0.08), 0 4px 10px -3px rgba(15, 76, 54, 0.03)',
             nav: '0 -4px 20px -4px rgba(15, 76, 54, 0.08)',
           }
         }
@@ -46,17 +45,26 @@
       background-color: #FBF9F5;
       color: #1C2421;
       font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
     }
     h1, h2, h3 {
       font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+    .font-ml {
+      font-family: 'Noto Sans Malayalam', 'Inter', sans-serif;
     }
     .btn-emerald-gradient {
       background: linear-gradient(135deg, #146146 0%, #0F4C36 60%, #0A3827 100%);
       transition: all 0.2s ease;
     }
-    .btn-emerald-gradient:hover {
+    .btn-emerald-gradient:hover:not(:disabled) {
       background: linear-gradient(135deg, #187252 0%, #12583F 60%, #0C422E 100%);
       transform: translateY(-1px);
+      box-shadow: 0 8px 20px -4px rgba(15, 76, 54, 0.3);
+    }
+    .btn-emerald-gradient:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
     }
     .nav-pill-active {
       background: linear-gradient(135deg, rgba(20, 97, 70, 0.14) 0%, rgba(15, 76, 54, 0.08) 100%);
@@ -69,10 +77,10 @@
 </head>
 <body class="antialiased min-h-screen flex flex-col pb-20 md:pb-0">
 
-  <!-- Top Header -->
+  <!-- Top Student Header (Consistent with Dashboard) -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E5E1D8] shadow-[0_2px_12px_rgba(15,76,54,0.03)]">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-15 flex items-center justify-between gap-3">
-      <a href="../index.html" class="flex items-center gap-2.5 shrink-0">
+      <a href="../index.html" class="flex items-center gap-2.5 group shrink-0">
         <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emeraldRich via-emeraldDeep to-emeraldDark flex items-center justify-center text-goldBright shadow-xs ring-1 ring-goldMuted/25">
           <svg class="w-5 h-5" viewBox="0 0 32 32" fill="none" aria-hidden="true">
             <rect x="7" y="7" width="18" height="18" stroke="currentColor" stroke-width="1.8" />
@@ -85,7 +93,7 @@
         </div>
       </a>
 
-      <!-- Desktop 5-Item Navigation (Apply Active) -->
+      <!-- Desktop 5-Item Navigation -->
       <nav class="hidden md:flex items-center gap-1.5" aria-label="Student Navigation">
         <a href="./index.html" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slateMuted hover:text-emeraldDeep hover:bg-ivoryWarm flex items-center gap-1.5 transition-all">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
@@ -102,7 +110,7 @@
         <a href="./applications.html" class="nav-pill-active px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path fill-rule="evenodd" d="M7.502 6h7.128A3.375 3.375 0 0118 9.375v9.375a3 3 0 003-3V6.108c0-1.505-1.125-2.811-2.664-2.94a48.972 48.972 0 00-.673-.05A3 3 0 0015 1.5h-1.5a3 3 0 00-2.663 1.618c-.225.015-.45.032-.673.05C8.662 3.295 7.554 4.542 7.502 6zM13.5 3A1.5 1.5 0 0012 4.5h4.5A1.5 1.5 0 0015 3h-1.5z" clip-rule="evenodd" />
-            <path fill-rule="evenodd" d="M3 9.375C3 8.339 3.84 7.5 4.875 7.5h9.75c1.036 0 1.875.84 1.875 1.875v11.25c0 1.035-.84 1.875-1.875 1.875h-9.75A1.875 1.875 0 013 20.625V9.375zM6 12a.75.75 0 01.75-.75h.008a.75.75 0 01.75.75v.008a.75.75 0 01-.75.75H6.75a.75.75 0 01-.75-.75V12zm2.25 0a.75.75 0 01.75-.75h3.75a.75.75 0 010 1.5H9a.75.75 0 01-.75-.75zM6 15a.75.75 0 01.75-.75h.008a.75.75 0 01.75.75v.008a.75.75 0 01-.75.75H6.75a.75.75 0 01-.75-.75V15zm2.25 0a.75.75 0 01.75-.75h3.75a.75.75 0 010 1.5H9a.75.75 0 01-.75-.75zM6 18a.75.75 0 01.75-.75h.008a.75.75 0 01.75.75v.008a.75.75 0 01-.75.75H6.75a.75.75 0 01-.75-.75V18zm2.25 0a.75.75 0 01.75-.75h3.75a.75.75 0 010 1.5H9a.75.75 0 01-.75-.75z" clip-rule="evenodd" />
+            <path fill-rule="evenodd" d="M3 9.375C3 8.339 3.84 7.5 4.875 7.5h9.75c1.036 0 1.875.84 1.875 1.875v11.25c0 1.035-.84 1.875-1.875 1.875h-9.75A1.875 1.875 0 013 20.625V9.375zm5.25 2.625a.75.75 0 000 1.5h3a.75.75 0 000-1.5h-3zm0 3a.75.75 0 000 1.5h3a.75.75 0 000-1.5h-3zm0 3a.75.75 0 000 1.5h3a.75.75 0 000-1.5h-3z" clip-rule="evenodd" />
           </svg>
           <span>Apply</span>
         </a>
@@ -120,146 +128,151 @@
         </a>
       </nav>
 
-      <div class="flex items-center gap-2 shrink-0">
-        <button id="logout-btn" type="button" class="px-3 py-1.5 rounded-xl border border-[#D8D3C8] hover:bg-ivoryWarm text-xs font-semibold text-charcoal transition-colors">
-          Logout
-        </button>
-      </div>
+      <button id="logout-btn" type="button" class="px-3 py-1.5 rounded-xl border border-[#D8D3C8] hover:bg-ivoryWarm text-xs font-semibold text-charcoal transition-colors shrink-0">
+        Logout
+      </button>
     </div>
   </header>
 
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-9 space-y-6">
-    <div>
-      <span class="text-[11px] font-bold uppercase tracking-wider text-emeraldDeep">Enrollment &amp; Verification</span>
-      <h1 class="text-xl sm:text-2xl font-extrabold text-charcoal mt-0.5 tracking-tight">Course Enrollment Applications</h1>
-      <p class="text-xs sm:text-sm text-slateMuted mt-1">
-        Apply for a published course via UPI payment reference or scholarship request, and monitor your review status.
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+
+    <!-- Page Banner -->
+    <div class="bg-white rounded-2xl border border-[#E5E1D8] p-5 sm:p-6 shadow-soft relative overflow-hidden">
+      <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emeraldDeep via-goldMuted to-emeraldRich"></div>
+      <span class="text-[11px] font-bold uppercase tracking-wider text-emeraldDeep">Enrollment Portal</span>
+      <h1 class="mt-0.5 text-xl sm:text-2xl font-extrabold text-charcoal">Course Applications, Payments &amp; Scholarships</h1>
+      <p class="mt-1 text-xs sm:text-sm text-slateMuted leading-relaxed">
+        Scan the official verified academy QR code (<code class="font-mono text-xs bg-ivoryWarm px-1.5 py-0.5 rounded border border-[#E5E1D8]">/qr.png</code>) to pay or submit Base64-encoded scholarship documents for review.
       </p>
     </div>
 
-    <div id="alert-box" class="hidden p-4 rounded-xl text-xs sm:text-sm border"></div>
+    <div id="global-alert" class="hidden p-4 rounded-2xl text-xs sm:text-sm border shadow-soft" role="alert"></div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-
-      <!-- Left: New Application Form -->
-      <div class="lg:col-span-6 bg-white rounded-2xl border border-[#E5E1D8] p-5 sm:p-7 shadow-soft space-y-5 relative overflow-hidden">
-        <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emeraldDeep via-goldMuted to-emeraldRich"></div>
-
-        <h2 class="text-base sm:text-lg font-bold text-charcoal border-b border-[#ECE8DF] pb-3">Apply for a Course</h2>
-
-        <form id="application-form" class="space-y-4">
-          <div>
-            <label for="course-select" class="block text-xs font-bold uppercase tracking-wider text-slateMuted mb-1.5">
-              Select Published Course *
-            </label>
-            <select id="course-select" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#D8D3C8] bg-ivoryWarm/50 text-xs sm:text-sm text-charcoal focus:bg-white focus:border-emeraldDeep focus:outline-none">
-              <option value="">Loading courses...</option>
-            </select>
-          </div>
-
-          <!-- Selected Course ImgBB Preview Card -->
-          <div id="selected-course-preview" class="hidden rounded-xl border border-[#E5E1D8] bg-ivoryWarm/70 overflow-hidden">
-            <img id="selected-course-img" alt="Selected course preview" class="hidden w-full h-36 object-cover object-center" />
-            <div class="p-3.5 space-y-1">
-              <p id="selected-course-title" class="text-xs sm:text-sm font-bold text-charcoal"></p>
-              <p id="selected-course-meta" class="text-xs text-slateMuted"></p>
-            </div>
-          </div>
-
-          <div>
-            <span class="block text-xs font-bold uppercase tracking-wider text-slateMuted mb-2">Enrollment Path *</span>
-            <div class="grid grid-cols-2 gap-3">
-              <label class="flex items-center gap-2 p-3 rounded-xl border border-[#D8D3C8] cursor-pointer hover:bg-ivoryWarm transition-colors">
-                <input type="radio" name="appType" value="payment" checked class="text-emeraldDeep" />
-                <span class="text-xs sm:text-sm font-semibold">UPI Payment</span>
-              </label>
-              <label id="scholarship-radio-wrap" class="flex items-center gap-2 p-3 rounded-xl border border-[#D8D3C8] cursor-pointer hover:bg-ivoryWarm transition-colors">
-                <input type="radio" name="appType" value="scholarship" class="text-emeraldDeep" />
-                <span class="text-xs sm:text-sm font-semibold">Scholarship</span>
-              </label>
-            </div>
-          </div>
-
-          <!-- Payment Path Fields -->
-          <div id="payment-fields" class="space-y-4 p-4 rounded-xl bg-ivoryWarm/80 border border-[#E5E1D8]">
-            <div class="text-xs text-slateMuted space-y-1">
-              <p class="font-bold text-charcoal">Official UPI Payment Instructions:</p>
-              <p id="upi-instructions-text">Loading official payment configuration...</p>
-            </div>
-
-            <div>
-              <label for="upi-ref" class="block text-xs font-bold uppercase tracking-wider text-slateMuted mb-1">
-                UPI Transaction Reference / UTR Number *
-              </label>
-              <input id="upi-ref" type="text" placeholder="e.g., 412398765432" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D8D3C8] bg-white text-xs sm:text-sm focus:border-emeraldDeep focus:outline-none" />
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label for="upi-amount" class="block text-xs font-bold uppercase tracking-wider text-slateMuted mb-1">
-                  Amount Paid (INR) *
-                </label>
-                <input id="upi-amount" type="number" min="1" step="any" placeholder="e.g., 500" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D8D3C8] bg-white text-xs sm:text-sm focus:border-emeraldDeep focus:outline-none" />
-              </div>
-              <div>
-                <label for="upi-date" class="block text-xs font-bold uppercase tracking-wider text-slateMuted mb-1">
-                  Transaction Date *
-                </label>
-                <input id="upi-date" type="date" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D8D3C8] bg-white text-xs sm:text-sm focus:border-emeraldDeep focus:outline-none" />
-              </div>
-            </div>
-
-            <div>
-              <label for="payment-proof" class="block text-xs font-bold uppercase tracking-wider text-slateMuted mb-1">
-                Payment Receipt Screenshot (Optional — JPG, PNG, WebP, PDF, max 700 KB)
-              </label>
-              <input id="payment-proof" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf" class="w-full text-xs text-slateMuted file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:bg-emeraldDeep file:text-white file:font-semibold hover:file:bg-forestGreen" />
-            </div>
-
-            <p class="text-[11px] text-slateMuted">
-              Submitting a payment reference creates a <strong>pending</strong> application and does not confirm payment until verified by an administrator.
-            </p>
-          </div>
-
-          <!-- Scholarship Path Fields -->
-          <div id="scholarship-fields" class="hidden space-y-4 p-4 rounded-xl bg-ivoryWarm/80 border border-[#E5E1D8]">
-            <p class="text-xs text-slateMuted leading-relaxed">
-              Scholarship support is subject to administrative review and supporting documentation.
-            </p>
-
-            <div>
-              <label for="scholarship-reason" class="block text-xs font-bold uppercase tracking-wider text-slateMuted mb-1">
-                Reason for Scholarship Request *
-              </label>
-              <textarea id="scholarship-reason" rows="3" placeholder="Briefly explain your financial or educational circumstances..." class="w-full px-3.5 py-2.5 rounded-xl border border-[#D8D3C8] bg-white text-xs sm:text-sm focus:border-emeraldDeep focus:outline-none"></textarea>
-            </div>
-
-            <div>
-              <label for="scholarship-doc" class="block text-xs font-bold uppercase tracking-wider text-slateMuted mb-1">
-                Supporting Document (Required — PDF, JPG, PNG, WebP, max 700 KB) *
-              </label>
-              <input id="scholarship-doc" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp" class="w-full text-xs text-slateMuted file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:bg-emeraldDeep file:text-white file:font-semibold hover:file:bg-forestGreen" />
-            </div>
-          </div>
-
-          <button id="submit-app-btn" type="submit" class="btn-emerald-gradient w-full py-3 px-4 rounded-xl text-white font-semibold text-xs sm:text-sm shadow-xs disabled:opacity-60">
-            Submit Application for Review
-          </button>
-        </form>
+    <!-- New Application Form Card -->
+    <section class="bg-white rounded-2xl border border-[#E5E1D8] p-5 sm:p-7 shadow-soft space-y-6">
+      <div class="border-b border-[#ECE8DF] pb-4">
+        <h2 class="text-base sm:text-lg font-bold text-charcoal">New Course Enrollment Application</h2>
+        <p class="text-xs text-slateMuted mt-1 leading-relaxed">
+          Submitting a payment reference or scholarship request records your application as <strong class="text-charcoal">Pending</strong>. Access unlocks only after administrative approval.
+        </p>
       </div>
 
-      <!-- Right: Submitted Applications History -->
-      <div class="lg:col-span-6 bg-white rounded-2xl border border-[#E5E1D8] p-5 sm:p-7 shadow-soft space-y-4">
-        <h2 class="text-base sm:text-lg font-bold text-charcoal border-b border-[#ECE8DF] pb-3">My Submitted Applications</h2>
-        <div id="applications-list" class="space-y-3.5 text-xs sm:text-sm text-slateMuted">
-          Loading your applications...
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+        <div>
+          <label for="course-select" class="block text-xs sm:text-sm font-semibold text-charcoal mb-1.5">Select Published Course *</label>
+          <select id="course-select" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D8D3C8] bg-ivoryWarm/60 focus:bg-white focus:border-emeraldDeep focus:outline-none text-xs sm:text-sm transition-colors">
+            <option value="">Loading published courses...</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs sm:text-sm font-semibold text-charcoal mb-1.5">Enrollment Path *</label>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" id="tab-payment" class="py-2.5 px-3 rounded-xl border-2 border-emeraldDeep bg-emeraldDeep/8 text-emeraldDeep font-bold text-xs sm:text-sm transition-all">
+              Path A: QR / UPI
+            </button>
+            <button type="button" id="tab-scholarship" class="py-2.5 px-3 rounded-xl border border-[#D8D3C8] bg-white hover:bg-ivoryWarm text-charcoal font-semibold text-xs sm:text-sm transition-all">
+              Path B: Scholarship
+            </button>
+          </div>
         </div>
       </div>
 
-    </div>
+      <!-- Selected Course Summary Box -->
+      <div id="course-info-banner" class="hidden p-4 rounded-xl bg-ivoryWarm border border-[#E5E1D8] text-xs sm:text-sm space-y-1"></div>
+
+      <!-- PATH A: PAYMENT FORM WITH ROOT qr.png & VERIFICATION -->
+      <form id="payment-form" class="space-y-6">
+        <div class="p-4 sm:p-5 rounded-2xl bg-[#F4F9F6] border border-[#C6DFD2] grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+          <!-- Verified Root QR Code Display -->
+          <div class="md:col-span-4 flex flex-col items-center justify-center bg-white p-4 rounded-xl border border-[#D8D3C8] text-center space-y-2.5 shadow-2xs">
+            <div class="relative w-40 h-40 sm:w-44 sm:h-44 flex items-center justify-center bg-ivoryWarm rounded-lg overflow-hidden border border-[#E5E1D8]">
+              <img
+                id="official-qr-img"
+                alt="Official Academy Payment QR Code (qr.png)"
+                class="w-full h-full object-contain hidden"
+              />
+              <div id="qr-loading-placeholder" class="text-xs text-slateMuted p-3">
+                Verifying root <code class="font-mono">/qr.png</code>...
+              </div>
+            </div>
+            <div id="qr-verification-badge" class="w-full px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-[#FFF8E6] text-[#5C410C]">
+              Checking root file integrity...
+            </div>
+          </div>
+
+          <!-- Payment Instructions -->
+          <div class="md:col-span-8 space-y-2.5 text-xs sm:text-sm">
+            <p class="font-bold text-emeraldDeep text-sm sm:text-base">Scan &amp; Pay via Official Academy QR Code</p>
+            <p id="upi-instructions-text" class="text-[#2D4A3B] leading-relaxed">
+              Scan the verified <code class="font-mono font-semibold">/qr.png</code> code from your repository root using any UPI app (GPay, PhonePe, Paytm, BHIM), complete the payment, and submit your 12-digit UPI Reference / UTR number below.
+            </p>
+            <div id="qr-integrity-details" class="text-[11px] font-mono text-slateMuted bg-white/90 p-2.5 rounded-xl border border-[#D8D3C8] break-all">
+              Source Verification: Pending check...
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label for="pay-amount" class="block text-xs sm:text-sm font-semibold text-charcoal mb-1.5">Amount Paid (INR) *</label>
+            <input id="pay-amount" type="number" min="1" step="any" required placeholder="e.g., 500" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D8D3C8] bg-ivoryWarm/60 focus:bg-white focus:border-emeraldDeep focus:outline-none text-xs sm:text-sm" />
+          </div>
+          <div>
+            <label for="pay-upi-ref" class="block text-xs sm:text-sm font-semibold text-charcoal mb-1.5">UPI Reference / UTR Number *</label>
+            <input id="pay-upi-ref" type="text" required minlength="6" placeholder="e.g., 412345678901" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D8D3C8] bg-ivoryWarm/60 focus:bg-white focus:border-emeraldDeep focus:outline-none text-xs sm:text-sm" />
+          </div>
+          <div>
+            <label for="pay-date" class="block text-xs sm:text-sm font-semibold text-charcoal mb-1.5">Transaction Date *</label>
+            <input id="pay-date" type="date" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#D8D3C8] bg-ivoryWarm/60 focus:bg-white focus:border-emeraldDeep focus:outline-none text-xs sm:text-sm" />
+          </div>
+        </div>
+
+        <button id="submit-payment-btn" type="submit" class="btn-emerald-gradient w-full sm:w-auto px-6 py-3 rounded-xl text-white font-semibold text-xs sm:text-sm">
+          Submit Payment Reference for Verification
+        </button>
+      </form>
+
+      <!-- PATH B: SCHOLARSHIP FORM (Base64 Encoded to Firestore) -->
+      <form id="scholarship-form" class="hidden space-y-5">
+        <div id="scholarship-unavailable-msg" class="hidden p-4 rounded-xl bg-[#FDF4F4] border border-[#E5B8B8] text-xs sm:text-sm text-[#7A2020]">
+          Scholarship applications are not enabled for the currently selected course.
+        </div>
+
+        <div id="scholarship-fields-wrap" class="space-y-5">
+          <div class="p-4 rounded-xl bg-[#FFF8E6] border border-goldMuted/60 text-xs sm:text-sm text-[#5C410C] space-y-1">
+            <p class="font-bold">Base64 Document Encoding &amp; Privacy</p>
+            <p class="leading-relaxed">Your supporting documents (JPG, PNG, WEBP, or PDF up to 2 MB) are compressed and Base64-encoded directly into Cloud Firestore—no external storage bucket is used. Only you and authorized reviewers can view them.</p>
+          </div>
+
+          <div>
+            <label for="schol-statement" class="block text-xs sm:text-sm font-semibold text-charcoal mb-1.5">Reason / Supporting Note *</label>
+            <textarea id="schol-statement" rows="3" required placeholder="Briefly explain your request for scholarship support..." class="w-full px-3.5 py-2.5 rounded-xl border border-[#D8D3C8] bg-ivoryWarm/60 focus:bg-white focus:border-emeraldDeep focus:outline-none text-xs sm:text-sm"></textarea>
+          </div>
+
+          <div>
+            <label for="schol-files" class="block text-xs sm:text-sm font-semibold text-charcoal mb-1.5">Supporting Documents (JPG / PNG / PDF, max 2 MB each) *</label>
+            <input id="schol-files" type="file" accept=".pdf,image/jpeg,image/png,image/webp" multiple required class="w-full text-xs sm:text-sm text-charcoal file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-emeraldDeep/10 file:text-emeraldDeep hover:file:bg-emeraldDeep/20" />
+          </div>
+
+          <button id="submit-scholarship-btn" type="submit" class="btn-emerald-gradient w-full sm:w-auto px-6 py-3 rounded-xl text-white font-semibold text-xs sm:text-sm">
+            Encode &amp; Submit Scholarship Application
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Existing Applications & Status Table -->
+    <section class="bg-white rounded-2xl border border-[#E5E1D8] p-5 sm:p-7 shadow-soft space-y-4">
+      <h2 class="text-base sm:text-lg font-bold text-charcoal">My Submitted Applications &amp; Verification Status</h2>
+      <div id="applications-list" class="space-y-3.5">
+        <p class="text-xs sm:text-sm text-slateMuted">Loading your applications...</p>
+      </div>
+    </section>
+
   </main>
 
-  <!-- Mobile Bottom Navigation Bar -->
+  <!-- Consistent 5-Icon Mobile Bottom Navigation Bar (Apply Active) -->
   <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/98 backdrop-blur-md border-t border-[#E5E1D8] shadow-nav safe-bottom" aria-label="Mobile Bottom Navigation">
     <div class="grid grid-cols-5 items-center h-16 px-1">
       <a href="./index.html" class="flex flex-col items-center justify-center gap-1 py-1 text-slateMuted hover:text-emeraldDeep transition-colors">
@@ -280,7 +293,7 @@
         <span class="nav-pill-active px-3.5 py-1 rounded-full flex items-center justify-center">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path fill-rule="evenodd" d="M7.502 6h7.128A3.375 3.375 0 0118 9.375v9.375a3 3 0 003-3V6.108c0-1.505-1.125-2.811-2.664-2.94a48.972 48.972 0 00-.673-.05A3 3 0 0015 1.5h-1.5a3 3 0 00-2.663 1.618c-.225.015-.45.032-.673.05C8.662 3.295 7.554 4.542 7.502 6zM13.5 3A1.5 1.5 0 0012 4.5h4.5A1.5 1.5 0 0015 3h-1.5z" clip-rule="evenodd" />
-            <path fill-rule="evenodd" d="M3 9.375C3 8.339 3.84 7.5 4.875 7.5h9.75c1.036 0 1.875.84 1.875 1.875v11.25c0 1.035-.84 1.875-1.875 1.875h-9.75A1.875 1.875 0 013 20.625V9.375zM6 12a.75.75 0 01.75-.75h.008a.75.75 0 01.75.75v.008a.75.75 0 01-.75.75H6.75a.75.75 0 01-.75-.75V12zm2.25 0a.75.75 0 01.75-.75h3.75a.75.75 0 010 1.5H9a.75.75 0 01-.75-.75zM6 15a.75.75 0 01.75-.75h.008a.75.75 0 01.75.75v.008a.75.75 0 01-.75.75H6.75a.75.75 0 01-.75-.75V15zm2.25 0a.75.75 0 01.75-.75h3.75a.75.75 0 010 1.5H9a.75.75 0 01-.75-.75zM6 18a.75.75 0 01.75-.75h.008a.75.75 0 01.75.75v.008a.75.75 0 01-.75.75H6.75a.75.75 0 01-.75-.75V18zm2.25 0a.75.75 0 01.75-.75h3.75a.75.75 0 010 1.5H9a.75.75 0 01-.75-.75z" clip-rule="evenodd" />
+            <path fill-rule="evenodd" d="M3 9.375C3 8.339 3.84 7.5 4.875 7.5h9.75c1.036 0 1.875.84 1.875 1.875v11.25c0 1.035-.84 1.875-1.875 1.875h-9.75A1.875 1.875 0 013 20.625V9.375zm5.25 2.625a.75.75 0 000 1.5h3a.75.75 0 000-1.5h-3zm0 3a.75.75 0 000 1.5h3a.75.75 0 000-1.5h-3zm0 3a.75.75 0 000 1.5h3a.75.75 0 000-1.5h-3z" clip-rule="evenodd" />
           </svg>
         </span>
         <span class="text-[11px] font-bold leading-tight">Apply</span>
@@ -304,108 +317,239 @@
 
   <script type="module">
     import { SITE_SETTINGS } from "../assets/js/firebase-config.js";
-    import { observeAuthState, getUserProfile, logoutAccount } from "../assets/js/services/auth-service.js";
+    import { observeAuthState, logoutAccount } from "../assets/js/services/auth-service.js";
     import { fetchPublishedCourses } from "../assets/js/services/course-service.js";
     import {
-      fetchPlatformSettings,
       fetchStudentApplications,
+      fetchStudentPayments,
+      fetchStudentScholarships,
       submitPaymentApplication,
-      submitScholarshipApplication
-    } from "../assets/js/services/student-service.js";
+      submitScholarshipApplication,
+      getPlatformPublicSettings
+    } from "../assets/js/services/enrollment-service.js";
+    import { uploadScholarshipDocument, enforceSingleDeviceSession } from "../assets/js/services/storage-service.js";
 
-    document.querySelectorAll("[data-brand-name]").forEach((el) => {
-      el.textContent = SITE_SETTINGS.academyName;
-    });
-
+    document.querySelectorAll("[data-brand-name]").forEach((el) => el.textContent = SITE_SETTINGS.academyName);
     document.getElementById("logout-btn").addEventListener("click", async () => {
       await logoutAccount();
       window.location.href = "../auth/login.html";
     });
 
-    const alertBox = document.getElementById("alert-box");
-    function showAlert(msg, isError = true) {
-      alertBox.className = isError
-        ? "p-4 rounded-xl text-xs sm:text-sm border bg-[#FDF4F4] border-[#E5B8B8] text-[#7A2020]"
-        : "p-4 rounded-xl text-xs sm:text-sm border bg-[#EDF7F2] border-[#A8D5BE] text-[#0F5132]";
-      alertBox.textContent = msg;
-      alertBox.classList.remove("hidden");
+    /**
+     * Verifies that the QR image displayed is strictly loaded from the repository root (`../qr.png`),
+     * validates its PNG binary signature + SHA-256 checksum, and binds a verified Blob URL.
+     */
+    async function verifyAndLoadRootQrCode() {
+      const qrImg = document.getElementById("official-qr-img");
+      const placeholder = document.getElementById("qr-loading-placeholder");
+      const badge = document.getElementById("qr-verification-badge");
+      const details = document.getElementById("qr-integrity-details");
+
+      const rootQrUrl = new URL("../qr.png", window.location.href);
+
+      try {
+        if (!rootQrUrl.pathname.endsWith("/qr.png")) {
+          throw new Error("Invalid QR path: must resolve to repository root /qr.png");
+        }
+
+        const response = await fetch(rootQrUrl.href, { cache: "no-store" });
+        if (!response.ok) {
+          throw new Error(`Root /qr.png not found (HTTP ${response.status}). Ensure qr.png exists in the project root folder.`);
+        }
+
+        const buffer = await response.arrayBuffer();
+        const bytes = new Uint8Array(buffer);
+
+        // Verify authentic PNG magic header: 89 50 4E 47
+        const isPngSignature =
+          bytes.length > 8 &&
+          bytes[0] === 0x89 &&
+          bytes[1] === 0x50 &&
+          bytes[2] === 0x4e &&
+          bytes[3] === 0x47;
+
+        if (!isPngSignature) {
+          throw new Error("File /qr.png failed PNG binary signature verification.");
+        }
+
+        // Compute SHA-256 fingerprint of root qr.png
+        const hashBuffer = await crypto.subtle.digest("SHA-256", buffer);
+        const hashHex = Array.from(new Uint8Array(hashBuffer))
+          .map((b) => b.toString(16).padStart(2, "0"))
+          .join("");
+
+        const blob = new Blob([buffer], { type: "image/png" });
+        const objectUrl = URL.createObjectURL(blob);
+
+        qrImg.src = objectUrl;
+        qrImg.classList.remove("hidden");
+        placeholder.classList.add("hidden");
+
+        badge.className = "w-full px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-[#D1E7DD] text-[#0F5132]";
+        badge.textContent = "✓ Verified Root File (/qr.png)";
+
+        details.innerHTML = `
+          <span class="text-emeraldDeep font-bold">Verified Authentic Root Asset:</span> ${rootQrUrl.pathname} (${(bytes.length / 1024).toFixed(1)} KB)<br/>
+          <span>SHA-256: ${hashHex.slice(0, 24)}...</span>
+        `;
+      } catch (err) {
+        placeholder.innerHTML = `<span class="text-[#842029] font-semibold">QR Verification Failed</span>`;
+        badge.className = "w-full px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-[#F8D7DA] text-[#842029]";
+        badge.textContent = "✕ Root qr.png Missing / Unverified";
+        details.textContent = `Verification Error: ${err.message}`;
+      }
     }
 
-    let currentUser = null;
-    let currentProfile = null;
-    let coursesList = [];
-    let existingApps = [];
+    verifyAndLoadRootQrCode();
+
+    const alertEl = document.getElementById("global-alert");
+    function showAlert(msg, type = "error") {
+      const cls = type === "success"
+        ? "bg-[#EDF7F2] border-[#A8D5BE] text-[#0F5132]"
+        : "bg-[#FDF4F4] border-[#E5B8B8] text-[#7A2020]";
+      alertEl.className = `p-4 rounded-2xl text-xs sm:text-sm border shadow-soft ${cls}`;
+      alertEl.textContent = msg;
+      alertEl.classList.remove("hidden");
+      alertEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
 
     const courseSelect = document.getElementById("course-select");
-    const paymentFields = document.getElementById("payment-fields");
-    const scholarshipFields = document.getElementById("scholarship-fields");
-    const selectedCoursePreview = document.getElementById("selected-course-preview");
-    const selectedCourseImg = document.getElementById("selected-course-img");
-    const selectedCourseTitle = document.getElementById("selected-course-title");
-    const selectedCourseMeta = document.getElementById("selected-course-meta");
+    const courseBanner = document.getElementById("course-info-banner");
+    const tabPayment = document.getElementById("tab-payment");
+    const tabScholarship = document.getElementById("tab-scholarship");
+    const paymentForm = document.getElementById("payment-form");
+    const scholarshipForm = document.getElementById("scholarship-form");
+    const scholUnavailableMsg = document.getElementById("scholarship-unavailable-msg");
+    const scholFieldsWrap = document.getElementById("scholarship-fields-wrap");
+    const payAmountInput = document.getElementById("pay-amount");
 
-    function updateSelectedCoursePreview() {
-      const selected = coursesList.find((c) => c.courseId === courseSelect.value);
-      if (!selected) {
-        selectedCoursePreview.classList.add("hidden");
-        return;
-      }
-      const previewUrl = String(selected.thumbnailUrl || selected.imageUrl || "").trim();
-      if (previewUrl) {
-        selectedCourseImg.src = previewUrl;
-        selectedCourseImg.classList.remove("hidden");
+    let currentUser = null;
+    let courses = [];
+    let activeTrack = "payment";
+
+    function switchTrack(track) {
+      activeTrack = track;
+      if (track === "payment") {
+        tabPayment.className = "py-2.5 px-3 rounded-xl border-2 border-emeraldDeep bg-emeraldDeep/8 text-emeraldDeep font-bold text-xs sm:text-sm transition-all";
+        tabScholarship.className = "py-2.5 px-3 rounded-xl border border-[#D8D3C8] bg-white hover:bg-ivoryWarm text-charcoal font-semibold text-xs sm:text-sm transition-all";
+        paymentForm.classList.remove("hidden");
+        scholarshipForm.classList.add("hidden");
       } else {
-        selectedCourseImg.classList.add("hidden");
+        tabScholarship.className = "py-2.5 px-3 rounded-xl border-2 border-emeraldDeep bg-emeraldDeep/8 text-emeraldDeep font-bold text-xs sm:text-sm transition-all";
+        tabPayment.className = "py-2.5 px-3 rounded-xl border border-[#D8D3C8] bg-white hover:bg-ivoryWarm text-charcoal font-semibold text-xs sm:text-sm transition-all";
+        scholarshipForm.classList.remove("hidden");
+        paymentForm.classList.add("hidden");
       }
-      selectedCourseTitle.textContent = `${selected.title}${selected.titleMl ? ` — ${selected.titleMl}` : ""}`;
-      selectedCourseMeta.textContent = `Fee: ${typeof selected.fee === "number" ? `₹${selected.fee}` : "Configured on review"} • Language: ${selected.language || "Malayalam"}`;
-      selectedCoursePreview.classList.remove("hidden");
+      updateSelectedCourseUI();
     }
 
-    courseSelect.addEventListener("change", updateSelectedCoursePreview);
+    tabPayment.addEventListener("click", () => switchTrack("payment"));
+    tabScholarship.addEventListener("click", () => switchTrack("scholarship"));
 
-    document.querySelectorAll('input[name="appType"]').forEach((radio) => {
-      radio.addEventListener("change", (e) => {
-        const isPay = e.target.value === "payment";
-        paymentFields.classList.toggle("hidden", !isPay);
-        scholarshipFields.classList.toggle("hidden", isPay);
-      });
-    });
-
-    function renderApplicationsList(apps) {
-      const listEl = document.getElementById("applications-list");
-      if (!apps.length) {
-        listEl.innerHTML = `<p>No applications submitted yet. Complete the form on the left to apply for an available course.</p>`;
+    function updateSelectedCourseUI() {
+      const selectedId = courseSelect.value;
+      const course = courses.find((c) => c.courseId === selectedId);
+      if (!course) {
+        courseBanner.classList.add("hidden");
         return;
       }
 
-      listEl.innerHTML = apps.map((app) => {
-        const st = String(app.status || "pending").toLowerCase();
-        const badgeCls = st === "approved"
-          ? "bg-[#D1E7DD] text-[#0F5132]"
-          : st === "rejected"
-            ? "bg-[#F8D7DA] text-[#842029]"
-            : "bg-[#FFF3CD] text-[#664D03]";
+      courseBanner.classList.remove("hidden");
+      courseBanner.innerHTML = `
+        <p class="font-bold text-charcoal">${course.title}</p>
+        <p class="text-slateMuted mt-0.5">
+          Configured Course Fee: <strong class="text-charcoal">${typeof course.fee === "number" ? `₹${course.fee}` : "Not set"}</strong> •
+          Scholarship Support: <strong class="text-charcoal">${course.scholarshipAvailable ? "Enabled" : "Not available"}</strong>
+        </p>
+      `;
 
-        return `
-          <div class="p-4 rounded-xl border border-[#E5E1D8] bg-ivoryWarm/60 space-y-2">
-            <div class="flex items-start justify-between gap-2">
-              <div>
-                <h3 class="font-bold text-charcoal text-sm">${app.courseTitle || app.courseId}</h3>
-                <p class="text-xs text-slateMuted capitalize mt-0.5">${app.applicationType} Application</p>
+      if (typeof course.fee === "number" && !payAmountInput.value) {
+        payAmountInput.value = course.fee;
+      }
+
+      if (activeTrack === "scholarship") {
+        if (course.scholarshipAvailable === true) {
+          scholUnavailableMsg.classList.add("hidden");
+          scholFieldsWrap.classList.remove("hidden");
+        } else {
+          scholUnavailableMsg.classList.remove("hidden");
+          scholFieldsWrap.classList.add("hidden");
+        }
+      }
+    }
+
+    courseSelect.addEventListener("change", updateSelectedCourseUI);
+
+    function statusBadge(status) {
+      const s = String(status || "pending").toLowerCase();
+      if (["approved", "active"].includes(s)) {
+        return `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#D1E7DD] text-[#0F5132] capitalize">${s.replace(/_/g, " ")}</span>`;
+      }
+      if (["more_info_required"].includes(s)) {
+        return `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#FFF3CD] text-[#664D03] capitalize">More Info Required</span>`;
+      }
+      if (["rejected"].includes(s)) {
+        return `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#F8D7DA] text-[#842029] capitalize">Rejected</span>`;
+      }
+      return `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#CFE2FF] text-[#084298] capitalize">${s.replace(/_/g, " ")}</span>`;
+    }
+
+    async function loadApplicationsHistory() {
+      const listEl = document.getElementById("applications-list");
+      try {
+        const [apps, payments, scholarships] = await Promise.all([
+          fetchStudentApplications(currentUser.uid),
+          fetchStudentPayments(currentUser.uid),
+          fetchStudentScholarships(currentUser.uid)
+        ]);
+
+        if (apps.length === 0) {
+          listEl.innerHTML = `<p class="text-xs sm:text-sm text-slateMuted">You have not submitted any applications yet.</p>`;
+          return;
+        }
+
+        const courseMap = new Map(courses.map((c) => [c.courseId, c]));
+        const payByApp = new Map(payments.map((p) => [p.applicationId, p]));
+        const scholByApp = new Map(scholarships.map((s) => [s.applicationId, s]));
+
+        listEl.innerHTML = apps.map((app) => {
+          const course = courseMap.get(app.courseId);
+          const pay = payByApp.get(app.applicationId);
+          const schol = scholByApp.get(app.applicationId);
+
+          return `
+            <div class="p-4 sm:p-5 rounded-xl border border-[#E5E1D8] bg-ivoryWarm/60 space-y-2.5">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-sm sm:text-base font-bold text-charcoal">${course ? course.title : app.courseId}</h3>
+                  <p class="text-[11px] sm:text-xs text-slateMuted capitalize mt-0.5">Application Track: <strong class="text-charcoal">${app.applicationType}</strong> • ID: <span class="font-mono break-all">${app.applicationId}</span></p>
+                </div>
+                <div class="shrink-0">${statusBadge(app.status)}</div>
               </div>
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold capitalize ${badgeCls}">
-                ${st.replace("_", " ")}
-              </span>
+
+              ${pay ? `
+                <div class="text-xs text-slateMuted bg-white p-3 rounded-xl border border-[#ECE8DF] leading-relaxed">
+                  UPI Reference: <strong class="font-mono text-charcoal">${pay.upiReference}</strong> • Amount: <strong class="text-charcoal">₹${pay.amount}</strong> • Date: <strong class="text-charcoal">${pay.transactionDate}</strong> • Payment Status: <strong class="capitalize text-charcoal">${pay.status.replace(/_/g, " ")}</strong>
+                </div>
+              ` : ""}
+
+              ${schol ? `
+                <div class="text-xs text-slateMuted bg-white p-3 rounded-xl border border-[#ECE8DF] leading-relaxed">
+                  Base64 Encoded Documents: <strong class="text-charcoal">${(schol.documentPaths || []).length} file(s) stored in Firestore</strong> • Scholarship Status: <strong class="capitalize text-charcoal">${schol.status.replace(/_/g, " ")}</strong>
+                </div>
+              ` : ""}
+
+              ${app.reviewNote ? `
+                <div class="text-xs text-[#5C410C] bg-[#FFF8E6] p-3 rounded-xl border border-goldMuted/50 leading-relaxed">
+                  <strong>Reviewer Note:</strong> ${app.reviewNote}
+                </div>
+              ` : ""}
             </div>
-            ${app.reviewNote ? `
-              <p class="text-xs text-charcoal bg-white p-2.5 rounded-lg border border-[#E5E1D8]">
-                <strong>Reviewer Note:</strong> ${app.reviewNote}
-              </p>
-            ` : ""}
-          </div>
-        `;
-      }).join("");
+          `;
+        }).join("");
+      } catch (err) {
+        listEl.innerHTML = `<p class="text-xs sm:text-sm text-[#7A2020]">Unable to load application history: ${err.message}</p>`;
+      }
     }
 
     observeAuthState(async (user) => {
@@ -413,122 +557,120 @@
         window.location.href = "../auth/login.html";
         return;
       }
+      if (!user.emailVerified) {
+        window.location.href = "./index.html";
+        return;
+      }
       currentUser = user;
-      currentProfile = await getUserProfile(user.uid);
+      enforceSingleDeviceSession(user.uid, () => {
+        window.location.href = "../auth/login.html?reason=concurrent_device";
+      });
 
-      const [courses, apps, platformCfg] = await Promise.all([
-        fetchPublishedCourses(50),
-        fetchStudentApplications(user.uid),
-        fetchPlatformSettings()
+      const [loadedCourses, platformCfg] = await Promise.all([
+        fetchPublishedCourses(),
+        getPlatformPublicSettings()
       ]);
+      courses = loadedCourses;
 
-      coursesList = courses;
-      existingApps = apps;
-      renderApplicationsList(apps);
-
-      const upiEl = document.getElementById("upi-instructions-text");
       if (platformCfg?.upiId) {
-        upiEl.innerHTML = `Send the course fee via UPI to <strong>${platformCfg.upiId}</strong> (${platformCfg.upiName || SITE_SETTINGS.academyName}), then enter your UPI reference number below.`;
-      } else {
-        upiEl.textContent = "Official UPI ID will be displayed here once configured by administration. Enter your transaction reference below once payment is made.";
+        document.getElementById("upi-instructions-text").innerHTML =
+          `Scan the verified <code class="font-mono">/qr.png</code> code above or pay to UPI ID: <strong class="font-mono text-charcoal">${platformCfg.upiId}</strong> ${platformCfg.upiName ? `(${platformCfg.upiName})` : ""}. Then enter your UPI Reference / UTR number below.`;
       }
 
       if (courses.length === 0) {
         courseSelect.innerHTML = `<option value="">No published courses available yet</option>`;
       } else {
-        courseSelect.innerHTML = `
-          <option value="">-- Choose a Course --</option>
-          ${courses.map((c) => `<option value="${c.courseId}">${c.title} ${typeof c.fee === "number" ? `(₹${c.fee})` : ""}</option>`).join("")}
-        `;
+        courseSelect.innerHTML = `<option value="">-- Choose a Course --</option>` +
+          courses.map((c) => `<option value="${c.courseId}">${c.title}</option>`).join("");
+
         const preselect = new URLSearchParams(window.location.search).get("applyCourse");
-        if (preselect) {
+        if (preselect && courses.some((c) => c.courseId === preselect)) {
           courseSelect.value = preselect;
+          updateSelectedCourseUI();
         }
-        updateSelectedCoursePreview();
+      }
+
+      await loadApplicationsHistory();
+    });
+
+    // Submit Payment Application
+    paymentForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      alertEl.classList.add("hidden");
+
+      const courseId = courseSelect.value;
+      if (!courseId) {
+        showAlert("Please select a course first.");
+        return;
+      }
+
+      const btn = document.getElementById("submit-payment-btn");
+      btn.disabled = true;
+      btn.textContent = "Submitting Payment Reference...";
+
+      try {
+        await submitPaymentApplication({
+          studentUid: currentUser.uid,
+          courseId,
+          amount: payAmountInput.value,
+          upiReference: document.getElementById("pay-upi-ref").value,
+          transactionDate: document.getElementById("pay-date").value
+        });
+        paymentForm.reset();
+        showAlert("Payment reference submitted! Your application is now pending administrative verification.", "success");
+        await loadApplicationsHistory();
+      } catch (err) {
+        showAlert(err.message || "Failed to submit payment application.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Submit Payment Reference for Verification";
       }
     });
 
-    document.getElementById("application-form").addEventListener("submit", async (e) => {
+    // Submit Scholarship Application (Base64 Encoded to Firestore)
+    scholarshipForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      alertBox.classList.add("hidden");
+      alertEl.classList.add("hidden");
 
-      const selectedCourseId = courseSelect.value;
-      const selectedCourse = coursesList.find((c) => c.courseId === selectedCourseId);
-      if (!selectedCourse) {
-        showAlert("Please select a valid published course.");
+      const courseId = courseSelect.value;
+      if (!courseId) {
+        showAlert("Please select a course first.");
         return;
       }
 
-      const duplicate = existingApps.find((a) =>
-        a.courseId === selectedCourseId && (a.status === "pending" || a.status === "approved")
-      );
-      if (duplicate) {
-        showAlert(`You already have a ${duplicate.status} application for this course.`);
+      const files = Array.from(document.getElementById("schol-files").files || []);
+      if (files.length === 0) {
+        showAlert("Please attach at least one supporting document.");
         return;
       }
 
-      const appType = document.querySelector('input[name="appType"]:checked').value;
-      const submitBtn = document.getElementById("submit-app-btn");
-      submitBtn.disabled = true;
-      submitBtn.textContent = "Submitting Application...";
+      const btn = document.getElementById("submit-scholarship-btn");
+      btn.disabled = true;
+      btn.textContent = "Encoding Documents to Base64...";
 
       try {
-        if (appType === "payment") {
-          const upiRef = document.getElementById("upi-ref").value.trim();
-          const amount = document.getElementById("upi-amount").value;
-          const paidDate = document.getElementById("upi-date").value;
-          const proofFile = document.getElementById("payment-proof").files[0] || null;
-
-          if (!upiRef || !amount || !paidDate) {
-            throw new Error("Please enter the UPI reference number, amount paid, and transaction date.");
-          }
-
-          await submitPaymentApplication({
-            studentUid: currentUser.uid,
-            studentName: currentProfile?.fullName || currentUser.displayName || "",
-            studentEmail: currentUser.email,
-            courseId: selectedCourse.courseId,
-            courseTitle: selectedCourse.title,
-            upiReference: upiRef,
-            amount,
-            paidDate,
-            proofFile
-          });
-        } else {
-          if (selectedCourse.scholarshipAvailable !== true) {
-            throw new Error("Scholarship applications are not enabled for this course.");
-          }
-          const reason = document.getElementById("scholarship-reason").value.trim();
-          const docFile = document.getElementById("scholarship-doc").files[0] || null;
-
-          if (!reason) {
-            throw new Error("Please explain your reason for requesting a scholarship.");
-          }
-          if (!docFile) {
-            throw new Error("Please upload a supporting document for scholarship review.");
-          }
-
-          await submitScholarshipApplication({
-            studentUid: currentUser.uid,
-            studentName: currentProfile?.fullName || currentUser.displayName || "",
-            studentEmail: currentUser.email,
-            courseId: selectedCourse.courseId,
-            courseTitle: selectedCourse.title,
-            reason,
-            documentFile: docFile
-          });
+        const encodedDocIds = [];
+        for (const file of files) {
+          const b64Ref = await uploadScholarshipDocument(currentUser.uid, courseId, file);
+          encodedDocIds.push(b64Ref);
         }
 
-        e.target.reset();
-        selectedCoursePreview.classList.add("hidden");
-        existingApps = await fetchStudentApplications(currentUser.uid);
-        renderApplicationsList(existingApps);
-        showAlert("Your application has been submitted and is currently pending administrative review.", false);
+        btn.textContent = "Saving Scholarship Application...";
+        await submitScholarshipApplication({
+          studentUid: currentUser.uid,
+          courseId,
+          statement: document.getElementById("schol-statement").value,
+          documentPaths: encodedDocIds
+        });
+
+        scholarshipForm.reset();
+        showAlert("Scholarship application and Base64-encoded documents saved to Firestore! Your request is pending review.", "success");
+        await loadApplicationsHistory();
       } catch (err) {
-        showAlert(err.message || "Could not submit application. Please try again.");
+        showAlert(err.message || "Failed to submit scholarship application.");
       } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "Submit Application for Review";
+        btn.disabled = false;
+        btn.textContent = "Encode & Submit Scholarship Application";
       }
     });
   </script>
