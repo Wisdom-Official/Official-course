@@ -4,7 +4,7 @@
   <!-- FILE PATH: admin/content.html -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Course, Lesson, 5-Set Quiz &amp; Final Exam Builder — Admin Portal</title>
+  <title>Course, Lesson, ImgBB Photo &amp; Study Material Builder — Admin Portal</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23145A40'/%3E%3Crect x='18' y='18' width='28' height='28' fill='none' stroke='%23D6A641' stroke-width='3'/%3E%3Crect x='18' y='18' width='28' height='28' transform='rotate(45 32 32)' fill='none' stroke='%23D6A641' stroke-width='3'/%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -43,10 +43,10 @@
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
     <div id="content-alert" class="hidden p-4 rounded-xl text-sm border"></div>
 
-    <!-- Top Row: Course, Module, Lesson Creation -->
+    <!-- Top Row: 1. Create Course | 2. Add Module | 3. Add Lesson -->
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
 
-      <!-- 1. Create Course -->
+      <!-- 1. Create Course (with ImgBB Intro / Preview Photo Direct URL) -->
       <form id="create-course-form" class="bg-white rounded-2xl border border-[#E4E2DA] p-6 space-y-4">
         <h2 class="text-lg font-bold border-b border-[#ECEAE3] pb-2">1. Create Course</h2>
 
@@ -65,10 +65,16 @@
           <textarea id="crs-desc" rows="3" required class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm"></textarea>
         </div>
 
+        <div>
+          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Course Intro / Preview Photo URL (ImgBB Direct Link)</label>
+          <input id="crs-thumb" type="url" placeholder="https://i.ibb.co/..." class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm" />
+          <p class="text-[11px] text-[#5A605D] mt-1">Displays automatically on Home, Catalogue, Course Detail, and Student Dashboard cards.</p>
+        </div>
+
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Fee (INR)</label>
-            <input id="crs-fee" type="number" min="0" placeholder="500" class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm" />
+            <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Course Fee (INR)</label>
+            <input id="crs-fee" type="number" min="0" placeholder="e.g., 500" class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm" />
           </div>
           <div>
             <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Language</label>
@@ -79,14 +85,14 @@
           </div>
         </div>
 
-        <div class="space-y-2 text-xs">
-          <label class="flex items-center gap-2">
-            <input id="crs-schol" type="checkbox" checked class="rounded text-emeraldDeep" />
-            <span>Enable Scholarship Applications for this course</span>
+        <div class="space-y-2 pt-1">
+          <label class="flex items-center gap-2 text-xs font-semibold cursor-pointer">
+            <input id="crs-schol" type="checkbox" class="rounded text-emeraldDeep" />
+            <span>Enable Scholarship Applications</span>
           </label>
-          <label class="flex items-center gap-2">
+          <label class="flex items-center gap-2 text-xs font-semibold cursor-pointer">
             <input id="crs-pub" type="checkbox" checked class="rounded text-emeraldDeep" />
-            <span>Publish immediately to public catalogue</span>
+            <span>Publish Course Immediately</span>
           </label>
         </div>
 
@@ -95,13 +101,15 @@
         </button>
       </form>
 
-      <!-- 2. Create Module -->
+      <!-- 2. Add Module -->
       <form id="create-module-form" class="bg-white rounded-2xl border border-[#E4E2DA] p-6 space-y-4">
         <h2 class="text-lg font-bold border-b border-[#ECEAE3] pb-2">2. Add Module to Course</h2>
 
         <div>
           <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Select Course *</label>
-          <select id="mod-course" required class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm"></select>
+          <select id="mod-course" required class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm">
+            <option value="">Loading courses...</option>
+          </select>
         </div>
 
         <div>
@@ -119,17 +127,19 @@
         </button>
       </form>
 
-      <!-- 3. Create Lesson -->
+      <!-- 3. Add Lesson (with Google Drive PDF Study Material Share Link) -->
       <form id="create-lesson-form" class="bg-white rounded-2xl border border-[#E4E2DA] p-6 space-y-4">
-        <h2 class="text-lg font-bold border-b border-[#ECEAE3] pb-2">3. Add Lesson (Video &amp; Base64 Material)</h2>
+        <h2 class="text-lg font-bold border-b border-[#ECEAE3] pb-2">3. Add Lesson &amp; Study Material</h2>
 
         <div>
-          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Course *</label>
-          <select id="les-course" required class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm"></select>
+          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Select Course *</label>
+          <select id="les-course" required class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm">
+            <option value="">Loading courses...</option>
+          </select>
         </div>
 
         <div>
-          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Module *</label>
+          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Select Module *</label>
           <select id="les-module" required class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm">
             <option value="">Select a course first</option>
           </select>
@@ -164,7 +174,13 @@
         </div>
 
         <div>
-          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Base64 Study Material (Image / Small PDF, Optional)</label>
+          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Study Material PDF Link (Google Drive Share URL)</label>
+          <input id="les-drive-pdf" type="url" placeholder="https://drive.google.com/file/d/..." class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm" />
+          <p class="text-[11px] text-[#5A605D] mt-1">Paste your Google Drive PDF share link. Students get an automatic direct download button on their device.</p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Or Upload Small Base64 File (Optional)</label>
           <input id="les-pdf" type="file" accept=".pdf,image/jpeg,image/png,image/webp" class="w-full text-xs" />
         </div>
 
@@ -243,9 +259,9 @@
       </div>
     </section>
 
-    <!-- Existing Courses List -->
+    <!-- Existing Courses List with Edit Photo URL -->
     <section class="bg-white rounded-2xl border border-[#E4E2DA] p-6 space-y-4">
-      <h2 class="text-lg font-bold">Configured Courses</h2>
+      <h2 class="text-lg font-bold">Configured Courses &amp; Preview Photos</h2>
       <div id="courses-table" class="divide-y divide-[#ECEAE3] text-sm"></div>
     </section>
   </main>
@@ -265,6 +281,7 @@
       saveLessonQuizSetsAdmin,
       saveCourseFinalExamSetsAdmin
     } from "../assets/js/services/admin-service.js";
+    import { convertGoogleDriveToDirectDownload } from "../assets/js/services/storage-service.js";
 
     let adminUser = null;
     let allCourses = [];
@@ -529,25 +546,57 @@
       if (courses.length === 0) {
         tableEl.innerHTML = `<p class="py-4 text-[#5A605D]">No courses created yet.</p>`;
       } else {
-        tableEl.innerHTML = courses.map((c) => `
-          <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <p class="font-bold text-charcoal">${c.title} ${c.titleMl ? `(${c.titleMl})` : ""}</p>
-              <p class="text-xs text-[#5A605D]">
-                Fee: ${typeof c.fee === "number" ? `₹${c.fee}` : "Not set"} •
-                Final Exam Sets: <strong>${(c.finalExamSets || []).filter((s) => s.questions?.length > 0).length}/5</strong> (80% Pass)
-              </p>
+        tableEl.innerHTML = courses.map((c) => {
+          const thumb = String(c.thumbnailUrl || "").trim();
+          return `
+          <div class="py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div class="flex items-center gap-3.5">
+              ${thumb
+                ? `<img src="${thumb}" alt="${c.title}" class="w-20 h-14 rounded-lg object-cover border border-[#E4E2DA] shrink-0" />`
+                : `<div class="w-20 h-14 rounded-lg bg-emeraldDeep/10 text-emeraldDeep flex items-center justify-center text-[10px] font-bold shrink-0">No Photo</div>`
+              }
+              <div>
+                <p class="font-bold text-charcoal">${c.title} ${c.titleMl ? `(${c.titleMl})` : ""}</p>
+                <p class="text-xs text-[#5A605D]">
+                  Fee: ${typeof c.fee === "number" ? `₹${c.fee}` : "Not set"} •
+                  Final Exam Sets: <strong>${(c.finalExamSets || []).filter((s) => s.questions?.length > 0).length}/5</strong> (80% Pass)
+                </p>
+              </div>
             </div>
-            <div class="flex items-center gap-2">
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${c.published ? "bg-[#D1E7DD] text-[#0F5132]" : "bg-[#FFF3CD] text-[#664D03]"}">
+
+            <div class="flex flex-wrap items-center gap-2">
+              <input
+                type="url"
+                id="thumb-edit-${c.courseId}"
+                value="${thumb}"
+                placeholder="https://i.ibb.co/..."
+                class="px-3 py-1.5 rounded-xl border border-[#D4D1C7] text-xs w-52"
+              />
+              <button type="button" data-save-thumb="${c.courseId}" class="px-3 py-1.5 rounded-xl bg-emeraldDeep text-white text-xs font-semibold hover:bg-forestGreen">
+                Update Photo
+              </button>
+              <span class="px-2.5 py-1 rounded-full text-xs font-semibold ${c.published ? "bg-[#D1E7DD] text-[#0F5132]" : "bg-[#FFF3CD] text-[#664D03]"}">
                 ${c.published ? "Published" : "Draft"}
               </span>
-              <button type="button" data-toggle-pub="${c.courseId}" data-cur="${c.published}" class="px-3 py-1 rounded-lg border border-[#D4D1C7] text-xs font-semibold hover:bg-ivoryWarm">
+              <button type="button" data-toggle-pub="${c.courseId}" data-cur="${c.published}" class="px-3 py-1.5 rounded-xl border border-[#D4D1C7] text-xs font-semibold hover:bg-ivoryWarm">
                 ${c.published ? "Unpublish" : "Publish"}
               </button>
             </div>
           </div>
-        `).join("");
+        `;
+        }).join("");
+
+        tableEl.querySelectorAll("[data-save-thumb]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const id = btn.getAttribute("data-save-thumb");
+            const course = courses.find((x) => x.courseId === id);
+            if (!course) return;
+            const newThumb = document.getElementById(`thumb-edit-${id}`)?.value || "";
+            await createOrUpdateCourse(adminUser.uid, { ...course, thumbnailUrl: newThumb }, id);
+            notify("Course ImgBB preview photo updated across all course pages!");
+            await refreshCoursesAndModules();
+          });
+        });
 
         tableEl.querySelectorAll("[data-toggle-pub]").forEach((btn) => {
           btn.addEventListener("click", async () => {
@@ -574,13 +623,14 @@
           title: document.getElementById("crs-title").value,
           titleMl: document.getElementById("crs-title-ml").value,
           description: document.getElementById("crs-desc").value,
+          thumbnailUrl: document.getElementById("crs-thumb").value,
           fee: document.getElementById("crs-fee").value,
           language: document.getElementById("crs-lang").value,
           scholarshipAvailable: document.getElementById("crs-schol").checked,
           published: document.getElementById("crs-pub").checked
         });
         e.target.reset();
-        notify("Course saved to Firestore!");
+        notify("Course and ImgBB preview photo saved to Firestore!");
         await refreshCoursesAndModules();
       } catch (err) {
         notify("Error saving course: " + err.message, false);
@@ -618,10 +668,14 @@
         const moduleId = document.getElementById("les-module").value;
         if (!courseId || !moduleId) throw new Error("Please select both a course and a module.");
 
-        let b64Path = "";
+        let materialPath = "";
+        const drivePdfUrl = document.getElementById("les-drive-pdf").value.trim();
         const pdfFile = document.getElementById("les-pdf").files?.[0];
-        if (pdfFile) {
-          b64Path = await uploadLessonPrivatePdf(adminUser.uid, courseId, pdfFile);
+
+        if (drivePdfUrl) {
+          materialPath = convertGoogleDriveToDirectDownload(drivePdfUrl);
+        } else if (pdfFile) {
+          materialPath = await uploadLessonPrivatePdf(adminUser.uid, courseId, pdfFile);
         }
 
         const provider = document.getElementById("les-provider").value;
@@ -635,13 +689,13 @@
           description: document.getElementById("les-desc").value,
           videoProvider: provider,
           videoAssetId: cleanVideoId,
-          privateMaterialPath: b64Path,
+          privateMaterialPath: materialPath,
           order: document.getElementById("les-order").value,
           published: true
         });
 
         e.target.reset();
-        notify("Lesson published successfully!");
+        notify("Lesson and Study Material published successfully!");
         await refreshCoursesAndModules();
       } catch (err) {
         notify("Error publishing lesson: " + err.message, false);
