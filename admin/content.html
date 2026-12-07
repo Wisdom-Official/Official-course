@@ -4,274 +4,358 @@
   <!-- FILE PATH: admin/content.html -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Course, Lesson, ImgBB Photo &amp; Study Material Builder — Admin Portal</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23145A40'/%3E%3Crect x='18' y='18' width='28' height='28' fill='none' stroke='%23D6A641' stroke-width='3'/%3E%3Crect x='18' y='18' width='28' height='28' transform='rotate(45 32 32)' fill='none' stroke='%23D6A641' stroke-width='3'/%3E%3C/svg%3E" />
+  <title>Courses, Lessons &amp; Assessments — Admin Portal</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230F4C36'/%3E%3Cstop offset='100%25' stop-color='%2308291D'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Crect x='18' y='18' width='28' height='28' fill='none' stroke='%23E2B14C' stroke-width='3'/%3E%3Crect x='18' y='18' width='28' height='28' transform='rotate(45 32 32)' fill='none' stroke='%23E2B14C' stroke-width='3'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            emeraldDeep: '#145A40',
-            forestGreen: '#1B5E20',
-            ivoryWarm: '#FAF9F6',
-            goldMuted: '#D6A641',
-            charcoal: '#292929',
+            emeraldDeep: '#0F4C36',
+            emeraldRich: '#146146',
+            emeraldDark: '#07271B',
+            forestGreen: '#195E3E',
+            ivoryWarm: '#FBF9F5',
+            ivorySoft: '#F4F1EA',
+            goldMuted: '#D6A33E',
+            goldBright: '#E8BD62',
+            charcoal: '#1C2421',
+            slateMuted: '#53605B',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 4px 20px -2px rgba(15, 76, 54, 0.06)',
           }
         }
       }
     };
   </script>
+  <style>
+    body { background-color: #FBF9F5; color: #1C2421; font-family: 'Inter', system-ui, sans-serif; }
+    h1, h2, h3 { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+  </style>
 </head>
-<body class="bg-ivoryWarm text-charcoal antialiased min-h-screen flex flex-col">
+<body class="antialiased min-h-screen flex flex-col overflow-x-hidden">
 
-  <header class="sticky top-0 z-40 bg-emeraldDeep text-white border-b border-forestGreen">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <span class="px-2.5 py-1 rounded bg-goldMuted text-charcoal text-xs font-bold uppercase">Admin</span>
-        <span class="font-bold text-sm sm:text-base">Courses, Lessons &amp; 5-Set Assessments</span>
-      </div>
-      <nav class="flex items-center gap-5 text-xs sm:text-sm">
-        <a href="./index.html" class="hover:text-goldMuted">Overview</a>
-        <a href="./reviews.html" class="hover:text-goldMuted">Reviews</a>
-        <a href="./content.html" class="font-bold text-goldMuted">Content</a>
-        <a href="./manage.html" class="hover:text-goldMuted">Manage</a>
-      </nav>
+  <!-- Top Header with Top-Right 3-Line Hamburger Button -->
+  <header class="sticky top-0 z-40 bg-gradient-to-r from-emeraldDark via-emeraldDeep to-emeraldRich text-white shadow-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="./index.html" class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-white/10 border border-goldMuted/40 flex items-center justify-center text-goldBright shrink-0 shadow-xs">
+          <svg class="w-5 h-5" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect x="7" y="7" width="18" height="18" stroke="currentColor" stroke-width="2" />
+            <rect x="7" y="7" width="18" height="18" transform="rotate(45 16 16)" stroke="currentColor" stroke-width="2" />
+          </svg>
+        </div>
+        <div class="leading-tight truncate">
+          <span class="font-display font-bold text-sm sm:text-base text-white block truncate tracking-tight">Courses &amp; Assessments</span>
+          <span class="text-[10px] font-bold text-goldBright uppercase tracking-widest block">Admin Portal</span>
+        </div>
+      </a>
+
+      <button id="drawer-open-btn" type="button" aria-label="Open Navigation Menu" class="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white transition-all active:scale-95 shrink-0">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+        </svg>
+      </button>
     </div>
   </header>
 
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-    <div id="content-alert" class="hidden p-4 rounded-xl text-sm border"></div>
+  <!-- Slide-Over Navigation Drawer & Outside-Click Backdrop -->
+  <div id="drawer-backdrop" class="fixed inset-0 z-50 bg-charcoal/60 backdrop-blur-xs opacity-0 pointer-events-none transition-opacity duration-300"></div>
+  <aside id="nav-drawer" aria-label="Admin Navigation Drawer" class="fixed top-0 right-0 bottom-0 z-50 w-72 sm:w-80 bg-white shadow-2xl border-l border-[#E5E1D8] transform translate-x-full transition-transform duration-300 ease-out flex flex-col">
+    <div class="h-16 px-5 bg-gradient-to-r from-emeraldDark to-emeraldDeep text-white flex items-center justify-between border-b border-white/10">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2 h-2 rounded-full bg-goldBright"></span>
+        <span class="font-display font-bold text-sm tracking-wide uppercase">Admin Navigation</span>
+      </div>
+      <button id="drawer-close-btn" type="button" aria-label="Close Navigation Menu" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
 
-    <!-- Top Row: 1. Create Course | 2. Add Module | 3. Add Lesson -->
+    <nav class="flex-1 p-4 space-y-1.5 overflow-y-auto">
+      <a href="./index.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-charcoal hover:bg-ivorySoft font-medium text-sm transition-colors">
+        <svg class="w-5 h-5 text-emeraldDeep shrink-0" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/>
+        </svg>
+        <span>Overview</span>
+      </a>
+
+      <a href="./reviews.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-charcoal hover:bg-ivorySoft font-medium text-sm transition-colors">
+        <svg class="w-5 h-5 text-emeraldDeep shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span>Reviews &amp; Verifications</span>
+      </a>
+
+      <a href="./content.html" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-emeraldDeep text-white font-semibold text-sm shadow-xs">
+        <svg class="w-5 h-5 text-goldBright shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+        </svg>
+        <span>Courses &amp; Assessments</span>
+      </a>
+
+      <a href="./manage.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-charcoal hover:bg-ivorySoft font-medium text-sm transition-colors">
+        <svg class="w-5 h-5 text-emeraldDeep shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75" />
+        </svg>
+        <span>Students &amp; Certificates</span>
+      </a>
+    </nav>
+
+    <div class="p-4 border-t border-[#E5E1D8] bg-ivoryWarm">
+      <button id="admin-logout-btn" type="button" class="w-full flex items-center justify-center gap-2.5 px-4 py-3 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 font-semibold text-sm transition-colors">
+        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" />
+        </svg>
+        <span>Sign Out</span>
+      </button>
+    </div>
+  </aside>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+    <div id="content-alert" class="hidden p-4 rounded-2xl text-xs sm:text-sm font-medium border shadow-xs"></div>
+
+    <!-- Top Builders Row: 1. Create Course | 2. Add Module | 3. Add Lesson -->
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
 
-      <!-- 1. Create Course (with ImgBB Intro / Preview Photo Direct URL & Live Preview) -->
-      <form id="create-course-form" class="bg-white rounded-2xl border border-[#E4E2DA] p-6 space-y-4">
-        <h2 class="text-lg font-bold border-b border-[#ECEAE3] pb-2">1. Create Course</h2>
-
-        <div>
-          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Course Title (English) *</label>
-          <input id="crs-title" type="text" required placeholder="e.g., Foundations of Fiqh" class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm" />
+      <!-- 1. Create Course -->
+      <form id="create-course-form" class="bg-white rounded-2xl border border-[#E5E1D8] p-5 sm:p-6 shadow-soft space-y-4">
+        <div class="border-b border-[#ECE8DF] pb-3">
+          <span class="text-[10px] font-bold uppercase tracking-widest text-emeraldDeep">Step 1</span>
+          <h2 class="text-lg font-bold text-charcoal">Create Course</h2>
         </div>
 
         <div>
-          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Course Title (Malayalam)</label>
-          <input id="crs-title-ml" type="text" placeholder="മലയാളം തലക്കെട്ട്" class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm" />
+          <label class="block text-xs font-bold uppercase text-slateMuted mb-1">Course Title (English) *</label>
+          <input id="crs-title" type="text" required placeholder="e.g., Foundations of Fiqh" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D8D3C8] bg-ivoryWarm/40 text-sm focus:bg-white focus:border-emeraldDeep focus:outline-none" />
         </div>
 
         <div>
-          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Description *</label>
-          <textarea id="crs-desc" rows="3" required class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm"></textarea>
+          <label class="block text-xs font-bold uppercase text-slateMuted mb-1">Course Title (Malayalam)</label>
+          <input id="crs-title-ml" type="text" placeholder="മലയാളം തലക്കെട്ട്" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D8D3C8] bg-ivoryWarm/40 text-sm focus:bg-white focus:border-emeraldDeep focus:outline-none" />
         </div>
 
         <div>
-          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Course Intro / Preview Photo URL (ImgBB Direct Link)</label>
-          <input id="crs-thumb" type="url" placeholder="https://i.ibb.co/..." class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm" />
-          <div id="crs-thumb-preview-box" class="hidden mt-2 relative rounded-xl overflow-hidden border border-[#D4D1C7] h-28 bg-ivoryWarm">
+          <label class="block text-xs font-bold uppercase text-slateMuted mb-1">Description *</label>
+          <textarea id="crs-desc" rows="3" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#D8D3C8] bg-ivoryWarm/40 text-sm focus:bg-white focus:border-emeraldDeep focus:outline-none"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase text-slateMuted mb-1">Thumbnail Photo URL (ImgBB)</label>
+          <input id="crs-thumb" type="url" placeholder="https://i.ibb.co/..." class="w-full px-3.5 py-2.5 rounded-xl border border-[#D8D3C8] bg-ivoryWarm/40 text-sm focus:bg-white focus:border-emeraldDeep focus:outline-none" />
+          <div id="crs-thumb-preview-box" class="hidden mt-2 relative rounded-xl overflow-hidden border border-[#D8D3C8] h-28 bg-ivoryWarm">
             <img id="crs-thumb-preview-img" src="" alt="Preview" class="w-full h-full object-cover" />
-            <span class="absolute top-1.5 right-1.5 px-2 py-0.5 rounded bg-black/65 text-white text-[10px] font-semibold">Live Thumbnail Preview</span>
+            <span class="absolute top-1.5 right-1.5 px-2 py-0.5 rounded bg-black/70 text-white text-[10px] font-semibold">Live Preview</span>
           </div>
-          <p class="text-[11px] text-[#5A605D] mt-1">Displays automatically on Home, Catalogue, Course Detail, Apply, and Student Dashboard cards.</p>
         </div>
 
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Course Fee (INR)</label>
-            <input id="crs-fee" type="number" min="0" placeholder="e.g., 500" class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm" />
+            <label class="block text-xs font-bold uppercase text-slateMuted mb-1">Course Fee (INR)</label>
+            <input id="crs-fee" type="number" min="0" placeholder="500" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D8D3C8] bg-ivoryWarm/40 text-sm focus:bg-white focus:border-emeraldDeep focus:outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Language</label>
-            <select id="crs-lang" class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm">
+            <label class="block text-xs font-bold uppercase text-slateMuted mb-1">Language</label>
+            <select id="crs-lang" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D8D3C8] bg-ivoryWarm/40 text-sm focus:bg-white focus:border-emeraldDeep focus:outline-none">
               <option value="Malayalam">Malayalam</option>
               <option value="English">English</option>
             </select>
           </div>
         </div>
 
-        <div class="space-y-2 pt-1">
-          <label class="flex items-center gap-2 text-xs font-semibold cursor-pointer">
-            <input id="crs-schol" type="checkbox" class="rounded text-emeraldDeep" />
+        <div class="space-y-2.5 pt-1">
+          <label class="flex items-center gap-2.5 text-xs font-semibold text-charcoal cursor-pointer">
+            <input id="crs-schol" type="checkbox" class="w-4 h-4 rounded text-emeraldDeep focus:ring-emeraldDeep" />
             <span>Enable Scholarship Applications</span>
           </label>
-          <label class="flex items-center gap-2 text-xs font-semibold cursor-pointer">
-            <input id="crs-pub" type="checkbox" checked class="rounded text-emeraldDeep" />
-            <span>Publish Course Immediately</span>
+          <label class="flex items-center gap-2.5 text-xs font-semibold text-charcoal cursor-pointer">
+            <input id="crs-pub" type="checkbox" checked class="w-4 h-4 rounded text-emeraldDeep focus:ring-emeraldDeep" />
+            <span>Publish Immediately</span>
           </label>
         </div>
 
-        <button type="submit" class="w-full py-2.5 rounded-xl bg-emeraldDeep hover:bg-forestGreen text-white text-sm font-semibold">
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-emeraldDeep hover:bg-forestGreen text-white text-sm font-semibold transition-colors shadow-xs">
           Save Course
         </button>
       </form>
 
       <!-- 2. Add Module -->
-      <form id="create-module-form" class="bg-white rounded-2xl border border-[#E4E2DA] p-6 space-y-4">
-        <h2 class="text-lg font-bold border-b border-[#ECEAE3] pb-2">2. Add Module to Course</h2>
+      <form id="create-module-form" class="bg-white rounded-2xl border border-[#E5E1D8] p-5 sm:p-6 shadow-soft space-y-4">
+        <div class="border-b border-[#ECE8DF] pb-3">
+          <span class="text-[10px] font-bold uppercase tracking-widest text-emeraldDeep">Step 2</span>
+          <h2 class="text-lg font-bold text-charcoal">Add Module</h2>
+        </div>
 
         <div>
-          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Select Course *</label>
-          <select id="mod-course" required class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm">
+          <label class="block text-xs font-bold uppercase text-slateMuted mb-1">Select Course *</label>
+          <select id="mod-course" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#D8D3C8] bg-ivoryWarm/40 text-sm focus:bg-white focus:border-emeraldDeep focus:outline-none">
             <option value="">Loading courses...</option>
           </select>
         </div>
 
         <div>
-          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Module Title *</label>
-          <input id="mod-title" type="text" required placeholder="e.g., Module 1: Introduction" class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm" />
+          <label class="block text-xs font-bold uppercase text-slateMuted mb-1">Module Title *</label>
+          <input id="mod-title" type="text" required placeholder="e.g., Module 1: Introduction" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D8D3C8] bg-ivoryWarm/40 text-sm focus:bg-white focus:border-emeraldDeep focus:outline-none" />
         </div>
 
         <div>
-          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Display Order</label>
-          <input id="mod-order" type="number" min="1" value="1" required class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm" />
+          <label class="block text-xs font-bold uppercase text-slateMuted mb-1">Display Order</label>
+          <input id="mod-order" type="number" min="1" value="1" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#D8D3C8] bg-ivoryWarm/40 text-sm focus:bg-white focus:border-emeraldDeep focus:outline-none" />
         </div>
 
-        <button type="submit" class="w-full py-2.5 rounded-xl bg-emeraldDeep hover:bg-forestGreen text-white text-sm font-semibold">
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-emeraldDeep hover:bg-forestGreen text-white text-sm font-semibold transition-colors shadow-xs">
           Add Module
         </button>
       </form>
 
-      <!-- 3. Add Lesson (with Google Drive PDF Study Material Share Link) -->
-      <form id="create-lesson-form" class="bg-white rounded-2xl border border-[#E4E2DA] p-6 space-y-4">
-        <h2 class="text-lg font-bold border-b border-[#ECEAE3] pb-2">3. Add Lesson &amp; Study Material</h2>
+      <!-- 3. Add Lesson -->
+      <form id="create-lesson-form" class="bg-white rounded-2xl border border-[#E5E1D8] p-5 sm:p-6 shadow-soft space-y-4">
+        <div class="border-b border-[#ECE8DF] pb-3">
+          <span class="text-[10px] font-bold uppercase tracking-widest text-emeraldDeep">Step 3</span>
+          <h2 class="text-lg font-bold text-charcoal">Add Lesson &amp; Materials</h2>
+        </div>
 
         <div>
-          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Select Course *</label>
-          <select id="les-course" required class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm">
+          <label class="block text-xs font-bold uppercase text-slateMuted mb-1">Select Course *</label>
+          <select id="les-course" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#D8D3C8] bg-ivoryWarm/40 text-sm focus:bg-white focus:border-emeraldDeep focus:outline-none">
             <option value="">Loading courses...</option>
           </select>
         </div>
 
         <div>
-          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Select Module *</label>
-          <select id="les-module" required class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm">
+          <label class="block text-xs font-bold uppercase text-slateMuted mb-1">Select Module *</label>
+          <select id="les-module" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#D8D3C8] bg-ivoryWarm/40 text-sm focus:bg-white focus:border-emeraldDeep focus:outline-none">
             <option value="">Select a course first</option>
           </select>
         </div>
 
         <div>
-          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Lesson Title (English) *</label>
-          <input id="les-title" type="text" required class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm" />
+          <label class="block text-xs font-bold uppercase text-slateMuted mb-1">Lesson Title (English) *</label>
+          <input id="les-title" type="text" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#D8D3C8] bg-ivoryWarm/40 text-sm focus:bg-white focus:border-emeraldDeep focus:outline-none" />
         </div>
 
         <div>
-          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Lesson Title (Malayalam)</label>
-          <input id="les-title-ml" type="text" class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm" />
+          <label class="block text-xs font-bold uppercase text-slateMuted mb-1">Lesson Title (Malayalam)</label>
+          <input id="les-title-ml" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D8D3C8] bg-ivoryWarm/40 text-sm focus:bg-white focus:border-emeraldDeep focus:outline-none" />
         </div>
 
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Video Host</label>
-            <select id="les-provider" class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm">
-              <option value="youtube">YouTube (Link or ID)</option>
+            <label class="block text-xs font-bold uppercase text-slateMuted mb-1">Video Host</label>
+            <select id="les-provider" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D8D3C8] bg-ivoryWarm/40 text-sm focus:bg-white focus:border-emeraldDeep focus:outline-none">
+              <option value="youtube">YouTube</option>
             </select>
           </div>
           <div>
-            <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">YouTube Link or Video ID</label>
-            <input id="les-video-id" type="text" placeholder="Paste YouTube URL or ID" class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm" />
+            <label class="block text-xs font-bold uppercase text-slateMuted mb-1">YouTube URL / ID</label>
+            <input id="les-video-id" type="text" placeholder="URL or Video ID" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D8D3C8] bg-ivoryWarm/40 text-sm focus:bg-white focus:border-emeraldDeep focus:outline-none" />
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Lesson Notes / Summary</label>
-          <textarea id="les-desc" rows="2" class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm"></textarea>
+          <label class="block text-xs font-bold uppercase text-slateMuted mb-1">Lesson Notes</label>
+          <textarea id="les-desc" rows="2" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D8D3C8] bg-ivoryWarm/40 text-sm focus:bg-white focus:border-emeraldDeep focus:outline-none"></textarea>
         </div>
 
         <div>
-          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Study Material PDF Link (Google Drive Share URL)</label>
-          <input id="les-drive-pdf" type="url" placeholder="https://drive.google.com/file/d/..." class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm" />
-          <p class="text-[11px] text-[#5A605D] mt-1">Paste your Google Drive PDF share link. Students get an automatic direct download button on their device.</p>
+          <label class="block text-xs font-bold uppercase text-slateMuted mb-1">Google Drive PDF Link</label>
+          <input id="les-drive-pdf" type="url" placeholder="https://drive.google.com/file/d/..." class="w-full px-3.5 py-2.5 rounded-xl border border-[#D8D3C8] bg-ivoryWarm/40 text-sm focus:bg-white focus:border-emeraldDeep focus:outline-none" />
         </div>
 
         <div>
-          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Or Upload Small Base64 File (Optional)</label>
-          <input id="les-pdf" type="file" accept=".pdf,image/jpeg,image/png,image/webp" class="w-full text-xs" />
+          <label class="block text-xs font-bold uppercase text-slateMuted mb-1">Or Upload Small File</label>
+          <input id="les-pdf" type="file" accept=".pdf,image/jpeg,image/png,image/webp" class="w-full text-xs text-slateMuted file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-emeraldDeep/10 file:text-emeraldDeep hover:file:bg-emeraldDeep/20" />
         </div>
 
         <div>
-          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Lesson Order</label>
-          <input id="les-order" type="number" min="1" value="1" required class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm" />
+          <label class="block text-xs font-bold uppercase text-slateMuted mb-1">Lesson Order</label>
+          <input id="les-order" type="number" min="1" value="1" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#D8D3C8] bg-ivoryWarm/40 text-sm focus:bg-white focus:border-emeraldDeep focus:outline-none" />
         </div>
 
-        <button id="save-lesson-btn" type="submit" class="w-full py-2.5 rounded-xl bg-emeraldDeep hover:bg-forestGreen text-white text-sm font-semibold">
+        <button id="save-lesson-btn" type="submit" class="w-full py-2.5 rounded-xl bg-emeraldDeep hover:bg-forestGreen text-white text-sm font-semibold transition-colors shadow-xs">
           Publish Lesson
         </button>
       </form>
 
     </div>
 
-    <!-- 4. 5-SET LESSON QUIZ & 5-SET COURSE FINAL EXAM BUILDER (80% PASS RULE) -->
-    <section class="bg-white rounded-2xl border-2 border-emeraldDeep/25 p-6 sm:p-8 space-y-6">
-      <div class="border-b border-[#ECEAE3] pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <!-- 4. 5-SET LESSON QUIZ & COURSE FINAL EXAM BUILDER -->
+    <section class="bg-white rounded-2xl border-2 border-emeraldDeep/20 p-5 sm:p-8 shadow-soft space-y-6">
+      <div class="border-b border-[#ECE8DF] pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-emeraldDeep">Randomized 5-Set Question Bank</span>
-          <h2 class="text-xl font-bold mt-0.5">4. Lesson Quiz (Optional) &amp; Course Final Exam Builder</h2>
-          <p class="text-xs sm:text-sm text-[#4A4F4D] mt-1">
-            Configure up to <strong>5 randomized Question Sets</strong> (each question having <strong>4 options</strong>) for any Lesson Quiz or for the Course Final Exam (requires <strong>80%</strong> to qualify for certificate).
-          </p>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-emeraldDeep">5-Set Question Bank</span>
+          <h2 class="text-xl font-extrabold text-charcoal mt-0.5">4. Lesson Quiz &amp; Final Exam Builder</h2>
         </div>
+        <span class="px-3 py-1 rounded-full bg-emeraldDeep/10 text-emeraldDeep text-xs font-bold self-start sm:self-center">80% Pass Rule</span>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div>
-          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Assessment Target *</label>
-          <select id="assess-target-type" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D4D1C7] text-sm font-semibold">
-            <option value="lesson_quiz">Lesson Quiz (Optional per Lesson)</option>
-            <option value="final_exam">Course Final Exam (80% Certificate Pass)</option>
+          <label class="block text-xs font-bold uppercase text-slateMuted mb-1">Assessment Type *</label>
+          <select id="assess-target-type" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D8D3C8] bg-ivoryWarm/40 text-sm font-semibold focus:bg-white focus:border-emeraldDeep focus:outline-none">
+            <option value="lesson_quiz">Lesson Quiz (Optional)</option>
+            <option value="final_exam">Course Final Exam (80% Pass)</option>
           </select>
         </div>
 
         <div>
-          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Select Course *</label>
-          <select id="assess-course" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D4D1C7] text-sm"></select>
+          <label class="block text-xs font-bold uppercase text-slateMuted mb-1">Select Course *</label>
+          <select id="assess-course" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D8D3C8] bg-ivoryWarm/40 text-sm focus:bg-white focus:border-emeraldDeep focus:outline-none"></select>
         </div>
 
         <div id="assess-lesson-wrap">
-          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Select Lesson *</label>
-          <select id="assess-lesson" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D4D1C7] text-sm">
+          <label class="block text-xs font-bold uppercase text-slateMuted mb-1">Select Lesson *</label>
+          <select id="assess-lesson" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D8D3C8] bg-ivoryWarm/40 text-sm focus:bg-white focus:border-emeraldDeep focus:outline-none">
             <option value="">Select course first</option>
           </select>
         </div>
       </div>
 
       <!-- Set Tabs (Set 1 to Set 5) -->
-      <div class="flex flex-wrap items-center gap-2 border-b border-[#ECEAE3] pb-3" id="set-tabs">
+      <div class="flex flex-wrap items-center gap-2 border-b border-[#ECE8DF] pb-3" id="set-tabs">
         <button type="button" data-set-tab="0" class="set-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-emeraldDeep text-white">Set 1</button>
-        <button type="button" data-set-tab="1" class="set-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-ivoryWarm border border-[#D4D1C7]">Set 2</button>
-        <button type="button" data-set-tab="2" class="set-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-ivoryWarm border border-[#D4D1C7]">Set 3</button>
-        <button type="button" data-set-tab="3" class="set-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-ivoryWarm border border-[#D4D1C7]">Set 4</button>
-        <button type="button" data-set-tab="4" class="set-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-ivoryWarm border border-[#D4D1C7]">Set 5</button>
+        <button type="button" data-set-tab="1" class="set-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-ivoryWarm border border-[#D8D3C8]">Set 2</button>
+        <button type="button" data-set-tab="2" class="set-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-ivoryWarm border border-[#D8D3C8]">Set 3</button>
+        <button type="button" data-set-tab="3" class="set-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-ivoryWarm border border-[#D8D3C8]">Set 4</button>
+        <button type="button" data-set-tab="4" class="set-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-ivoryWarm border border-[#D8D3C8]">Set 5</button>
       </div>
 
       <!-- Active Set Editor -->
       <div class="space-y-4">
-        <div class="flex items-center justify-between">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <h3 id="active-set-heading" class="text-base font-bold text-charcoal">Editing Set 1 Questions</h3>
-          <button type="button" id="add-question-btn" class="px-4 py-2 rounded-xl bg-emeraldDeep/10 text-emeraldDeep hover:bg-emeraldDeep/20 text-xs font-bold">
-            + Add Question to This Set
+          <button type="button" id="add-question-btn" class="px-4 py-2 rounded-xl bg-emeraldDeep/10 text-emeraldDeep hover:bg-emeraldDeep hover:text-white text-xs font-bold transition-colors">
+            + Add Question
           </button>
         </div>
 
         <div id="set-questions-container" class="space-y-4"></div>
 
-        <div class="pt-2 flex flex-wrap items-center gap-3">
-          <button type="button" id="save-all-sets-btn" class="px-6 py-3 rounded-xl bg-emeraldDeep hover:bg-forestGreen text-white font-semibold text-sm transition-colors">
-            Save All 5 Sets to Firestore
+        <div class="pt-2">
+          <button type="button" id="save-all-sets-btn" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-emeraldDeep hover:bg-forestGreen text-white font-semibold text-sm transition-colors shadow-xs">
+            Save All 5 Sets
           </button>
-          <span class="text-xs text-[#5A605D]">Students will automatically receive one of the populated sets at random.</span>
         </div>
       </div>
     </section>
 
-    <!-- Existing Courses List with Edit Photo URL & Instant Live Thumbnail Preview -->
-    <section class="bg-white rounded-2xl border border-[#E4E2DA] p-6 space-y-4">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-        <div>
-          <h2 class="text-lg font-bold">Configured Courses &amp; Preview Photos</h2>
-          <p class="text-xs text-[#5A605D]">Paste any ImgBB direct image URL (<code class="font-mono">https://i.ibb.co/...</code>) to set or update the course thumbnail across all pages.</p>
-        </div>
+    <!-- Configured Courses List -->
+    <section class="bg-white rounded-2xl border border-[#E5E1D8] p-5 sm:p-6 shadow-soft space-y-4">
+      <div class="border-b border-[#ECE8DF] pb-3">
+        <h2 class="text-lg font-bold text-charcoal">Configured Courses</h2>
       </div>
-      <div id="courses-table" class="divide-y divide-[#ECEAE3] text-sm"></div>
+      <div id="courses-table" class="divide-y divide-[#ECE8DF] text-sm"></div>
     </section>
   </main>
 
@@ -292,6 +376,36 @@
     } from "../assets/js/services/admin-service.js";
     import { convertGoogleDriveToDirectDownload } from "../assets/js/services/storage-service.js";
 
+    // Slide-Over Navigation Drawer Controller
+    const drawerOpenBtn = document.getElementById("drawer-open-btn");
+    const drawerCloseBtn = document.getElementById("drawer-close-btn");
+    const navDrawer = document.getElementById("nav-drawer");
+    const drawerBackdrop = document.getElementById("drawer-backdrop");
+
+    function openDrawer() {
+      navDrawer.classList.remove("translate-x-full");
+      drawerBackdrop.classList.remove("opacity-0", "pointer-events-none");
+      document.body.classList.add("overflow-hidden");
+    }
+
+    function closeDrawer() {
+      navDrawer.classList.add("translate-x-full");
+      drawerBackdrop.classList.add("opacity-0", "pointer-events-none");
+      document.body.classList.remove("overflow-hidden");
+    }
+
+    drawerOpenBtn.addEventListener("click", openDrawer);
+    drawerCloseBtn.addEventListener("click", closeDrawer);
+    drawerBackdrop.addEventListener("click", closeDrawer);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeDrawer();
+    });
+
+    document.getElementById("admin-logout-btn").addEventListener("click", async () => {
+      await logoutAccount();
+      window.location.href = "./login.html";
+    });
+
     let adminUser = null;
     let allCourses = [];
     let allLessons = [];
@@ -299,14 +413,13 @@
 
     function notify(msg, ok = true) {
       alertEl.className = ok
-        ? "p-4 rounded-xl text-sm border bg-[#EDF7F2] border-[#A8D5BE] text-[#0F5132]"
-        : "p-4 rounded-xl text-sm border bg-[#FDF4F4] border-[#E5B8B8] text-[#7A2020]";
+        ? "p-4 rounded-2xl text-xs sm:text-sm font-medium border bg-[#EDF7F2] border-[#A8D5BE] text-[#0F5132] shadow-xs"
+        : "p-4 rounded-2xl text-xs sm:text-sm font-medium border bg-[#FDF4F4] border-[#E5B8B8] text-[#7A2020] shadow-xs";
       alertEl.textContent = msg;
       alertEl.classList.remove("hidden");
       alertEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
-    // Live thumbnail preview while creating a course
     const crsThumbInput = document.getElementById("crs-thumb");
     const crsThumbPreviewBox = document.getElementById("crs-thumb-preview-box");
     const crsThumbPreviewImg = document.getElementById("crs-thumb-preview-img");
@@ -372,52 +485,53 @@
     }
 
     function renderCurrentSetEditor() {
-      document.getElementById("active-set-heading").textContent = `Editing Set ${currentSetIdx + 1} Questions (${fiveSetsState[currentSetIdx].questions.length} Question(s))`;
+      document.getElementById("active-set-heading").textContent = `Set ${currentSetIdx + 1} (${fiveSetsState[currentSetIdx].questions.length} Questions)`;
       document.querySelectorAll(".set-tab-btn").forEach((btn) => {
         const idx = Number(btn.getAttribute("data-set-tab"));
         btn.className = idx === currentSetIdx
-          ? "set-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-emeraldDeep text-white"
-          : "set-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-ivoryWarm border border-[#D4D1C7] text-charcoal";
+          ? "set-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-emeraldDeep text-white shadow-xs"
+          : "set-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-ivoryWarm border border-[#D8D3C8] text-charcoal hover:bg-ivorySoft";
       });
 
       const container = document.getElementById("set-questions-container");
       const questions = fiveSetsState[currentSetIdx].questions;
 
       if (questions.length === 0) {
-        container.innerHTML = `<p class="text-xs text-[#5A605D]">No questions in Set ${currentSetIdx + 1}. Click "+ Add Question to This Set".</p>`;
+        container.innerHTML = `<p class="text-xs text-slateMuted">No questions in Set ${currentSetIdx + 1}. Click "+ Add Question".</p>`;
         return;
       }
 
       container.innerHTML = questions.map((q, qIdx) => `
-        <div class="p-5 rounded-xl border border-[#E4E2DA] bg-ivoryWarm/60 space-y-3">
+        <div class="p-4 sm:p-5 rounded-2xl border border-[#E5E1D8] bg-ivoryWarm/60 space-y-3">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold uppercase text-emeraldDeep">Question ${qIdx + 1} (4 Options)</span>
+            <span class="text-xs font-bold uppercase text-emeraldDeep">Question ${qIdx + 1}</span>
             <button type="button" data-remove-q="${qIdx}" class="text-xs font-semibold text-[#842029] hover:underline">Remove</button>
           </div>
           <input
             type="text"
             data-q-text="${qIdx}"
             value="${q.question.replace(/"/g, "&quot;")}"
-            placeholder="Enter question in Malayalam or English..."
-            class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] bg-white text-sm"
+            placeholder="Enter question..."
+            class="w-full px-3.5 py-2.5 rounded-xl border border-[#D8D3C8] bg-white text-sm focus:border-emeraldDeep focus:outline-none"
           />
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             ${[0, 1, 2, 3].map((optIdx) => `
-              <div class="flex items-center gap-2 bg-white p-2 rounded-xl border border-[#D4D1C7]">
+              <div class="flex items-center gap-2.5 bg-white px-3 py-2 rounded-xl border border-[#D8D3C8]">
                 <input
                   type="radio"
                   name="correct_${currentSetIdx}_${qIdx}"
                   data-q-correct="${qIdx}"
                   value="${optIdx}"
                   ${Number(q.correctIndex) === optIdx ? "checked" : ""}
-                  title="Mark as correct option"
+                  title="Correct option"
+                  class="w-4 h-4 text-emeraldDeep focus:ring-emeraldDeep"
                 />
                 <input
                   type="text"
                   data-q-opt="${qIdx}_${optIdx}"
                   value="${(q.options[optIdx] || "").replace(/"/g, "&quot;")}"
                   placeholder="Option ${optIdx + 1}"
-                  class="flex-1 text-xs sm:text-sm focus:outline-none"
+                  class="flex-1 text-xs sm:text-sm focus:outline-none min-w-0"
                 />
               </div>
             `).join("")}
@@ -523,7 +637,7 @@
       try {
         if (targetType === "final_exam") {
           await saveCourseFinalExamSetsAdmin(adminUser.uid, cid, sanitizedSets);
-          notify("Course Final Exam (5-set bank with 80% certificate pass rule) saved to Firestore!");
+          notify("Course Final Exam sets saved!");
         } else {
           const lid = assessLessonSelect.value;
           if (!lid) {
@@ -531,11 +645,11 @@
             return;
           }
           await saveLessonQuizSetsAdmin(adminUser.uid, lid, sanitizedSets);
-          notify("Lesson Quiz (5-set bank) saved to Firestore!");
+          notify("Lesson Quiz sets saved!");
         }
         await refreshCoursesAndModules();
       } catch (err) {
-        notify("Failed to save assessment sets: " + err.message, false);
+        notify("Failed to save sets: " + err.message, false);
       }
     });
 
@@ -573,24 +687,24 @@
 
       const tableEl = document.getElementById("courses-table");
       if (courses.length === 0) {
-        tableEl.innerHTML = `<p class="py-4 text-[#5A605D]">No courses created yet.</p>`;
+        tableEl.innerHTML = `<p class="py-4 text-slateMuted">No courses created yet.</p>`;
       } else {
         tableEl.innerHTML = courses.map((c) => {
           const thumb = String(c.thumbnailUrl || c.imageUrl || "").trim();
           return `
-          <div class="py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-            <div class="flex items-center gap-3.5">
-              <div id="thumb-preview-wrap-${c.courseId}" class="w-24 h-16 rounded-xl overflow-hidden border border-[#E4E2DA] shrink-0 bg-emeraldDeep/10 flex items-center justify-center">
+          <div class="py-4 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5 min-w-0">
+              <div id="thumb-preview-wrap-${c.courseId}" class="w-20 h-14 sm:w-24 sm:h-16 rounded-xl overflow-hidden border border-[#E5E1D8] shrink-0 bg-emeraldDeep/10 flex items-center justify-center">
                 ${thumb
-                  ? `<img src="${thumb}" alt="${c.title}" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML='<span class=\\'text-[10px] font-bold text-[#842029]\\'>Invalid URL</span>'" />`
+                  ? `<img src="${thumb}" alt="${c.title}" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML='<span class=\\'text-[10px] font-bold text-[#842029]\\'>Invalid</span>'" />`
                   : `<span class="text-[10px] font-bold text-emeraldDeep">No Photo</span>`
                 }
               </div>
-              <div>
-                <p class="font-bold text-charcoal">${c.title} ${c.titleMl ? `(${c.titleMl})` : ""}</p>
-                <p class="text-xs text-[#5A605D]">
-                  Fee: ${typeof c.fee === "number" ? `₹${c.fee}` : "Not set"} •
-                  Final Exam Sets: <strong>${(c.finalExamSets || []).filter((s) => s.questions?.length > 0).length}/5</strong> (80% Pass)
+              <div class="min-w-0">
+                <p class="font-bold text-charcoal truncate">${c.title} ${c.titleMl ? `(${c.titleMl})` : ""}</p>
+                <p class="text-xs text-slateMuted mt-0.5">
+                  Fee: ${typeof c.fee === "number" ? `₹${c.fee}` : "Free"} •
+                  Exam Sets: <strong>${(c.finalExamSets || []).filter((s) => s.questions?.length > 0).length}/5</strong>
                 </p>
               </div>
             </div>
@@ -602,15 +716,15 @@
                 data-live-thumb-id="${c.courseId}"
                 value="${thumb}"
                 placeholder="https://i.ibb.co/..."
-                class="px-3 py-1.5 rounded-xl border border-[#D4D1C7] text-xs w-56"
+                class="px-3 py-2 rounded-xl border border-[#D8D3C8] bg-ivoryWarm/40 text-xs w-full sm:w-52 focus:bg-white focus:border-emeraldDeep focus:outline-none"
               />
-              <button type="button" data-save-thumb="${c.courseId}" class="px-3 py-1.5 rounded-xl bg-emeraldDeep text-white text-xs font-semibold hover:bg-forestGreen">
+              <button type="button" data-save-thumb="${c.courseId}" class="px-3.5 py-2 rounded-xl bg-emeraldDeep text-white text-xs font-semibold hover:bg-forestGreen transition-colors">
                 Update Photo
               </button>
               <span class="px-2.5 py-1 rounded-full text-xs font-semibold ${c.published ? "bg-[#D1E7DD] text-[#0F5132]" : "bg-[#FFF3CD] text-[#664D03]"}">
                 ${c.published ? "Published" : "Draft"}
               </span>
-              <button type="button" data-toggle-pub="${c.courseId}" data-cur="${c.published}" class="px-3 py-1.5 rounded-xl border border-[#D4D1C7] text-xs font-semibold hover:bg-ivoryWarm">
+              <button type="button" data-toggle-pub="${c.courseId}" data-cur="${c.published}" class="px-3.5 py-2 rounded-xl border border-[#D8D3C8] text-xs font-semibold hover:bg-ivoryWarm transition-colors">
                 ${c.published ? "Unpublish" : "Publish"}
               </button>
             </div>
@@ -618,7 +732,6 @@
         `;
         }).join("");
 
-        // Instant live preview when pasting/editing ImgBB link in course row
         tableEl.querySelectorAll("[data-live-thumb-id]").forEach((inp) => {
           inp.addEventListener("input", () => {
             const id = inp.getAttribute("data-live-thumb-id");
@@ -626,7 +739,7 @@
             if (!wrap) return;
             const val = inp.value.trim();
             if (val && /^https?:\/\//i.test(val)) {
-              wrap.innerHTML = `<img src="${val}" alt="Preview" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML='<span class=\\'text-[10px] font-bold text-[#842029]\\'>Invalid URL</span>'" />`;
+              wrap.innerHTML = `<img src="${val}" alt="Preview" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML='<span class=\\'text-[10px] font-bold text-[#842029]\\'>Invalid</span>'" />`;
             } else {
               wrap.innerHTML = `<span class="text-[10px] font-bold text-emeraldDeep">No Photo</span>`;
             }
@@ -643,7 +756,7 @@
             btn.textContent = "Saving...";
             try {
               await createOrUpdateCourse(adminUser.uid, { ...course, thumbnailUrl: newThumb }, id);
-              notify("Course ImgBB preview photo updated across Home, Catalogue, Detail, Apply, and Student Dashboard!");
+              notify("Course thumbnail updated!");
               await refreshCoursesAndModules();
             } catch (err) {
               notify("Failed to update photo: " + err.message, false);
@@ -660,7 +773,7 @@
             const course = courses.find((x) => x.courseId === id);
             if (!course) return;
             await createOrUpdateCourse(adminUser.uid, { ...course, published: !cur }, id);
-            notify(`Course visibility updated to ${!cur ? "Published" : "Draft"}.`);
+            notify(`Course updated to ${!cur ? "Published" : "Draft"}.`);
             await refreshCoursesAndModules();
           });
         });
@@ -686,7 +799,7 @@
         });
         e.target.reset();
         crsThumbPreviewBox.classList.add("hidden");
-        notify("Course and ImgBB preview photo saved to Firestore!");
+        notify("Course saved successfully!");
         await refreshCoursesAndModules();
       } catch (err) {
         notify("Error saving course: " + err.message, false);
@@ -751,7 +864,7 @@
         });
 
         e.target.reset();
-        notify("Lesson and Study Material published successfully!");
+        notify("Lesson published successfully!");
         await refreshCoursesAndModules();
       } catch (err) {
         notify("Error publishing lesson: " + err.message, false);
