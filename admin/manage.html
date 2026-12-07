@@ -4,146 +4,230 @@
   <!-- FILE PATH: admin/manage.html -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Student Learning Progress, Certificates &amp; Settings — Admin Portal</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23145A40'/%3E%3Crect x='18' y='18' width='28' height='28' fill='none' stroke='%23D6A641' stroke-width='3'/%3E%3Crect x='18' y='18' width='28' height='28' transform='rotate(45 32 32)' fill='none' stroke='%23D6A641' stroke-width='3'/%3E%3C/svg%3E" />
+  <title>Students, Certificates &amp; Settings — Admin Portal</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230F4C36'/%3E%3Cstop offset='100%25' stop-color='%2308291D'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Crect x='18' y='18' width='28' height='28' fill='none' stroke='%23E2B14C' stroke-width='3'/%3E%3Crect x='18' y='18' width='28' height='28' transform='rotate(45 32 32)' fill='none' stroke='%23E2B14C' stroke-width='3'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            emeraldDeep: '#145A40',
-            forestGreen: '#1B5E20',
-            ivoryWarm: '#FAF9F6',
-            goldMuted: '#D6A641',
-            charcoal: '#292929',
+            emeraldDeep: '#0F4C36',
+            emeraldRich: '#146146',
+            emeraldDark: '#07271B',
+            forestGreen: '#195E3E',
+            ivoryWarm: '#FBF9F5',
+            ivorySoft: '#F4F1EA',
+            goldMuted: '#D6A33E',
+            goldBright: '#E8BD62',
+            charcoal: '#1C2421',
+            slateMuted: '#53605B',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 4px 20px -2px rgba(15, 76, 54, 0.06)',
           }
         }
       }
     };
   </script>
+  <style>
+    body { background-color: #FBF9F5; color: #1C2421; font-family: 'Inter', system-ui, sans-serif; }
+    h1, h2, h3 { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+  </style>
 </head>
-<body class="bg-ivoryWarm text-charcoal antialiased min-h-screen flex flex-col">
+<body class="antialiased min-h-screen flex flex-col overflow-x-hidden">
 
-  <header class="sticky top-0 z-40 bg-emeraldDeep text-white border-b border-forestGreen">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <span class="px-2.5 py-1 rounded bg-goldMuted text-charcoal text-xs font-bold uppercase">Admin</span>
-        <span class="font-bold text-sm sm:text-base">Progress, Certificates &amp; Settings</span>
-      </div>
-      <nav class="flex items-center gap-5 text-xs sm:text-sm">
-        <a href="./index.html" class="hover:text-goldMuted">Overview</a>
-        <a href="./reviews.html" class="hover:text-goldMuted">Reviews</a>
-        <a href="./content.html" class="hover:text-goldMuted">Content</a>
-        <a href="./manage.html" class="font-bold text-goldMuted">Manage</a>
-      </nav>
+  <!-- Top Header with Top-Right 3-Line Hamburger Button -->
+  <header class="sticky top-0 z-40 bg-gradient-to-r from-emeraldDark via-emeraldDeep to-emeraldRich text-white shadow-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="./index.html" class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-white/10 border border-goldMuted/40 flex items-center justify-center text-goldBright shrink-0 shadow-xs">
+          <svg class="w-5 h-5" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect x="7" y="7" width="18" height="18" stroke="currentColor" stroke-width="2" />
+            <rect x="7" y="7" width="18" height="18" transform="rotate(45 16 16)" stroke="currentColor" stroke-width="2" />
+          </svg>
+        </div>
+        <div class="leading-tight truncate">
+          <span class="font-display font-bold text-sm sm:text-base text-white block truncate tracking-tight">Students &amp; Certificates</span>
+          <span class="text-[10px] font-bold text-goldBright uppercase tracking-widest block">Admin Portal</span>
+        </div>
+      </a>
+
+      <button id="drawer-open-btn" type="button" aria-label="Open Navigation Menu" class="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white transition-all active:scale-95 shrink-0">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+        </svg>
+      </button>
     </div>
   </header>
 
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-    <div id="manage-alert" class="hidden p-4 rounded-xl text-sm border"></div>
+  <!-- Slide-Over Navigation Drawer & Outside-Click Backdrop -->
+  <div id="drawer-backdrop" class="fixed inset-0 z-50 bg-charcoal/60 backdrop-blur-xs opacity-0 pointer-events-none transition-opacity duration-300"></div>
+  <aside id="nav-drawer" aria-label="Admin Navigation Drawer" class="fixed top-0 right-0 bottom-0 z-50 w-72 sm:w-80 bg-white shadow-2xl border-l border-[#E5E1D8] transform translate-x-full transition-transform duration-300 ease-out flex flex-col">
+    <div class="h-16 px-5 bg-gradient-to-r from-emeraldDark to-emeraldDeep text-white flex items-center justify-between border-b border-white/10">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2 h-2 rounded-full bg-goldBright"></span>
+        <span class="font-display font-bold text-sm tracking-wide uppercase">Admin Navigation</span>
+      </div>
+      <button id="drawer-close-btn" type="button" aria-label="Close Navigation Menu" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <nav class="flex-1 p-4 space-y-1.5 overflow-y-auto">
+      <a href="./index.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-charcoal hover:bg-ivorySoft font-medium text-sm transition-colors">
+        <svg class="w-5 h-5 text-emeraldDeep shrink-0" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/>
+        </svg>
+        <span>Overview</span>
+      </a>
+
+      <a href="./reviews.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-charcoal hover:bg-ivorySoft font-medium text-sm transition-colors">
+        <svg class="w-5 h-5 text-emeraldDeep shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span>Reviews &amp; Verifications</span>
+      </a>
+
+      <a href="./content.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-charcoal hover:bg-ivorySoft font-medium text-sm transition-colors">
+        <svg class="w-5 h-5 text-emeraldDeep shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+        </svg>
+        <span>Courses &amp; Assessments</span>
+      </a>
+
+      <a href="./manage.html" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-emeraldDeep text-white font-semibold text-sm shadow-xs">
+        <svg class="w-5 h-5 text-goldBright shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75" />
+        </svg>
+        <span>Students &amp; Certificates</span>
+      </a>
+    </nav>
+
+    <div class="p-4 border-t border-[#E5E1D8] bg-ivoryWarm">
+      <button id="admin-logout-btn" type="button" class="w-full flex items-center justify-center gap-2.5 px-4 py-3 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 font-semibold text-sm transition-colors">
+        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" />
+        </svg>
+        <span>Sign Out</span>
+      </button>
+    </div>
+  </aside>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+    <div id="manage-alert" class="hidden p-4 rounded-2xl text-xs sm:text-sm font-medium border shadow-xs"></div>
 
     <!-- Settings & Announcements Row -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
 
       <!-- Platform Payment Settings -->
-      <form id="settings-form" class="bg-white rounded-2xl border border-[#E4E2DA] p-6 space-y-4">
-        <h2 class="text-lg font-bold border-b border-[#ECEAE3] pb-2">Platform UPI &amp; Payment Settings</h2>
+      <form id="settings-form" class="bg-white rounded-2xl border border-[#E5E1D8] p-5 sm:p-6 shadow-soft space-y-4">
+        <h2 class="text-lg font-bold text-charcoal border-b border-[#ECE8DF] pb-3">UPI Payment Settings</h2>
         <div>
-          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Official Academy UPI ID</label>
-          <input id="set-upi-id" type="text" placeholder="e.g., academy@upi" class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm" />
+          <label class="block text-xs font-bold uppercase text-slateMuted mb-1">Official UPI ID</label>
+          <input id="set-upi-id" type="text" placeholder="e.g., academy@upi" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D8D3C8] bg-ivoryWarm/40 text-sm focus:bg-white focus:border-emeraldDeep focus:outline-none" />
         </div>
         <div>
-          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Account / Payee Display Name</label>
-          <input id="set-upi-name" type="text" placeholder="e.g., Islamic Learning Academy" class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm" />
+          <label class="block text-xs font-bold uppercase text-slateMuted mb-1">Payee Display Name</label>
+          <input id="set-upi-name" type="text" placeholder="e.g., Islamic Learning Academy" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D8D3C8] bg-ivoryWarm/40 text-sm focus:bg-white focus:border-emeraldDeep focus:outline-none" />
         </div>
-        <button type="submit" class="px-5 py-2.5 rounded-xl bg-emeraldDeep hover:bg-forestGreen text-white text-sm font-semibold">
-          Save Payment Settings
+        <button type="submit" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-emeraldDeep hover:bg-forestGreen text-white text-sm font-semibold transition-colors shadow-xs">
+          Save Settings
         </button>
       </form>
 
       <!-- Publish Announcement -->
-      <form id="announcement-form" class="bg-white rounded-2xl border border-[#E4E2DA] p-6 space-y-4">
-        <h2 class="text-lg font-bold border-b border-[#ECEAE3] pb-2">Publish Student Announcement</h2>
+      <form id="announcement-form" class="bg-white rounded-2xl border border-[#E5E1D8] p-5 sm:p-6 shadow-soft space-y-4">
+        <h2 class="text-lg font-bold text-charcoal border-b border-[#ECE8DF] pb-3">Student Announcement</h2>
         <div>
-          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Announcement Title *</label>
-          <input id="ann-title" type="text" required class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm" />
+          <label class="block text-xs font-bold uppercase text-slateMuted mb-1">Title *</label>
+          <input id="ann-title" type="text" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#D8D3C8] bg-ivoryWarm/40 text-sm focus:bg-white focus:border-emeraldDeep focus:outline-none" />
         </div>
         <div>
-          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Message *</label>
-          <textarea id="ann-body" rows="2" required class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm"></textarea>
+          <label class="block text-xs font-bold uppercase text-slateMuted mb-1">Message *</label>
+          <textarea id="ann-body" rows="2" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#D8D3C8] bg-ivoryWarm/40 text-sm focus:bg-white focus:border-emeraldDeep focus:outline-none"></textarea>
         </div>
-        <button type="submit" class="px-5 py-2.5 rounded-xl bg-emeraldDeep hover:bg-forestGreen text-white text-sm font-semibold">
-          Publish Announcement
+        <button type="submit" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-emeraldDeep hover:bg-forestGreen text-white text-sm font-semibold transition-colors shadow-xs">
+          Publish Notice
         </button>
       </form>
 
     </div>
 
-    <!-- Student Learning Progress & 80% Exam Qualification Tracker -->
-    <section class="bg-white rounded-2xl border-2 border-emeraldDeep/25 p-6 space-y-4">
-      <div class="border-b border-[#ECEAE3] pb-3">
-        <span class="text-xs font-bold uppercase tracking-wider text-emeraldDeep">Live Academic Tracking</span>
-        <h2 class="text-lg font-bold">Student Learning Progress &amp; Final Exam Scores (80% Certificate Eligibility)</h2>
+    <!-- Student Learning Progress & Exam Scores -->
+    <section class="bg-white rounded-2xl border-2 border-emeraldDeep/20 p-5 sm:p-6 shadow-soft space-y-4">
+      <div class="border-b border-[#ECE8DF] pb-3">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-emeraldDeep">Academic Tracker</span>
+        <h2 class="text-lg font-bold text-charcoal mt-0.5">Learning Progress &amp; Final Exam Scores</h2>
       </div>
-      <div id="student-progress-table" class="divide-y divide-[#ECEAE3] text-sm">
-        <p class="py-3 text-[#5A605D]">Loading student learning progress...</p>
+      <div id="student-progress-table" class="divide-y divide-[#ECE8DF] text-sm">
+        <p class="py-3 text-slateMuted">Loading progress...</p>
       </div>
     </section>
 
     <!-- Certificate Controller -->
-    <section class="bg-white rounded-2xl border border-[#E4E2DA] p-6 space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#ECEAE3] pb-3">
+    <section class="bg-white rounded-2xl border border-[#E5E1D8] p-5 sm:p-6 shadow-soft space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#ECE8DF] pb-3">
         <div>
-          <h2 class="text-lg font-bold">Certificate Controller &amp; Google Drive Link Manager</h2>
-          <p class="text-xs text-[#5A605D] mt-0.5">
-            Issue a certificate for students who achieved 80%+ in the Final Exam, or attach/update their Google Drive link.
-          </p>
+          <h2 class="text-lg font-bold text-charcoal">Certificate Controller</h2>
         </div>
-        <a href="../pages/verify.html" target="_blank" class="text-xs font-semibold text-emeraldDeep hover:underline">
-          Open Public Verify Page &rarr;
+        <a href="../pages/verify.html" target="_blank" class="text-xs font-bold text-emeraldDeep hover:underline">
+          Public Verify Page &rarr;
         </a>
       </div>
 
       <form id="certificate-form" class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
         <div class="md:col-span-3">
-          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Student *</label>
-          <select id="cert-student" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#D4D1C7] text-sm"></select>
+          <label class="block text-xs font-bold uppercase text-slateMuted mb-1">Student *</label>
+          <select id="cert-student" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#D8D3C8] bg-ivoryWarm/40 text-sm focus:bg-white focus:border-emeraldDeep focus:outline-none"></select>
         </div>
         <div class="md:col-span-3">
-          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Course *</label>
-          <select id="cert-course" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#D4D1C7] text-sm"></select>
+          <label class="block text-xs font-bold uppercase text-slateMuted mb-1">Course *</label>
+          <select id="cert-course" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#D8D3C8] bg-ivoryWarm/40 text-sm focus:bg-white focus:border-emeraldDeep focus:outline-none"></select>
         </div>
         <div class="md:col-span-4">
-          <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Google Drive Certificate Link (Share URL)</label>
-          <input id="cert-drive-link" type="url" placeholder="https://drive.google.com/file/d/..." class="w-full px-3.5 py-2.5 rounded-xl border border-[#D4D1C7] text-sm" />
+          <label class="block text-xs font-bold uppercase text-slateMuted mb-1">Google Drive Link</label>
+          <input id="cert-drive-link" type="url" placeholder="https://drive.google.com/file/d/..." class="w-full px-3.5 py-2.5 rounded-xl border border-[#D8D3C8] bg-ivoryWarm/40 text-sm focus:bg-white focus:border-emeraldDeep focus:outline-none" />
         </div>
         <div class="md:col-span-2">
-          <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-goldMuted hover:bg-[#c59635] text-charcoal text-sm font-semibold">
-            Issue Certificate
+          <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-goldMuted hover:bg-[#c59635] text-charcoal text-sm font-bold transition-colors shadow-xs">
+            Issue
           </button>
         </div>
       </form>
 
-      <!-- Existing Issued Certificates List -->
-      <div class="pt-4 border-t border-[#ECEAE3] space-y-3">
-        <h3 class="text-sm font-bold uppercase tracking-wider text-emeraldDeep">Issued Certificates &amp; Google Drive Links</h3>
-        <div id="issued-certificates-list" class="divide-y divide-[#ECEAE3] text-sm">
-          <p class="py-3 text-[#5A605D]">Loading issued certificates...</p>
+      <!-- Issued Certificates List -->
+      <div class="pt-4 border-t border-[#ECE8DF] space-y-3">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-emeraldDeep">Issued Certificates</h3>
+        <div id="issued-certificates-list" class="divide-y divide-[#ECE8DF] text-sm">
+          <p class="py-3 text-slateMuted">Loading certificates...</p>
         </div>
       </div>
     </section>
 
-    <!-- Student Directory (Includes Arabic Name & Father's Name) -->
-    <section class="bg-white rounded-2xl border border-[#E4E2DA] p-6 space-y-4">
-      <h2 class="text-lg font-bold">Student Directory (English Name, Arabic Name &amp; Father's Name)</h2>
-      <div id="students-list" class="divide-y divide-[#ECEAE3] text-sm"></div>
+    <!-- Student Directory -->
+    <section class="bg-white rounded-2xl border border-[#E5E1D8] p-5 sm:p-6 shadow-soft space-y-4">
+      <div class="border-b border-[#ECE8DF] pb-3">
+        <h2 class="text-lg font-bold text-charcoal">Student Directory</h2>
+      </div>
+      <div id="students-list" class="divide-y divide-[#ECE8DF] text-sm"></div>
     </section>
 
-    <!-- Immutable Audit Logs -->
-    <section class="bg-white rounded-2xl border border-[#E4E2DA] p-6 space-y-4">
-      <h2 class="text-lg font-bold">Administrative Audit Logs (Recent 50)</h2>
-      <div id="audit-logs-list" class="divide-y divide-[#ECEAE3] text-xs font-mono"></div>
+    <!-- Audit Logs -->
+    <section class="bg-white rounded-2xl border border-[#E5E1D8] p-5 sm:p-6 shadow-soft space-y-4">
+      <div class="border-b border-[#ECE8DF] pb-3">
+        <h2 class="text-lg font-bold text-charcoal">Audit Logs (Recent 50)</h2>
+      </div>
+      <div id="audit-logs-list" class="divide-y divide-[#ECE8DF] text-xs font-mono"></div>
     </section>
 
   </main>
@@ -167,6 +251,36 @@
     } from "../assets/js/services/admin-service.js";
     import { getPlatformPublicSettings } from "../assets/js/services/enrollment-service.js";
 
+    // Slide-Over Navigation Drawer Controller
+    const drawerOpenBtn = document.getElementById("drawer-open-btn");
+    const drawerCloseBtn = document.getElementById("drawer-close-btn");
+    const navDrawer = document.getElementById("nav-drawer");
+    const drawerBackdrop = document.getElementById("drawer-backdrop");
+
+    function openDrawer() {
+      navDrawer.classList.remove("translate-x-full");
+      drawerBackdrop.classList.remove("opacity-0", "pointer-events-none");
+      document.body.classList.add("overflow-hidden");
+    }
+
+    function closeDrawer() {
+      navDrawer.classList.add("translate-x-full");
+      drawerBackdrop.classList.add("opacity-0", "pointer-events-none");
+      document.body.classList.remove("overflow-hidden");
+    }
+
+    drawerOpenBtn.addEventListener("click", openDrawer);
+    drawerCloseBtn.addEventListener("click", closeDrawer);
+    drawerBackdrop.addEventListener("click", closeDrawer);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeDrawer();
+    });
+
+    document.getElementById("admin-logout-btn").addEventListener("click", async () => {
+      await logoutAccount();
+      window.location.href = "./login.html";
+    });
+
     let adminUser = null;
     let cachedStudents = [];
     let cachedCourses = [];
@@ -174,8 +288,8 @@
 
     function notify(msg, ok = true) {
       alertEl.className = ok
-        ? "p-4 rounded-xl text-sm border bg-[#EDF7F2] border-[#A8D5BE] text-[#0F5132]"
-        : "p-4 rounded-xl text-sm border bg-[#FDF4F4] border-[#E5B8B8] text-[#7A2020]";
+        ? "p-4 rounded-2xl text-xs sm:text-sm font-medium border bg-[#EDF7F2] border-[#A8D5BE] text-[#0F5132] shadow-xs"
+        : "p-4 rounded-2xl text-xs sm:text-sm font-medium border bg-[#FDF4F4] border-[#E5B8B8] text-[#7A2020] shadow-xs";
       alertEl.textContent = msg;
       alertEl.classList.remove("hidden");
       alertEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -213,7 +327,7 @@
 
       const progTableEl = document.getElementById("student-progress-table");
       if (enrollments.length === 0) {
-        progTableEl.innerHTML = `<p class="py-3 text-[#5A605D]">No active course enrollments to track yet.</p>`;
+        progTableEl.innerHTML = `<p class="py-3 text-slateMuted">No active enrollments yet.</p>`;
       } else {
         const examMap = new Map(progAndExams.examResults.map((ex) => [`${ex.studentUid}_${ex.courseId}`, ex]));
 
@@ -234,21 +348,21 @@
                   ${st?.fullName || enr.studentUid}
                   ${st?.arabicName ? `<span class="text-emeraldDeep font-normal"> (${st.arabicName})</span>` : ""}
                 </p>
-                <p class="text-xs text-[#5A605D]">
-                  Course: <strong>${cr?.title || enr.courseId}</strong> • Lessons Completed: <strong>${completedLessons}/${totalCourseLessons} (${pct}%)</strong>
+                <p class="text-xs text-slateMuted">
+                  Course: <strong class="text-charcoal">${cr?.title || enr.courseId}</strong> • Lessons: <strong class="text-charcoal">${completedLessons}/${totalCourseLessons} (${pct}%)</strong>
                 </p>
               </div>
-              <div class="flex flex-wrap items-center gap-2">
-                <div class="w-32 h-2.5 rounded-full bg-ivoryWarm border border-[#D4D1C7] overflow-hidden">
+              <div class="flex flex-wrap items-center gap-3">
+                <div class="w-28 sm:w-32 h-2.5 rounded-full bg-ivoryWarm border border-[#D8D3C8] overflow-hidden">
                   <div class="h-full bg-emeraldDeep" style="width: ${pct}%"></div>
                 </div>
                 ${exam ? `
                   <span class="px-2.5 py-1 rounded-full text-xs font-bold ${exam.percentage >= 80 ? "bg-[#D1E7DD] text-[#0F5132]" : "bg-[#FFF3CD] text-[#664D03]"}">
-                    Final Exam: ${exam.percentage}% (${exam.percentage >= 80 ? "Certificate Qualified ✓" : "Below 80%"})
+                    Exam: ${exam.percentage}% (${exam.percentage >= 80 ? "Qualified ✓" : "Below 80%"})
                   </span>
                 ` : `
-                  <span class="px-2.5 py-1 rounded-full text-xs bg-ivoryWarm border border-[#E4E2DA] text-[#5A605D]">
-                    Exam Not Taken
+                  <span class="px-2.5 py-1 rounded-full text-xs bg-ivoryWarm border border-[#E5E1D8] text-slateMuted">
+                    Not Taken
                   </span>
                 `}
               </div>
@@ -259,7 +373,7 @@
 
       const certsEl = document.getElementById("issued-certificates-list");
       certsEl.innerHTML = certificates.length === 0
-        ? `<p class="py-3 text-[#5A605D]">No certificates issued yet.</p>`
+        ? `<p class="py-3 text-slateMuted">No certificates issued yet.</p>`
         : certificates.map((cert) => {
           const st = userMap.get(cert.studentUid);
           const cr = courseMap.get(cert.courseId);
@@ -272,20 +386,20 @@
                   <span class="font-mono font-bold text-emeraldDeep text-xs sm:text-sm">${cert.verificationCode}</span>
                   <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#D1E7DD] text-[#0F5132]">${cert.status || "issued"}</span>
                 </div>
-                <p class="text-xs text-[#4A4F4D]">Student: <strong>${sName}</strong> • Course: <strong>${cName}</strong></p>
+                <p class="text-xs text-slateMuted">Student: <strong class="text-charcoal">${sName}</strong> • Course: <strong class="text-charcoal">${cName}</strong></p>
               </div>
               <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 lg:w-1/2">
                 <input
                   type="url"
                   id="drive-input-${cert.certificateId}"
                   value="${cert.driveLink || ""}"
-                  placeholder="Paste Google Drive link (https://drive.google.com/...)"
-                  class="flex-1 px-3 py-1.5 rounded-xl border border-[#D4D1C7] text-xs"
+                  placeholder="https://drive.google.com/..."
+                  class="flex-1 px-3 py-2 rounded-xl border border-[#D8D3C8] bg-ivoryWarm/40 text-xs focus:bg-white focus:border-emeraldDeep focus:outline-none"
                 />
                 <button
                   type="button"
                   data-save-drive="${cert.certificateId}"
-                  class="save-drive-btn px-3.5 py-1.5 rounded-xl bg-emeraldDeep hover:bg-forestGreen text-white text-xs font-semibold shrink-0"
+                  class="save-drive-btn px-3.5 py-2 rounded-xl bg-emeraldDeep hover:bg-forestGreen text-white text-xs font-semibold shrink-0 transition-colors"
                 >
                   Save Link
                 </button>
@@ -304,7 +418,7 @@
             await updateCertificateDriveLinkAdmin(adminUser.uid, certId, linkVal);
             notify("Google Drive certificate link saved!");
           } catch (err) {
-            notify("Failed to save Google Drive link: " + err.message, false);
+            notify("Failed to save link: " + err.message, false);
           } finally {
             btn.disabled = false;
             btn.textContent = "Save Link";
@@ -314,21 +428,21 @@
 
       const studentsEl = document.getElementById("students-list");
       studentsEl.innerHTML = cachedStudents.length === 0
-        ? `<p class="py-3 text-[#5A605D]">No registered students yet.</p>`
+        ? `<p class="py-3 text-slateMuted">No registered students yet.</p>`
         : cachedStudents.map((s) => `
           <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <p class="font-bold">
+              <p class="font-bold text-charcoal">
                 ${s.fullName || "Unnamed"}
                 ${s.arabicName ? `<span class="text-emeraldDeep font-normal"> • ${s.arabicName}</span>` : ""}
               </p>
-              <p class="text-xs text-[#5A605D]">
-                Father: <strong>${s.fatherName || "N/A"}</strong> • Email: ${s.email} • Mobile: ${s.mobile || "N/A"} • Status: <strong>${s.accountStatus || "active"}</strong>
+              <p class="text-xs text-slateMuted">
+                Father: <strong class="text-charcoal">${s.fatherName || "N/A"}</strong> • ${s.email} • ${s.mobile || "N/A"} • Status: <strong class="text-charcoal">${s.accountStatus || "active"}</strong>
               </p>
             </div>
-            <div class="flex gap-2">
-              <button type="button" data-user-uid="${s.id}" data-cur="${s.accountStatus || "active"}" data-next="active" class="user-state-btn px-3 py-1 rounded-lg bg-[#D1E7DD] text-[#0F5132] text-xs font-semibold">Activate</button>
-              <button type="button" data-user-uid="${s.id}" data-cur="${s.accountStatus || "active"}" data-next="suspended" class="user-state-btn px-3 py-1 rounded-lg bg-[#F8D7DA] text-[#842029] text-xs font-semibold">Suspend</button>
+            <div class="flex gap-2 shrink-0">
+              <button type="button" data-user-uid="${s.id}" data-cur="${s.accountStatus || "active"}" data-next="active" class="user-state-btn px-3 py-1.5 rounded-xl bg-[#D1E7DD] hover:bg-[#badbcc] text-[#0F5132] text-xs font-semibold transition-colors">Activate</button>
+              <button type="button" data-user-uid="${s.id}" data-cur="${s.accountStatus || "active"}" data-next="suspended" class="user-state-btn px-3 py-1.5 rounded-xl bg-[#F8D7DA] hover:bg-[#f1aeb5] text-[#842029] text-xs font-semibold transition-colors">Suspend</button>
             </div>
           </div>
         `).join("");
@@ -348,11 +462,11 @@
 
       const logsEl = document.getElementById("audit-logs-list");
       logsEl.innerHTML = logs.length === 0
-        ? `<p class="py-3 font-sans text-sm text-[#5A605D]">No audit log entries recorded yet.</p>`
+        ? `<p class="py-3 font-sans text-sm text-slateMuted">No audit logs recorded yet.</p>`
         : logs.map((l) => `
-          <div class="py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-[#4A4F4D]">
-            <span><strong>${l.action}</strong> on ${l.targetCollection}/${l.targetId} ${l.newState ? `(${l.newState})` : ""}</span>
-            <span class="text-[#5A605D]">Actor: ${l.actorUid}</span>
+          <div class="py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-slateMuted">
+            <span><strong class="text-charcoal">${l.action}</strong> on ${l.targetCollection}/${l.targetId} ${l.newState ? `(${l.newState})` : ""}</span>
+            <span>Actor: ${l.actorUid}</span>
           </div>
         `).join("");
     }
@@ -363,7 +477,7 @@
         upiId: document.getElementById("set-upi-id").value,
         upiName: document.getElementById("set-upi-name").value
       });
-      notify("Platform UPI settings updated.");
+      notify("UPI payment settings updated.");
     });
 
     document.getElementById("announcement-form").addEventListener("submit", async (e) => {
@@ -373,7 +487,7 @@
         body: document.getElementById("ann-body").value
       });
       e.target.reset();
-      notify("Announcement published to student dashboards.");
+      notify("Announcement published.");
     });
 
     document.getElementById("certificate-form").addEventListener("submit", async (e) => {
@@ -393,7 +507,7 @@
         driveLink
       });
       e.target.reset();
-      notify(`Certificate issued! Verification Code: ${code}`);
+      notify(`Certificate issued! Code: ${code}`);
       await loadAll();
     });
 
