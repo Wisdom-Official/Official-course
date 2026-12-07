@@ -46,7 +46,7 @@
     <!-- Top Row: 1. Create Course | 2. Add Module | 3. Add Lesson -->
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
 
-      <!-- 1. Create Course (with ImgBB Intro / Preview Photo Direct URL) -->
+      <!-- 1. Create Course (with ImgBB Intro / Preview Photo Direct URL & Live Preview) -->
       <form id="create-course-form" class="bg-white rounded-2xl border border-[#E4E2DA] p-6 space-y-4">
         <h2 class="text-lg font-bold border-b border-[#ECEAE3] pb-2">1. Create Course</h2>
 
@@ -68,7 +68,11 @@
         <div>
           <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Course Intro / Preview Photo URL (ImgBB Direct Link)</label>
           <input id="crs-thumb" type="url" placeholder="https://i.ibb.co/..." class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm" />
-          <p class="text-[11px] text-[#5A605D] mt-1">Displays automatically on Home, Catalogue, Course Detail, and Student Dashboard cards.</p>
+          <div id="crs-thumb-preview-box" class="hidden mt-2 relative rounded-xl overflow-hidden border border-[#D4D1C7] h-28 bg-ivoryWarm">
+            <img id="crs-thumb-preview-img" src="" alt="Preview" class="w-full h-full object-cover" />
+            <span class="absolute top-1.5 right-1.5 px-2 py-0.5 rounded bg-black/65 text-white text-[10px] font-semibold">Live Thumbnail Preview</span>
+          </div>
+          <p class="text-[11px] text-[#5A605D] mt-1">Displays automatically on Home, Catalogue, Course Detail, Apply, and Student Dashboard cards.</p>
         </div>
 
         <div class="grid grid-cols-2 gap-3">
@@ -259,9 +263,14 @@
       </div>
     </section>
 
-    <!-- Existing Courses List with Edit Photo URL -->
+    <!-- Existing Courses List with Edit Photo URL & Instant Live Thumbnail Preview -->
     <section class="bg-white rounded-2xl border border-[#E4E2DA] p-6 space-y-4">
-      <h2 class="text-lg font-bold">Configured Courses &amp; Preview Photos</h2>
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 class="text-lg font-bold">Configured Courses &amp; Preview Photos</h2>
+          <p class="text-xs text-[#5A605D]">Paste any ImgBB direct image URL (<code class="font-mono">https://i.ibb.co/...</code>) to set or update the course thumbnail across all pages.</p>
+        </div>
+      </div>
       <div id="courses-table" class="divide-y divide-[#ECEAE3] text-sm"></div>
     </section>
   </main>
@@ -296,6 +305,26 @@
       alertEl.classList.remove("hidden");
       alertEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
+
+    // Live thumbnail preview while creating a course
+    const crsThumbInput = document.getElementById("crs-thumb");
+    const crsThumbPreviewBox = document.getElementById("crs-thumb-preview-box");
+    const crsThumbPreviewImg = document.getElementById("crs-thumb-preview-img");
+
+    crsThumbInput.addEventListener("input", () => {
+      const url = crsThumbInput.value.trim();
+      if (url && /^https?:\/\//i.test(url)) {
+        crsThumbPreviewImg.src = url;
+        crsThumbPreviewBox.classList.remove("hidden");
+      } else {
+        crsThumbPreviewBox.classList.add("hidden");
+        crsThumbPreviewImg.src = "";
+      }
+    });
+
+    crsThumbPreviewImg.addEventListener("error", () => {
+      crsThumbPreviewBox.classList.add("hidden");
+    });
 
     function normalizeVideoAsset(provider, rawValue) {
       const val = String(rawValue || "").trim();
@@ -547,14 +576,16 @@
         tableEl.innerHTML = `<p class="py-4 text-[#5A605D]">No courses created yet.</p>`;
       } else {
         tableEl.innerHTML = courses.map((c) => {
-          const thumb = String(c.thumbnailUrl || "").trim();
+          const thumb = String(c.thumbnailUrl || c.imageUrl || "").trim();
           return `
           <div class="py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
             <div class="flex items-center gap-3.5">
-              ${thumb
-                ? `<img src="${thumb}" alt="${c.title}" class="w-20 h-14 rounded-lg object-cover border border-[#E4E2DA] shrink-0" />`
-                : `<div class="w-20 h-14 rounded-lg bg-emeraldDeep/10 text-emeraldDeep flex items-center justify-center text-[10px] font-bold shrink-0">No Photo</div>`
-              }
+              <div id="thumb-preview-wrap-${c.courseId}" class="w-24 h-16 rounded-xl overflow-hidden border border-[#E4E2DA] shrink-0 bg-emeraldDeep/10 flex items-center justify-center">
+                ${thumb
+                  ? `<img src="${thumb}" alt="${c.title}" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML='<span class=\\'text-[10px] font-bold text-[#842029]\\'>Invalid URL</span>'" />`
+                  : `<span class="text-[10px] font-bold text-emeraldDeep">No Photo</span>`
+                }
+              </div>
               <div>
                 <p class="font-bold text-charcoal">${c.title} ${c.titleMl ? `(${c.titleMl})` : ""}</p>
                 <p class="text-xs text-[#5A605D]">
@@ -568,9 +599,10 @@
               <input
                 type="url"
                 id="thumb-edit-${c.courseId}"
+                data-live-thumb-id="${c.courseId}"
                 value="${thumb}"
                 placeholder="https://i.ibb.co/..."
-                class="px-3 py-1.5 rounded-xl border border-[#D4D1C7] text-xs w-52"
+                class="px-3 py-1.5 rounded-xl border border-[#D4D1C7] text-xs w-56"
               />
               <button type="button" data-save-thumb="${c.courseId}" class="px-3 py-1.5 rounded-xl bg-emeraldDeep text-white text-xs font-semibold hover:bg-forestGreen">
                 Update Photo
@@ -586,15 +618,38 @@
         `;
         }).join("");
 
+        // Instant live preview when pasting/editing ImgBB link in course row
+        tableEl.querySelectorAll("[data-live-thumb-id]").forEach((inp) => {
+          inp.addEventListener("input", () => {
+            const id = inp.getAttribute("data-live-thumb-id");
+            const wrap = document.getElementById(`thumb-preview-wrap-${id}`);
+            if (!wrap) return;
+            const val = inp.value.trim();
+            if (val && /^https?:\/\//i.test(val)) {
+              wrap.innerHTML = `<img src="${val}" alt="Preview" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML='<span class=\\'text-[10px] font-bold text-[#842029]\\'>Invalid URL</span>'" />`;
+            } else {
+              wrap.innerHTML = `<span class="text-[10px] font-bold text-emeraldDeep">No Photo</span>`;
+            }
+          });
+        });
+
         tableEl.querySelectorAll("[data-save-thumb]").forEach((btn) => {
           btn.addEventListener("click", async () => {
             const id = btn.getAttribute("data-save-thumb");
             const course = courses.find((x) => x.courseId === id);
             if (!course) return;
             const newThumb = document.getElementById(`thumb-edit-${id}`)?.value || "";
-            await createOrUpdateCourse(adminUser.uid, { ...course, thumbnailUrl: newThumb }, id);
-            notify("Course ImgBB preview photo updated across all course pages!");
-            await refreshCoursesAndModules();
+            btn.disabled = true;
+            btn.textContent = "Saving...";
+            try {
+              await createOrUpdateCourse(adminUser.uid, { ...course, thumbnailUrl: newThumb }, id);
+              notify("Course ImgBB preview photo updated across Home, Catalogue, Detail, Apply, and Student Dashboard!");
+              await refreshCoursesAndModules();
+            } catch (err) {
+              notify("Failed to update photo: " + err.message, false);
+              btn.disabled = false;
+              btn.textContent = "Update Photo";
+            }
           });
         });
 
@@ -630,6 +685,7 @@
           published: document.getElementById("crs-pub").checked
         });
         e.target.reset();
+        crsThumbPreviewBox.classList.add("hidden");
         notify("Course and ImgBB preview photo saved to Firestore!");
         await refreshCoursesAndModules();
       } catch (err) {
