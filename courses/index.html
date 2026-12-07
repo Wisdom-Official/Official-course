@@ -79,7 +79,7 @@
 </head>
 <body class="antialiased min-h-screen flex flex-col pb-20 md:pb-0">
 
-  <!-- Top Header -->
+  <!-- Top Header matching profile.html -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E5E1D8] shadow-[0_2px_12px_rgba(15,76,54,0.03)]">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-15 flex items-center justify-between gap-3">
       <a href="../index.html" class="flex items-center gap-2.5 shrink-0">
@@ -161,6 +161,7 @@
           </button>
         </div>
 
+        <!-- Drawer Auth Actions -->
         <div id="drawer-auth-content" class="mt-5 space-y-2.5">
           <p class="text-xs text-slateMuted mb-3 leading-relaxed">Sign in to your student account or register to enroll in courses.</p>
           <a href="../auth/login.html" class="block w-full text-center py-2.5 px-4 rounded-xl border border-[#D8D3C8] hover:bg-ivoryWarm text-xs font-semibold text-charcoal transition-colors">
@@ -171,6 +172,7 @@
           </a>
         </div>
 
+        <!-- Quick Links inside Drawer -->
         <div class="mt-6 pt-5 border-t border-[#ECE8DF] space-y-1">
           <p class="px-2 text-[10px] font-bold uppercase tracking-wider text-slateMuted mb-2">Quick Navigation</p>
           <a href="../index.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-charcoal hover:bg-ivoryWarm hover:text-emeraldDeep transition-colors">
@@ -274,17 +276,17 @@
       <div id="catalogue-grid" class="mt-6" aria-live="polite">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
           <div class="rounded-2xl border border-[#E5E1D8] bg-white p-5 animate-pulse space-y-4 shadow-soft">
-            <div class="h-40 rounded-xl bg-[#E5E1D8]/60"></div>
+            <div class="h-32 rounded-xl bg-[#E5E1D8]/60"></div>
             <div class="h-5 w-3/4 rounded bg-[#E5E1D8]"></div>
             <div class="h-12 w-full rounded bg-[#E5E1D8]/60"></div>
           </div>
           <div class="rounded-2xl border border-[#E5E1D8] bg-white p-5 animate-pulse space-y-4 hidden md:block shadow-soft">
-            <div class="h-40 rounded-xl bg-[#E5E1D8]/60"></div>
+            <div class="h-32 rounded-xl bg-[#E5E1D8]/60"></div>
             <div class="h-5 w-3/4 rounded bg-[#E5E1D8]"></div>
             <div class="h-12 w-full rounded bg-[#E5E1D8]/60"></div>
           </div>
           <div class="rounded-2xl border border-[#E5E1D8] bg-white p-5 animate-pulse space-y-4 hidden md:block shadow-soft">
-            <div class="h-40 rounded-xl bg-[#E5E1D8]/60"></div>
+            <div class="h-32 rounded-xl bg-[#E5E1D8]/60"></div>
             <div class="h-5 w-3/4 rounded bg-[#E5E1D8]"></div>
             <div class="h-12 w-full rounded bg-[#E5E1D8]/60"></div>
           </div>
@@ -307,7 +309,7 @@
     </div>
   </footer>
 
-  <!-- Mobile Bottom Navigation Bar -->
+  <!-- Reference-Style 5-Icon Mobile Bottom Navigation Bar (Courses Active) -->
   <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/98 backdrop-blur-md border-t border-[#E5E1D8] shadow-nav safe-bottom" aria-label="Mobile Bottom Navigation">
     <div class="grid grid-cols-5 items-center h-16 px-1">
       <a href="../student/index.html" class="flex flex-col items-center justify-center gap-1 py-1 text-slateMuted hover:text-emeraldDeep transition-colors">
@@ -349,6 +351,7 @@
     </div>
   </nav>
 
+  <!-- Immediate Standalone Drawer Script so menu button always works instantly -->
   <script>
     (function () {
       const drawerOverlay = document.getElementById("auth-drawer-overlay");
@@ -415,10 +418,6 @@
         });
       }
     });
-
-    function resolveCoursePreviewImage(course) {
-      return String(course?.thumbnailUrl || course?.imageUrl || "").trim();
-    }
 
     const DEMO_COURSES = [
       {
@@ -496,20 +495,19 @@
       gridEl.innerHTML = `
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           ${filtered.map((course) => {
-            const previewImg = resolveCoursePreviewImage(course);
-            const hasImage = Boolean(previewImg);
+            const hasImage = Boolean(course.imageUrl && course.imageUrl.trim());
             return `
-            <article class="group bg-white rounded-2xl border border-[#E5E1D8] overflow-hidden shadow-soft hover:shadow-cardHover transition-all flex flex-col">
-              <div class="${hasImage ? "h-48 bg-emeraldDark" : "h-36 bg-gradient-to-br from-emeraldRich via-emeraldDeep to-emeraldDark"} p-5 flex flex-col justify-between relative overflow-hidden">
+            <article class="bg-white rounded-2xl border border-[#E5E1D8] overflow-hidden shadow-soft hover:shadow-cardHover transition-all flex flex-col">
+              <div class="${hasImage ? "h-44 bg-emeraldDark" : "h-36 bg-gradient-to-br from-emeraldRich via-emeraldDeep to-emeraldDark"} p-5 flex flex-col justify-between relative overflow-hidden">
                 ${hasImage ? `
                   <img
-                    src="${previewImg}"
+                    src="${course.imageUrl}"
                     alt="${course.title || "Course cover"}"
-                    class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                    class="absolute inset-0 w-full h-full object-cover"
                     loading="lazy"
                     onerror="this.style.display='none'"
                   />
-                  <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/35 pointer-events-none"></div>
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/35 pointer-events-none"></div>
                 ` : ""}
                 <div class="relative z-10 flex items-center justify-between gap-2">
                   <span class="px-3 py-1 rounded-full ${hasImage ? "bg-black/45 backdrop-blur-xs" : "bg-white/15 backdrop-blur-xs"} text-white text-xs font-medium">
@@ -526,7 +524,7 @@
               </div>
 
               <div class="p-5 flex-1 flex flex-col">
-                <h2 class="text-base sm:text-lg font-bold text-charcoal leading-snug group-hover:text-emeraldDeep transition-colors">${course.title}</h2>
+                <h2 class="text-base sm:text-lg font-bold text-charcoal leading-snug">${course.title}</h2>
                 <p class="mt-2 text-xs sm:text-sm text-slateMuted leading-relaxed flex-1">${course.description || ""}</p>
 
                 <div class="mt-4 pt-3.5 border-t border-[#ECE8DF] space-y-2 text-xs text-slateMuted">
