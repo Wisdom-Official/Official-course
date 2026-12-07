@@ -1,14 +1,13 @@
 /**
  * FILE PATH: assets/js/services/storage-service.js
- * Base64 Encoding & Firestore Document Service + Single-Device Session Enforcement
- * Replaces external Firebase Storage with direct Base64 encoding stored in Cloud Firestore.
+ * Base64 Encoding, Google Drive Direct PDF Download Link Converter & Bulletproof Single-Device Session Guard
  */
 import {
   collection,
   doc,
   addDoc,
   getDoc,
-  updateDoc,
+  setDoc,
   onSnapshot,
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
@@ -16,7 +15,7 @@ import { signOut } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth
 import { auth, db } from "../firebase.js";
 
 const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp", "application/pdf"];
-const MAX_RAW_SIZE_BYTES = 2 * 1024 * 1024; // 2 MB raw before compression/encoding
+const MAX_RAW_SIZE_BYTES = 2 * 1024 * 1024;
 const SESSION_KEY = "ila_device_session_id";
 
 /**
@@ -33,6 +32,7 @@ export function getLocalSessionId() {
 
 /**
  * Registers this device as the sole active session in Firestore users/{uid}.
+ * Uses setDoc with merge:true so it never fails even if the user doc is newly created or missing fields.
  */
 export async function claimSingleDeviceSession(uid) {
   if (!uid) return null;
@@ -40,10 +40,15 @@ export async function claimSingleDeviceSession(uid) {
   localStorage.setItem(SESSION_KEY, sessionId);
 
   try {
-    await updateDoc(doc(db, "users", uid), {
-      activeSessionId: sessionId,
-      lastLoginAt: serverTimestamp()
-    });
+    await setDoc(
+      doc(db, "users", uid),
+      {
+        uid,
+        activeSessionId: sessionId,
+        lastLoginAt: serverTimestamp()
+      },
+      { merge: true }
+    );
   } catch (err) {
     console.warn("Session claim update notice:", err);
   }
@@ -51,27 +56,59 @@ export async function claimSingleDeviceSession(uid) {
 }
 
 /**
- * Real-time listener that immediately signs out the current browser
- * if another device logs into the same account and overwrites activeSessionId.
+ * Real-time listener that signs out the current browser ONLY when another device
+ * genuinely writes a different activeSessionId after login.
  */
 export function enforceSingleDeviceSession(uid, onForcedLogout = null) {
   if (!uid) return () => {};
-  const localSid = getLocalSessionId();
+  let isUnmounted = false;
 
-  return onSnapshot(doc(db, "users", uid), async (snap) => {
-    if (!snap.exists()) return;
+  const unsubscribe = onSnapshot(doc(db, "users", uid), async (snap) => {
+    if (isUnmounted || !snap.exists()) return;
     const data = snap.data();
-    if (data.activeSessionId && data.activeSessionId !== localSid) {
-      await signOut(auth);
+    const remoteSid = data.activeSessionId;
+    const localSid = localStorage.getItem(SESSION_KEY);
+
+    // Ignore if localSid is still initializing or if remoteSid hasn't been set yet
+    if (!remoteSid || !localSid) return;
+
+    if (remoteSid !== localSid) {
+      isUnmounted = true;
+      unsubscribe();
       localStorage.removeItem(SESSION_KEY);
+      await signOut(auth);
       if (typeof onForcedLogout === "function") {
         onForcedLogout();
       } else {
-        alert("Your account was signed in on another device. Only one active device is permitted at a time, so you have been logged out here.");
         window.location.href = "../auth/login.html?reason=concurrent_device";
       }
     }
   });
+
+  return () => {
+    isUnmounted = true;
+    unsubscribe();
+  };
+}
+
+/**
+ * Converts any Google Drive share link into a direct automatic file download URL.
+ * Example:
+ * https://drive.google.com/file/d/FILE_ID/view?usp=sharing
+ * -> https://drive.google.com/uc?export=download&id=FILE_ID
+ */
+export function convertGoogleDriveToDirectDownload(rawUrl) {
+  const clean = String(rawUrl || "").trim();
+  if (!clean) return "";
+
+  const fileIdMatch =
+    clean.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) ||
+    clean.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+
+  if (fileIdMatch && fileIdMatch[1]) {
+    return `https://drive.google.com/uc?export=download&id=${fileIdMatch[1]}`;
+  }
+  return clean;
 }
 
 /**
@@ -87,7 +124,6 @@ export async function fileToCompressedBase64(file) {
     throw new Error("File exceeds the 2 MB size limit.");
   }
 
-  // Compress images via HTML5 Canvas so Base64 stays lightweight (< 350 KB)
   if (file.type.startsWith("image/")) {
     return await new Promise((resolve, reject) => {
       const reader = new FileReader();
@@ -130,9 +166,8 @@ export async function fileToCompressedBase64(file) {
     });
   }
 
-  // For PDFs (must be < 650 KB raw so Base64 stays under 900 KB)
   if (file.size > 650 * 1024) {
-    throw new Error("PDF documents must be under 650 KB for Base64 Firestore storage (or upload as a JPG/PNG photo).");
+    throw new Error("PDF documents must be under 650 KB for Base64 Firestore storage (or use a Google Drive share link).");
   }
 
   return await new Promise((resolve, reject) => {
@@ -149,10 +184,6 @@ export async function fileToCompressedBase64(file) {
   });
 }
 
-/**
- * Encodes a scholarship supporting document into Base64 and stores it in Firestore `encodedDocuments`.
- * Returns the Firestore document reference string (`b64doc:{docId}`).
- */
 export async function uploadScholarshipDocument(studentUid, courseId, file) {
   const encoded = await fileToCompressedBase64(file);
 
@@ -169,9 +200,6 @@ export async function uploadScholarshipDocument(studentUid, courseId, file) {
   return `b64doc:${docRef.id}`;
 }
 
-/**
- * Encodes a lesson PDF/image into Base64 in Firestore `encodedDocuments`.
- */
 export async function uploadLessonBase64Material(adminUid, courseId, file) {
   const encoded = await fileToCompressedBase64(file);
 
@@ -188,9 +216,6 @@ export async function uploadLessonBase64Material(adminUid, courseId, file) {
   return `b64doc:${docRef.id}`;
 }
 
-/**
- * Resolves a Base64 Firestore document reference (`b64doc:{id}`) or raw Data URL.
- */
 export async function resolveProtectedFileUrl(storageOrDocPath) {
   if (!storageOrDocPath) return null;
   if (storageOrDocPath.startsWith("data:")) {
@@ -204,5 +229,5 @@ export async function resolveProtectedFileUrl(storageOrDocPath) {
     }
     return snap.data().base64Data;
   }
-  return storageOrDocPath;
+  return convertGoogleDriveToDirectDownload(storageOrDocPath);
 }
