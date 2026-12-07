@@ -178,7 +178,7 @@
           <a href="#contact" class="text-sm font-medium text-charcoal/85 hover:text-emeraldDeep transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-goldMuted hover:after:w-full after:transition-all">Contact</a>
         </nav>
 
-        <!-- Desktop Auth Actions (Updates dynamically if user is already logged in via Firebase Auth) -->
+        <!-- Desktop Auth Actions -->
         <div id="desktop-auth-actions" class="hidden lg:flex items-center gap-3.5">
           <a href="./auth/login.html" data-route-pending="Login Page (Next Step)" class="px-4 py-2.5 text-sm font-semibold text-emeraldDeep hover:bg-emeraldDeep/5 rounded-xl transition-colors">
             Login
@@ -234,7 +234,6 @@
          HERO SECTION
          ====================================================================== -->
     <section id="home" class="relative islamic-geo-bg border-b border-[#E5E1D8] py-16 sm:py-24 lg:py-28 overflow-hidden">
-      <!-- Subtle Decorative Blur Orbs -->
       <div class="absolute -top-24 -left-24 w-96 h-96 bg-emeraldDeep/5 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
       <div class="absolute -bottom-24 right-0 w-96 h-96 bg-goldMuted/10 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
 
@@ -277,7 +276,6 @@
 
           <div class="lg:col-span-5">
             <div class="relative bg-white/95 backdrop-blur-sm rounded-3xl border border-[#E5E1D8] p-6 sm:p-8 shadow-card">
-              <!-- Top Gold Gradient Accent Line -->
               <div class="w-20 h-1.5 bg-gradient-to-r from-goldMuted to-goldBright rounded-full mb-6"></div>
 
               <div class="aspect-[4/3] rounded-2xl bg-gradient-to-br from-emeraldRich via-emeraldDeep to-emeraldDark islamic-geo-dark p-6 sm:p-8 flex flex-col items-center justify-center text-center relative overflow-hidden shadow-inner ring-1 ring-inset ring-white/10">
@@ -491,22 +489,21 @@
 
         <!-- Dynamic Firestore Course Container -->
         <div id="courses-container" class="mt-10" aria-live="polite">
-          <!-- Loading Skeleton initially shown while querying Firestore -->
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7" aria-label="Loading courses from Firestore">
             <div class="rounded-2xl border border-[#E5E1D8] bg-ivoryWarm p-6 animate-pulse space-y-4">
-              <div class="h-40 rounded-xl bg-[#E5E1D8]/70"></div>
+              <div class="h-44 rounded-xl bg-[#E5E1D8]/70"></div>
               <div class="h-4 w-24 rounded bg-[#E5E1D8]"></div>
               <div class="h-6 w-3/4 rounded bg-[#E5E1D8]"></div>
               <div class="h-14 w-full rounded bg-[#E5E1D8]/70"></div>
             </div>
             <div class="rounded-2xl border border-[#E5E1D8] bg-ivoryWarm p-6 animate-pulse space-y-4 hidden md:block">
-              <div class="h-40 rounded-xl bg-[#E5E1D8]/70"></div>
+              <div class="h-44 rounded-xl bg-[#E5E1D8]/70"></div>
               <div class="h-4 w-24 rounded bg-[#E5E1D8]"></div>
               <div class="h-6 w-3/4 rounded bg-[#E5E1D8]"></div>
               <div class="h-14 w-full rounded bg-[#E5E1D8]/70"></div>
             </div>
             <div class="rounded-2xl border border-[#E5E1D8] bg-ivoryWarm p-6 animate-pulse space-y-4 hidden lg:block">
-              <div class="h-40 rounded-xl bg-[#E5E1D8]/70"></div>
+              <div class="h-44 rounded-xl bg-[#E5E1D8]/70"></div>
               <div class="h-4 w-24 rounded bg-[#E5E1D8]"></div>
               <div class="h-6 w-3/4 rounded bg-[#E5E1D8]"></div>
               <div class="h-14 w-full rounded bg-[#E5E1D8]/70"></div>
@@ -587,7 +584,6 @@
     <section id="scholarships" class="py-18 sm:py-24 bg-white border-b border-[#E5E1D8]">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="rounded-3xl bg-gradient-to-br from-emeraldRich via-emeraldDeep to-emeraldDark islamic-geo-dark text-white p-8 sm:p-12 lg:p-14 relative overflow-hidden shadow-card ring-1 ring-goldMuted/25">
-          <!-- Decorative Islamic Star Vector -->
           <svg class="hidden md:block absolute -right-12 -bottom-12 w-80 h-80 text-goldBright/15 pointer-events-none" viewBox="0 0 200 200" fill="none" aria-hidden="true">
             <rect x="35" y="35" width="130" height="130" stroke="currentColor" stroke-width="2" />
             <rect x="35" y="35" width="130" height="130" transform="rotate(45 100 100)" stroke="currentColor" stroke-width="2" />
@@ -983,7 +979,6 @@
     import { auth } from "./assets/js/firebase.js";
     import { fetchPublishedCourses } from "./assets/js/services/course-service.js";
 
-    // Apply Brand & Contact Settings
     document.querySelectorAll('[data-brand-name]').forEach((el) => {
       el.textContent = SITE_SETTINGS.academyName;
     });
@@ -997,7 +992,6 @@
       document.getElementById('contact-phone-display').textContent = SITE_SETTINGS.supportPhone;
     }
 
-    // Observe Firebase Auth state so signed-in users see a quick link to Student Portal
     onAuthStateChanged(auth, (user) => {
       if (user) {
         const desktopActions = document.getElementById('desktop-auth-actions');
@@ -1020,7 +1014,6 @@
       }
     });
 
-    // Accessible Modal Controller
     const InfoModal = (() => {
       const modal = document.getElementById('info-modal');
       const titleEl = document.getElementById('info-modal-title');
@@ -1056,8 +1049,6 @@
     })();
     window.InfoModal = InfoModal;
 
-    // Navigation links must navigate to their real href.
-    // Do not intercept them with the old "Page Scheduled" modal.
     function bindPendingRouteLinks() {
       document.querySelectorAll('[data-route-pending]').forEach((link) => {
         link.removeAttribute('data-route-pending');
@@ -1072,7 +1063,6 @@
       );
     });
 
-    // Mobile Menu Toggle
     (() => {
       const menuBtn = document.getElementById('mobile-menu-btn');
       const drawer = document.getElementById('mobile-nav-drawer');
@@ -1096,7 +1086,6 @@
       });
     })();
 
-    // Accessible FAQ Accordion
     document.querySelectorAll('.faq-trigger').forEach((trigger) => {
       trigger.addEventListener('click', () => {
         const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
@@ -1109,7 +1098,10 @@
       });
     });
 
-    // Featured Courses Renderer (Connected to Cloud Firestore)
+    function resolveCoursePreviewImage(course) {
+      return String(course?.thumbnailUrl || course?.imageUrl || '').trim();
+    }
+
     const CourseCatalogue = (() => {
       const container = document.getElementById('courses-container');
       const banner = document.getElementById('demo-mode-banner');
@@ -1206,11 +1198,24 @@
 
         container.innerHTML = `
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-            ${visibleCourses.map((course) => `
+            ${visibleCourses.map((course) => {
+              const previewImg = resolveCoursePreviewImage(course);
+              const hasImage = Boolean(previewImg);
+              return `
               <article class="group bg-white rounded-3xl border border-[#E5E1D8] hover:border-emeraldDeep/35 overflow-hidden shadow-soft hover:shadow-cardHover transition-all duration-300 flex flex-col">
-                <div class="h-44 bg-gradient-to-br from-emeraldRich via-emeraldDeep to-emeraldDark islamic-geo-dark p-6 flex flex-col justify-between relative overflow-hidden">
+                <div class="${hasImage ? 'h-48 sm:h-52 bg-emeraldDark' : 'h-44 bg-gradient-to-br from-emeraldRich via-emeraldDeep to-emeraldDark islamic-geo-dark'} p-6 flex flex-col justify-between relative overflow-hidden">
+                  ${hasImage ? `
+                    <img
+                      src="${previewImg}"
+                      alt="${course.title || 'Course preview'}"
+                      class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                      loading="lazy"
+                      onerror="this.style.display='none'"
+                    />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/35 pointer-events-none"></div>
+                  ` : ''}
                   <div class="flex items-center justify-between gap-2 relative z-10">
-                    <span class="px-3 py-1 rounded-full bg-white/15 backdrop-blur-xs border border-white/15 text-white text-xs font-semibold">
+                    <span class="px-3 py-1 rounded-full ${hasImage ? 'bg-black/45 backdrop-blur-xs' : 'bg-white/15 backdrop-blur-xs'} border border-white/15 text-white text-xs font-semibold">
                       ${course.language || 'Malayalam'}
                     </span>
                     ${isDemo ? `<span class="px-3 py-1 rounded-full bg-gradient-to-r from-goldBright to-goldMuted text-charcoal text-[11px] font-extrabold uppercase shadow-xs">Demo Sample</span>` : ''}
@@ -1260,15 +1265,15 @@
                   </div>
                 </div>
               </article>
-            `).join('')}
+            `;
+            }).join('')}
           </div>
         `;
 
         container.querySelectorAll('.view-course-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
             const cid = btn.getAttribute('data-course-id');
-            // Open the actual course details route and pass the selected course ID.
-            window.location.href = `./courses/detail.html?id=${encodeURIComponent(cid)}`;
+            window.location.href = `./courses/detail.html?id=${encodeURIComponent(cid)}${isDemo ? '&demo=1' : ''}`;
           });
         });
       }
@@ -1301,7 +1306,7 @@
         } catch (err) {
           console.warn('Firestore courses query notice:', err);
           if (err.code === 'permission-denied') {
-            renderError('Firestore permission denied. Please publish the Firestore Security Rules (we will provide the complete rules file after building all pages).');
+            renderError('Firestore permission denied. Please publish the Firestore Security Rules.');
           } else {
             renderError('Could not load courses from Cloud Firestore yet. You can preview the card layout using Demo Mode.');
           }
