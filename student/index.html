@@ -1,10 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- FILE PATH: student/learn.html -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Course Player, Study Material Download &amp; Final Exam — Islamic Learning Academy</title>
+  <title>Student Dashboard — Islamic Learning Academy</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230F4C36'/%3E%3Cstop offset='100%25' stop-color='%2308291D'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Crect x='18' y='18' width='28' height='28' fill='none' stroke='%23E2B14C' stroke-width='3'/%3E%3Crect x='18' y='18' width='28' height='28' transform='rotate(45 32 32)' fill='none' stroke='%23E2B14C' stroke-width='3'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -57,7 +56,7 @@
       background: linear-gradient(135deg, #146146 0%, #0F4C36 60%, #0A3827 100%);
       transition: all 0.2s ease;
     }
-    .btn-emerald-gradient:hover:not(:disabled) {
+    .btn-emerald-gradient:hover {
       background: linear-gradient(135deg, #187252 0%, #12583F 60%, #0C422E 100%);
       transform: translateY(-1px);
       box-shadow: 0 8px 20px -4px rgba(15, 76, 54, 0.3);
@@ -69,106 +68,92 @@
     .safe-bottom {
       padding-bottom: env(safe-area-inset-bottom, 0px);
     }
-    /* Custom Scrollbar for Curriculum List */
-    .curriculum-scroll::-webkit-scrollbar {
-      width: 5px;
-    }
-    .curriculum-scroll::-webkit-scrollbar-track {
-      background: #FBF9F5;
-    }
-    .curriculum-scroll::-webkit-scrollbar-thumb {
-      background: #D8D3C8;
-      border-radius: 10px;
-    }
   </style>
 </head>
 <body class="antialiased min-h-screen flex flex-col pb-20 md:pb-0">
 
-  <!-- Top Student Header (Consistent with index.html) -->
+  <!-- Top Student Header -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E5E1D8] shadow-[0_2px_12px_rgba(15,76,54,0.03)]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-15 py-2.5 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3 min-w-0">
-        <a href="./index.html" class="w-9 h-9 rounded-xl bg-ivoryWarm border border-[#E5E1D8] hover:border-emeraldDeep/40 hover:bg-emeraldDeep/5 flex items-center justify-center text-charcoal hover:text-emeraldDeep transition-all shrink-0" title="Back to Dashboard">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-15 flex items-center justify-between gap-3">
+      <a href="../index.html" class="flex items-center gap-2.5 group shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emeraldRich via-emeraldDeep to-emeraldDark flex items-center justify-center text-goldBright shadow-xs ring-1 ring-goldMuted/25">
+          <svg class="w-5 h-5" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect x="7" y="7" width="18" height="18" stroke="currentColor" stroke-width="1.8" />
+            <rect x="7" y="7" width="18" height="18" transform="rotate(45 16 16)" stroke="currentColor" stroke-width="1.8" />
           </svg>
-        </a>
-        <div class="min-w-0">
-          <div class="flex items-center gap-1.5">
-            <span class="text-[10px] font-bold text-emeraldDeep uppercase tracking-wider">Course Classroom</span>
-          </div>
-          <h1 id="header-course-title" class="font-display font-bold text-xs sm:text-sm text-charcoal truncate tracking-tight">Loading Course...</h1>
         </div>
-      </div>
+        <div class="leading-tight">
+          <span data-brand-name class="font-display font-bold text-sm text-charcoal block tracking-tight">Islamic Learning Academy</span>
+          <span class="text-[10px] font-bold text-emeraldDeep uppercase tracking-wider">Student Portal</span>
+        </div>
+      </a>
 
       <!-- Desktop 5-Item Navigation -->
-      <nav class="hidden lg:flex items-center gap-1" aria-label="Student Navigation">
-        <a href="./index.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-slateMuted hover:text-emeraldDeep hover:bg-ivoryWarm flex items-center gap-1.5 transition-all">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+      <nav class="hidden md:flex items-center gap-1.5" aria-label="Student Navigation">
+        <a href="./index.html" class="nav-pill-active px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M11.47 3.84a.75.75 0 011.06 0l8.69 8.69a.75.75 0 101.06-1.06l-8.689-8.69a2.25 2.25 0 00-3.182 0l-8.69 8.69a.75.75 0 001.061 1.06l8.69-8.69z" />
+            <path d="M12 5.432l8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 01-.75-.75v-4.5a.75.75 0 00-.75-.75h-3a.75.75 0 00-.75.75V21a.75.75 0 01-.75.75H5.625a1.875 1.875 0 01-1.875-1.875v-6.198a2.29 2.29 0 00.091-.086L12 5.43z" />
           </svg>
           <span>Home</span>
         </a>
-        <a href="../courses/index.html" class="nav-pill-active px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <a href="../courses/index.html" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slateMuted hover:text-emeraldDeep hover:bg-ivoryWarm flex items-center gap-1.5 transition-all">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
           </svg>
           <span>Courses</span>
         </a>
-        <a href="./applications.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-slateMuted hover:text-emeraldDeep hover:bg-ivoryWarm flex items-center gap-1.5 transition-all">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <a href="./applications.html" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slateMuted hover:text-emeraldDeep hover:bg-ivoryWarm flex items-center gap-1.5 transition-all">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25z" />
           </svg>
           <span>Apply</span>
         </a>
-        <a href="./certificates.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-slateMuted hover:text-emeraldDeep hover:bg-ivoryWarm flex items-center gap-1.5 transition-all">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <a href="./certificates.html" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slateMuted hover:text-emeraldDeep hover:bg-ivoryWarm flex items-center gap-1.5 transition-all">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 01-.982-3.172M9.497 14.25a7.454 7.454 0 00.981-3.172M5.25 4.236c-.982.143-1.954.317-2.916.52A6.003 6.003 0 007.73 9.728M5.25 4.236V4.5c0 2.108.966 3.99 2.48 5.228M5.25 4.236V2.721C7.456 2.41 9.71 2.25 12 2.25c2.291 0 4.545.16 6.75.47v1.516M7.73 9.728a6.726 6.726 0 002.748 1.35m8.272-6.842V4.5c0 2.108-.966 3.99-2.48 5.228m2.48-5.492a46.32 46.32 0 012.916.52 6.003 6.003 0 01-5.395 4.972m0 0a6.726 6.726 0 01-2.749 1.35m0 0a6.772 6.772 0 01-3.044 0" />
           </svg>
           <span>Awards</span>
         </a>
-        <a href="./profile.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-slateMuted hover:text-emeraldDeep hover:bg-ivoryWarm flex items-center gap-1.5 transition-all">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <a href="./profile.html" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slateMuted hover:text-emeraldDeep hover:bg-ivoryWarm flex items-center gap-1.5 transition-all">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
           </svg>
           <span>Profile</span>
         </a>
       </nav>
 
-      <!-- Progress Pill -->
-      <div id="progress-pill" class="text-[11px] font-bold px-3 py-1.5 rounded-full bg-emeraldDeep/10 text-emeraldDeep border border-emeraldDeep/15 shrink-0">
-        0% Done
-      </div>
+      <button id="logout-btn" type="button" class="px-3 py-1.5 rounded-xl border border-[#D8D3C8] hover:bg-ivoryWarm text-xs font-semibold text-charcoal transition-colors shrink-0">
+        Logout
+      </button>
     </div>
   </header>
 
-  <main id="player-root" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-7">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 animate-pulse">
-      <div class="lg:col-span-8 space-y-4">
-        <div class="aspect-video bg-[#E5E1D8]/70 rounded-2xl"></div>
-        <div class="h-28 bg-white rounded-2xl border border-[#E5E1D8]"></div>
-      </div>
-      <div class="lg:col-span-4 h-80 bg-white rounded-2xl border border-[#E5E1D8]"></div>
+  <main id="dashboard-root" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <div class="p-6 rounded-2xl bg-white border border-[#E5E1D8] animate-pulse space-y-3 shadow-soft">
+      <div class="h-5 w-44 bg-[#E5E1D8] rounded"></div>
+      <div class="h-4 w-64 bg-[#E5E1D8]/70 rounded"></div>
     </div>
   </main>
 
-  <!-- Mobile Bottom Navigation Bar (Matching index.html) -->
+  <!-- Mobile Bottom Navigation Bar -->
   <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/98 backdrop-blur-md border-t border-[#E5E1D8] shadow-nav safe-bottom" aria-label="Mobile Bottom Navigation">
     <div class="grid grid-cols-5 items-center h-16 px-1">
-      <a href="./index.html" class="flex flex-col items-center justify-center gap-1 py-1 text-slateMuted hover:text-emeraldDeep transition-colors">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
-        </svg>
-        <span class="text-[11px] font-medium leading-tight">Home</span>
-      </a>
-
-      <a href="../courses/index.html" class="flex flex-col items-center justify-center gap-0.5 py-1 text-emeraldDeep">
+      <a href="./index.html" class="flex flex-col items-center justify-center gap-0.5 py-1 text-emeraldDeep">
         <span class="nav-pill-active px-3.5 py-1 rounded-full flex items-center justify-center">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M11.25 4.533A9.707 9.707 0 006 3a9.735 9.735 0 00-3.25.555.75.75 0 00-.5.707v14.25a.75.75 0 001 .707A8.237 8.237 0 016 18.75c1.995 0 3.823.707 5.25 1.886V4.533zM12.75 20.636A8.214 8.214 0 0118 18.75c.966 0 1.89.166 2.75.47a.75.75 0 001-.708V4.262a.75.75 0 00-.5-.707A9.735 9.735 0 0018 3a9.707 9.707 0 00-5.25 1.533v16.103z" />
+            <path d="M11.47 3.84a.75.75 0 011.06 0l8.69 8.69a.75.75 0 101.06-1.06l-8.689-8.69a2.25 2.25 0 00-3.182 0l-8.69 8.69a.75.75 0 001.061 1.06l8.69-8.69z" />
+            <path d="M12 5.432l8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 01-.75-.75v-4.5a.75.75 0 00-.75-.75h-3a.75.75 0 00-.75.75V21a.75.75 0 01-.75.75H5.625a1.875 1.875 0 01-1.875-1.875v-6.198a2.29 2.29 0 00.091-.086L12 5.43z" />
           </svg>
         </span>
-        <span class="text-[11px] font-bold leading-tight">Courses</span>
+        <span class="text-[11px] font-bold leading-tight">Home</span>
+      </a>
+
+      <a href="../courses/index.html" class="flex flex-col items-center justify-center gap-1 py-1 text-slateMuted hover:text-emeraldDeep transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+        </svg>
+        <span class="text-[11px] font-medium leading-tight">Courses</span>
       </a>
 
       <a href="./applications.html" class="flex flex-col items-center justify-center gap-1 py-1 text-slateMuted hover:text-emeraldDeep transition-colors">
@@ -195,859 +180,34 @@
   </nav>
 
   <script type="module">
-    import {
-      collection,
-      doc,
-      getDoc,
-      setDoc,
-      query,
-      where,
-      getDocs,
-      serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
-    import { db } from "../assets/js/firebase.js";
-    import { observeAuthState } from "../assets/js/services/auth-service.js";
-    import { fetchCourseProgress, markLessonProgress } from "../assets/js/services/progress-service.js";
-    import { resolveProtectedFileUrl, convertGoogleDriveToDirectDownload, enforceSingleDeviceSession } from "../assets/js/services/storage-service.js";
+    import { SITE_SETTINGS } from "../assets/js/firebase-config.js";
+    import { observeAuthState, logoutAccount } from "../assets/js/services/auth-service.js";
+    import { getUserProfile } from "../assets/js/services/user-service.js";
+    import { fetchPublishedCourses } from "../assets/js/services/course-service.js";
+    import { fetchStudentEnrollments, fetchStudentApplications } from "../assets/js/services/enrollment-service.js";
+    import { fetchAllStudentProgress, fetchPublishedAnnouncements } from "../assets/js/services/progress-service.js";
 
-    const params = new URLSearchParams(window.location.search);
-    const courseId = params.get("course");
-    const requestedLessonId = params.get("lesson");
-    const root = document.getElementById("player-root");
+    document.querySelectorAll("[data-brand-name]").forEach((el) => el.textContent = SITE_SETTINGS.academyName);
 
-    let currentUser = null;
-    let courseData = null;
-    let modules = [];
-    let orderedLessons = [];
-    let progressMap = new Map();
-    let activeLesson = null;
-    let viewMode = "lesson";
-    let existingExamResult = null;
+    document.getElementById("logout-btn").addEventListener("click", async () => {
+      await logoutAccount();
+      window.location.href = "../auth/login.html";
+    });
 
-    let ytPlayer = null;
-    let monitorInterval = null;
-    let maxWatchedSeconds = 0;
-    let videoFinished = false;
+    const root = document.getElementById("dashboard-root");
 
-    // Interactive Step-by-Step Lesson Quiz Runtime State
-    let activeQuizQuestions = [];
-    let activeQuizSetNumber = 1;
-    let currentQuizStep = 0;
-    let quizAnswersLog = []; // { questionIndex, selectedIndex, isCorrect }
-    let quizCompletedWithFullMarks = false;
-
-    function loadYouTubeIframeAPI() {
-      return new Promise((resolve) => {
-        if (window.YT && window.YT.Player) {
-          resolve(window.YT);
-          return;
-        }
-        const existing = document.getElementById("yt-iframe-api");
-        if (!existing) {
-          const tag = document.createElement("script");
-          tag.id = "yt-iframe-api";
-          tag.src = "https://www.youtube.com/iframe_api";
-          document.head.appendChild(tag);
-        }
-        const prevReady = window.onYouTubeIframeAPIReady;
-        window.onYouTubeIframeAPIReady = () => {
-          if (typeof prevReady === "function") prevReady();
-          resolve(window.YT);
-        };
-      });
-    }
-
-    function cleanupPlayerMonitor() {
-      if (monitorInterval) {
-        clearInterval(monitorInterval);
-        monitorInterval = null;
+    function badgeForStatus(status) {
+      const s = String(status || "").toLowerCase();
+      if (["active", "approved", "completed"].includes(s)) {
+        return `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#D1E7DD] text-[#0F5132] capitalize">${s.replace(/_/g, " ")}</span>`;
       }
-      if (ytPlayer && typeof ytPlayer.destroy === "function") {
-        try { ytPlayer.destroy(); } catch (e) {}
-        ytPlayer = null;
+      if (["more_info_required", "awaiting_approval"].includes(s)) {
+        return `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#FFF3CD] text-[#664D03] capitalize">${s.replace(/_/g, " ")}</span>`;
       }
-    }
-
-    function extractYouTubeId(input) {
-      const raw = String(input || "").trim();
-      if (!raw) return "";
-      const regExp = /(?:youtube\.com\/(?:watch\?v=|embed\/|v\/|shorts\/|live\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
-      const match = raw.match(regExp);
-      if (match && match[1]) return match[1];
-      return raw;
-    }
-
-    function isLessonUnlocked(lessonIndex) {
-      if (lessonIndex <= 0) return true;
-      const prevLesson = orderedLessons[lessonIndex - 1];
-      return Boolean(progressMap.get(prevLesson?.lessonId)?.completed);
-    }
-
-    function allLessonsCompleted() {
-      return orderedLessons.length > 0 && orderedLessons.every((l) => Boolean(progressMap.get(l.lessonId)?.completed));
-    }
-
-    function pickRandomQuizSet(quizSets) {
-      if (!Array.isArray(quizSets) || quizSets.length === 0) return null;
-      const validSets = quizSets.filter((s) => Array.isArray(s.questions) && s.questions.length > 0);
-      if (validSets.length === 0) return null;
-      const randomIndex = Math.floor(Math.random() * validSets.length);
-      return {
-        setNumber: validSets[randomIndex].setNumber || randomIndex + 1,
-        questions: validSets[randomIndex].questions
-      };
-    }
-
-    function initLessonQuizSession(lesson) {
-      const hasQuiz = Array.isArray(lesson?.quizSets) && lesson.quizSets.some((s) => s.questions?.length > 0);
-      if (!hasQuiz) {
-        activeQuizQuestions = [];
-        activeQuizSetNumber = 1;
-        currentQuizStep = 0;
-        quizAnswersLog = [];
-        quizCompletedWithFullMarks = true;
-        return;
+      if (["rejected", "suspended", "revoked", "disabled"].includes(s)) {
+        return `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#F8D7DA] text-[#842029] capitalize">${s.replace(/_/g, " ")}</span>`;
       }
-      const chosen = pickRandomQuizSet(lesson.quizSets);
-      activeQuizSetNumber = chosen.setNumber;
-      activeQuizQuestions = chosen.questions;
-      currentQuizStep = 0;
-      quizAnswersLog = [];
-      quizCompletedWithFullMarks = Boolean(progressMap.get(lesson.lessonId)?.completed);
-    }
-
-    function showPlayerNotice(text, type = "warning") {
-      const banner = document.getElementById("player-guard-notice");
-      if (!banner) return;
-      banner.className = type === "success"
-        ? "p-3 rounded-xl bg-[#D1E7DD] border border-[#A8D5BE] text-xs font-semibold text-[#0F5132] flex items-center gap-2"
-        : "p-3 rounded-xl bg-[#FFF8E6] border border-goldMuted/60 text-xs font-semibold text-[#664D03] flex items-center gap-2";
-      banner.textContent = text;
-      banner.classList.remove("hidden");
-    }
-
-    function updateWatchProgressUI(currentSec, durationSec) {
-      const bar = document.getElementById("watch-progress-bar");
-      const label = document.getElementById("watch-progress-text");
-      const pctBadge = document.getElementById("watch-progress-pct");
-      if (!bar || !label || !durationSec || durationSec <= 0) return;
-
-      const pct = Math.min(100, Math.round((maxWatchedSeconds / durationSec) * 100));
-      bar.style.width = `${pct}%`;
-      if (pctBadge) pctBadge.textContent = `${pct}%`;
-      label.textContent = `1.0x Speed Locked • Forward Skip Disabled`;
-    }
-
-    async function completeLessonAndUnlockNext(quizScore = null) {
-      if (!activeLesson || !currentUser) return;
-
-      await markLessonProgress({
-        studentUid: currentUser.uid,
-        courseId,
-        lessonId: activeLesson.lessonId,
-        completed: true,
-        lastPosition: Math.floor(maxWatchedSeconds)
-      });
-
-      progressMap.set(activeLesson.lessonId, {
-        completed: true,
-        lastPosition: Math.floor(maxWatchedSeconds),
-        quizScore
-      });
-
-      updateProgressHeader();
-
-      const currentIdx = orderedLessons.findIndex((l) => l.lessonId === activeLesson.lessonId);
-      if (currentIdx >= 0 && currentIdx + 1 < orderedLessons.length) {
-        activeLesson = orderedLessons[currentIdx + 1];
-        initLessonQuizSession(activeLesson);
-      }
-
-      await renderPlayer();
-      showPlayerNotice("Lesson completed with full marks! The next lesson is now unlocked.", "success");
-    }
-
-    async function handleVideoEnded() {
-      videoFinished = true;
-      const hasOptionalQuiz = activeQuizQuestions.length > 0;
-      const alreadyCompleted = Boolean(progressMap.get(activeLesson.lessonId)?.completed);
-
-      if (hasOptionalQuiz && !alreadyCompleted) {
-        const quizSection = document.getElementById("lesson-quiz-section");
-        if (quizSection) {
-          quizSection.classList.remove("hidden");
-          quizSection.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
-        showPlayerNotice("Class completed! Score 100% (all questions correct) in the lesson quiz below to unlock the next lesson.", "warning");
-      } else {
-        await completeLessonAndUnlockNext();
-      }
-    }
-
-    async function initProtectedYouTubePlayer(lesson) {
-      cleanupPlayerMonitor();
-      videoFinished = Boolean(progressMap.get(lesson.lessonId)?.completed);
-
-      const rawAsset = (lesson.videoAssetId || "").trim();
-      if (!rawAsset) return;
-
-      const videoId = extractYouTubeId(rawAsset);
-      const savedProgress = progressMap.get(lesson.lessonId);
-      const alreadyCompleted = Boolean(savedProgress?.completed);
-      maxWatchedSeconds = alreadyCompleted ? 999999 : (Number(savedProgress?.lastPosition) || 0);
-
-      const YT = await loadYouTubeIframeAPI();
-
-      ytPlayer = new YT.Player("yt-player-frame", {
-        videoId,
-        playerVars: {
-          rel: 0,
-          modestbranding: 1,
-          playsinline: 1,
-          disablekb: 1
-        },
-        events: {
-          onReady: (event) => {
-            event.target.setPlaybackRate(1);
-            if (!alreadyCompleted && maxWatchedSeconds > 2) {
-              event.target.seekTo(maxWatchedSeconds, true);
-            }
-          },
-          onPlaybackRateChange: (event) => {
-            if (event.data !== 1) {
-              event.target.setPlaybackRate(1);
-              showPlayerNotice("Playback speed is locked to 1x so the lesson is studied properly.");
-            }
-          },
-          onStateChange: async (event) => {
-            if (event.data === YT.PlayerState.PLAYING) {
-              if (event.target.getPlaybackRate() !== 1) {
-                event.target.setPlaybackRate(1);
-              }
-              if (!monitorInterval) {
-                monitorInterval = setInterval(() => {
-                  if (!ytPlayer || typeof ytPlayer.getCurrentTime !== "function") return;
-                  if (ytPlayer.getPlayerState() !== YT.PlayerState.PLAYING) return;
-
-                  if (ytPlayer.getPlaybackRate() !== 1) {
-                    ytPlayer.setPlaybackRate(1);
-                    showPlayerNotice("Fast playback (2x) is disabled for this course.");
-                  }
-
-                  const current = ytPlayer.getCurrentTime();
-                  const duration = ytPlayer.getDuration();
-
-                  if (!alreadyCompleted && current > maxWatchedSeconds + 2.5) {
-                    ytPlayer.seekTo(maxWatchedSeconds, true);
-                    showPlayerNotice("Forward skipping is disabled. Watch the complete lesson in order.");
-                    return;
-                  }
-
-                  if (current > maxWatchedSeconds) {
-                    maxWatchedSeconds = current;
-                  }
-                  updateWatchProgressUI(current, duration);
-                }, 700);
-              }
-            } else if (event.data === YT.PlayerState.ENDED) {
-              const duration = ytPlayer.getDuration();
-              if (alreadyCompleted || maxWatchedSeconds >= duration - 4) {
-                maxWatchedSeconds = duration;
-                updateWatchProgressUI(duration, duration);
-                await handleVideoEnded();
-              } else {
-                ytPlayer.seekTo(maxWatchedSeconds, true);
-                ytPlayer.playVideo();
-                showPlayerNotice("Please watch the unwatched part of the lesson before proceeding.");
-              }
-            }
-          }
-        }
-      });
-    }
-
-    function updateProgressHeader() {
-      if (orderedLessons.length === 0) return;
-      const completed = orderedLessons.filter((l) => progressMap.get(l.lessonId)?.completed).length;
-      const pct = Math.round((completed / orderedLessons.length) * 100);
-      document.getElementById("progress-pill").textContent = `${pct}% (${completed}/${orderedLessons.length})`;
-    }
-
-    function renderInteractiveLessonQuizCard(hasVideo, isCompleted) {
-      if (activeQuizQuestions.length === 0) return "";
-
-      const totalQ = activeQuizQuestions.length;
-      const shouldHideInitially = hasVideo && !isCompleted && !videoFinished && quizAnswersLog.length === 0;
-
-      // Summary / Result screen when all questions in the set have been answered
-      if (currentQuizStep >= totalQ) {
-        const correctCount = quizAnswersLog.filter((a) => a.isCorrect).length;
-        const isFullMarks = correctCount === totalQ;
-
-        return `
-          <div id="lesson-quiz-section" class="${shouldHideInitially ? "hidden" : ""} bg-white rounded-2xl border ${isFullMarks ? "border-emeraldDeep/40" : "border-red-300"} p-5 space-y-4 shadow-soft">
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#ECE8DF] pb-3">
-              <div>
-                <span class="text-[11px] font-bold uppercase tracking-wider ${isFullMarks ? "text-emeraldDeep" : "text-red-700"}">Lesson Quiz Result</span>
-                <h3 class="text-base sm:text-lg font-bold text-charcoal mt-0.5">
-                  Score: ${correctCount} / ${totalQ} (${Math.round((correctCount / totalQ) * 100)}%)
-                </h3>
-              </div>
-              <span class="px-3 py-1 rounded-full text-[11px] font-bold ${isFullMarks ? "bg-[#D1E7DD] text-[#0F5132]" : "bg-red-100 text-red-800"}">
-                ${isFullMarks ? "Full Marks Achieved ✓" : "100% Required to Advance"}
-              </span>
-            </div>
-
-            ${isFullMarks ? `
-              <div class="p-3.5 rounded-xl bg-[#EDF7F2] border border-[#A8D5BE] text-xs text-[#0F5132] font-semibold">
-                Excellent! You answered every question correctly. Click below to complete this lesson and unlock the next lesson.
-              </div>
-              <button id="finish-quiz-unlock-btn" type="button" class="btn-emerald-gradient px-5 py-2.5 rounded-xl text-white font-semibold text-xs sm:text-sm">
-                Complete Lesson &amp; Open Next Lesson &rarr;
-              </button>
-            ` : `
-              <div class="p-3.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-800 space-y-1">
-                <p class="font-bold">Full marks (100%) are required to move to the next lesson.</p>
-                <p>Please listen to the lesson again and retry the quiz to get every answer right.</p>
-              </div>
-              <div class="flex flex-wrap items-center gap-2.5">
-                <button id="retry-lesson-quiz-btn" type="button" class="btn-emerald-gradient px-4 py-2 rounded-xl text-white text-xs font-semibold">
-                  Retry Quiz
-                </button>
-                <button id="scroll-to-lesson-top-btn" type="button" class="px-4 py-2 rounded-xl border border-[#D8D3C8] hover:bg-ivoryWarm text-charcoal text-xs font-semibold transition-colors">
-                  Listen to Lesson Again
-                </button>
-              </div>
-            `}
-          </div>
-        `;
-      }
-
-      // Active Single-Question Step View
-      const q = activeQuizQuestions[currentQuizStep];
-      const priorAnswer = quizAnswersLog.find((a) => a.questionIndex === currentQuizStep);
-      const answeredCurrent = Boolean(priorAnswer);
-
-      return `
-        <div id="lesson-quiz-section" class="${shouldHideInitially ? "hidden" : ""} bg-white rounded-2xl border border-emeraldDeep/30 p-5 space-y-4 shadow-soft relative overflow-hidden">
-          <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emeraldDeep via-goldMuted to-emeraldRich"></div>
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#ECE8DF] pb-3">
-            <div>
-              <span class="text-[11px] font-bold uppercase tracking-wider text-emeraldDeep">Lesson Quiz • Set #${activeQuizSetNumber}</span>
-              <h3 class="text-base font-bold text-charcoal mt-0.5">Question ${currentQuizStep + 1} of ${totalQ}</h3>
-            </div>
-            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emeraldDeep/10 text-emeraldDeep">
-              100% Full Marks Required
-            </span>
-          </div>
-
-          <div class="p-4 rounded-xl bg-ivoryWarm border border-[#E5E1D8] space-y-3.5">
-            <p class="text-xs sm:text-sm font-bold text-charcoal font-ml leading-relaxed">
-              ${currentQuizStep + 1}. ${q.question}
-            </p>
-
-            <div id="quiz-options-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              ${(q.options || []).map((opt, optIdx) => {
-                const isPicked = answeredCurrent && priorAnswer.selectedIndex === optIdx;
-                const isRightOption = Number(q.correctIndex) === optIdx;
-
-                let cardStyle = "bg-white border-[#D8D3C8] hover:border-emeraldDeep text-charcoal";
-                let badgeHtml = `<span class="w-5 h-5 rounded-full border border-[#B8B4A8] flex items-center justify-center text-[10px] font-bold shrink-0">${String.fromCharCode(65 + optIdx)}</span>`;
-
-                if (answeredCurrent) {
-                  if (isRightOption) {
-                    cardStyle = "bg-[#EDF7F2] border-emeraldDeep text-[#0F5132] font-semibold ring-1 ring-emeraldDeep";
-                    badgeHtml = `<span class="w-5 h-5 rounded-full bg-emeraldDeep text-white flex items-center justify-center text-[11px] font-bold shrink-0">✓</span>`;
-                  } else if (isPicked && !isRightOption) {
-                    cardStyle = "bg-red-50 border-red-400 text-red-800 font-semibold";
-                    badgeHtml = `<span class="w-5 h-5 rounded-full bg-red-600 text-white flex items-center justify-center text-[11px] font-bold shrink-0">✕</span>`;
-                  } else {
-                    cardStyle = "bg-white/70 border-[#E5E1D8] text-slateMuted opacity-75";
-                  }
-                }
-
-                return `
-                  <button
-                    type="button"
-                    data-quiz-option="${optIdx}"
-                    ${answeredCurrent ? "disabled" : ""}
-                    class="w-full text-left flex items-center gap-2.5 p-3 rounded-xl border transition-all text-xs font-ml ${cardStyle}"
-                  >
-                    ${badgeHtml}
-                    <span class="flex-1">${opt}</span>
-                  </button>
-                `;
-              }).join("")}
-            </div>
-          </div>
-
-          ${answeredCurrent ? `
-            <div class="p-3.5 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
-              priorAnswer.isCorrect
-                ? "bg-[#EDF7F2] border-[#A8D5BE] text-[#0F5132]"
-                : "bg-red-50 border-red-200 text-red-800"
-            }">
-              <div class="text-xs font-semibold">
-                ${priorAnswer.isCorrect
-                  ? "Answer is correct! You can proceed to the next question."
-                  : `Incorrect answer. The correct answer is Option ${String.fromCharCode(65 + Number(q.correctIndex))}: ${q.options?.[Number(q.correctIndex)] || ""}.`}
-              </div>
-              <button
-                id="next-quiz-question-btn"
-                type="button"
-                class="btn-emerald-gradient px-4 py-2 rounded-xl text-white text-xs font-semibold shrink-0"
-              >
-                ${currentQuizStep + 1 < totalQ ? "Next Question →" : "View Quiz Score →"}
-              </button>
-            </div>
-          ` : `
-            <p class="text-[11px] text-slateMuted">Select an option to check the answer immediately.</p>
-          `}
-        </div>
-      `;
-    }
-
-    function bindInteractiveLessonQuizEvents(hasVideo, isCompleted) {
-      if (activeQuizQuestions.length === 0) return;
-
-      document.querySelectorAll("[data-quiz-option]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const selectedIdx = Number(btn.getAttribute("data-quiz-option"));
-          const currentQ = activeQuizQuestions[currentQuizStep];
-          const isCorrect = selectedIdx === Number(currentQ.correctIndex);
-
-          quizAnswersLog.push({
-            questionIndex: currentQuizStep,
-            selectedIndex: selectedIdx,
-            isCorrect
-          });
-
-          const container = document.getElementById("lesson-quiz-section");
-          if (container) {
-            container.outerHTML = renderInteractiveLessonQuizCard(hasVideo, isCompleted);
-            bindInteractiveLessonQuizEvents(hasVideo, isCompleted);
-          }
-        });
-      });
-
-      document.getElementById("next-quiz-question-btn")?.addEventListener("click", () => {
-        currentQuizStep += 1;
-        const container = document.getElementById("lesson-quiz-section");
-        if (container) {
-          container.outerHTML = renderInteractiveLessonQuizCard(hasVideo, isCompleted);
-          bindInteractiveLessonQuizEvents(hasVideo, isCompleted);
-        }
-      });
-
-      document.getElementById("finish-quiz-unlock-btn")?.addEventListener("click", async () => {
-        await completeLessonAndUnlockNext(100);
-      });
-
-      document.getElementById("retry-lesson-quiz-btn")?.addEventListener("click", () => {
-        currentQuizStep = 0;
-        quizAnswersLog = [];
-        const container = document.getElementById("lesson-quiz-section");
-        if (container) {
-          container.outerHTML = renderInteractiveLessonQuizCard(hasVideo, isCompleted);
-          bindInteractiveLessonQuizEvents(hasVideo, isCompleted);
-        }
-      });
-
-      document.getElementById("scroll-to-lesson-top-btn")?.addEventListener("click", () => {
-        currentQuizStep = 0;
-        quizAnswersLog = [];
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      });
-    }
-
-    function buildQuizFormHtml(selectedSet, formId, submitLabel) {
-      return `
-        <form id="${formId}" class="space-y-4">
-          <div class="flex items-center justify-between text-xs font-semibold text-emeraldDeep bg-emeraldDeep/5 border border-emeraldDeep/15 px-3.5 py-2 rounded-xl">
-            <span>Assigned Question Set: #${selectedSet.setNumber}</span>
-            <span>${selectedSet.questions.length} Question(s)</span>
-          </div>
-
-          ${selectedSet.questions.map((q, qIdx) => `
-            <div class="p-4 rounded-xl border border-[#E5E1D8] bg-ivoryWarm space-y-2.5">
-              <p class="text-xs sm:text-sm font-bold text-charcoal font-ml">
-                ${qIdx + 1}. ${q.question}
-              </p>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                ${(q.options || []).map((opt, optIdx) => `
-                  <label class="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-[#D8D3C8] hover:border-emeraldDeep cursor-pointer text-xs font-ml transition-colors">
-                    <input type="radio" name="q_${qIdx}" value="${optIdx}" required class="text-emeraldDeep focus:ring-emeraldDeep" />
-                    <span>${opt}</span>
-                  </label>
-                `).join("")}
-              </div>
-            </div>
-          `).join("")}
-
-          <button type="submit" class="btn-emerald-gradient px-6 py-2.5 rounded-xl text-white font-semibold text-xs sm:text-sm">
-            ${submitLabel}
-          </button>
-        </form>
-      `;
-    }
-
-    async function renderFinalExamView() {
-      cleanupPlayerMonitor();
-
-      // Strictly block Final Exam if any lesson is incomplete
-      if (!allLessonsCompleted()) {
-        viewMode = "lesson";
-        await renderPlayer();
-        showPlayerNotice("Complete all lessons and score 100% in every lesson quiz before opening the Final Exam.");
-        return;
-      }
-
-      const examSets = courseData?.finalExamSets || [];
-      const chosenSet = pickRandomQuizSet(examSets);
-      const passed = existingExamResult && existingExamResult.percentage >= 80;
-
-      root.innerHTML = `
-        <div class="max-w-4xl mx-auto space-y-5">
-          <div class="flex items-center justify-between gap-2">
-            <button id="back-to-lessons-btn" type="button" class="px-3.5 py-2 rounded-xl border border-[#D8D3C8] bg-white hover:bg-ivoryWarm text-xs font-semibold text-charcoal transition-colors">
-              &larr; Back to Course Lessons
-            </button>
-            <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-goldMuted/25 text-charcoal border border-goldMuted/40">
-              Passing Score Required: 80%
-            </span>
-          </div>
-
-          <div class="bg-white rounded-2xl border border-[#E5E1D8] p-5 sm:p-7 space-y-5 shadow-soft relative overflow-hidden">
-            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emeraldDeep via-goldMuted to-emeraldRich"></div>
-            <div class="border-b border-[#ECE8DF] pb-4">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-emeraldDeep">Course Final Examination</span>
-              <h2 class="mt-0.5 text-lg sm:text-xl font-extrabold text-charcoal">${courseData?.title || "Final Exam"}</h2>
-              <p class="mt-1 text-xs sm:text-sm text-slateMuted">
-                Score <strong>80% or higher</strong> to qualify for your official course certificate.
-              </p>
-            </div>
-
-            ${existingExamResult ? `
-              <div class="p-4 rounded-xl border ${passed ? "bg-[#EDF7F2] border-[#A8D5BE] text-[#0F5132]" : "bg-[#FFF8E6] border-goldMuted text-[#5C410C]"} space-y-1">
-                <p class="font-bold text-xs sm:text-sm">
-                  Latest Attempt Score: ${existingExamResult.score}/${existingExamResult.total} (${existingExamResult.percentage}%) — ${passed ? "QUALIFIED FOR CERTIFICATE ✓" : "Below 80% Threshold (Retake Available)"}
-                </p>
-                <p class="text-xs">
-                  ${passed
-                    ? "Congratulations! Your qualification status is recorded in the Admin Portal for certificate issuance."
-                    : "Review your lessons and retake the final exam with a newly randomized question set."}
-                </p>
-              </div>
-            ` : ""}
-
-            <div id="exam-feedback" class="hidden p-4 rounded-xl text-xs border"></div>
-
-            ${!chosenSet ? `
-              <p class="text-xs sm:text-sm text-slateMuted">The administrator has not published the Final Exam questions for this course yet.</p>
-            ` : buildQuizFormHtml(chosenSet, "final-exam-form", "Submit Final Exam")}
-          </div>
-        </div>
-      `;
-
-      document.getElementById("back-to-lessons-btn")?.addEventListener("click", async () => {
-        viewMode = "lesson";
-        await renderPlayer();
-      });
-
-      const examForm = document.getElementById("final-exam-form");
-      if (examForm && chosenSet) {
-        examForm.addEventListener("submit", async (e) => {
-          e.preventDefault();
-          let correct = 0;
-          chosenSet.questions.forEach((q, idx) => {
-            const picked = examForm.querySelector(`input[name="q_${idx}"]:checked`);
-            if (picked && Number(picked.value) === Number(q.correctIndex)) {
-              correct++;
-            }
-          });
-
-          const total = chosenSet.questions.length;
-          const percentage = Math.round((correct / total) * 100);
-          const qualified = percentage >= 80;
-
-          const examRecord = {
-            studentUid: currentUser.uid,
-            courseId,
-            setNumber: chosenSet.setNumber,
-            score: correct,
-            total,
-            percentage,
-            qualifiedForCertificate: qualified,
-            submittedAt: serverTimestamp()
-          };
-
-          await setDoc(doc(db, "examResults", `${currentUser.uid}_${courseId}`), examRecord, { merge: true });
-          existingExamResult = { score: correct, total, percentage, qualifiedForCertificate: qualified };
-          await renderFinalExamView();
-        });
-      }
-    }
-
-    async function renderPlayer() {
-      if (viewMode === "final_exam") {
-        await renderFinalExamView();
-        return;
-      }
-
-      updateProgressHeader();
-
-      if (orderedLessons.length === 0) {
-        root.innerHTML = `
-          <div class="bg-white rounded-2xl border border-[#E5E1D8] p-7 text-center max-w-md mx-auto space-y-3 shadow-soft">
-            <h2 class="text-base font-bold text-charcoal">No Published Lessons Yet</h2>
-            <p class="text-xs sm:text-sm text-slateMuted">Lessons will appear here once published by the instructor.</p>
-            <a href="./index.html" class="btn-emerald-gradient inline-block mt-1 px-5 py-2 rounded-xl text-white text-xs font-semibold">Back to Dashboard</a>
-          </div>
-        `;
-        return;
-      }
-
-      if (!activeLesson) {
-        const firstIncompleteIdx = orderedLessons.findIndex((l) => !progressMap.get(l.lessonId)?.completed);
-        activeLesson = orderedLessons.find((l, idx) => l.lessonId === requestedLessonId && isLessonUnlocked(idx))
-          || (firstIncompleteIdx >= 0 ? orderedLessons[firstIncompleteIdx] : orderedLessons[0]);
-        initLessonQuizSession(activeLesson);
-      }
-
-      const activeIdx = orderedLessons.findIndex((l) => l.lessonId === activeLesson.lessonId);
-      const isCompleted = Boolean(progressMap.get(activeLesson.lessonId)?.completed);
-      const hasVideo = Boolean((activeLesson.videoAssetId || "").trim());
-      const hasQuiz = activeQuizQuestions.length > 0;
-      const courseFinished = allLessonsCompleted();
-      const hasFinalExam = Array.isArray(courseData?.finalExamSets) && courseData.finalExamSets.some((s) => s.questions?.length > 0);
-      const rawMaterial = String(activeLesson.privateMaterialPath || "").trim();
-      const isDirectExternalUrl = rawMaterial && !rawMaterial.startsWith("b64doc:") && !rawMaterial.startsWith("data:");
-      const directDownloadHref = isDirectExternalUrl ? convertGoogleDriveToDirectDownload(rawMaterial) : "";
-
-      const sidebarHtml = orderedLessons.map((les, idx) => {
-        const unlocked = isLessonUnlocked(idx);
-        const done = Boolean(progressMap.get(les.lessonId)?.completed);
-        const selected = les.lessonId === activeLesson.lessonId;
-
-        return `
-          <button
-            type="button"
-            data-select-idx="${idx}"
-            ${!unlocked ? "disabled" : ""}
-            class="w-full text-left px-4 py-3 flex items-center justify-between gap-2.5 border-b border-[#ECE8DF] last:border-b-0 transition-all ${
-              selected
-                ? "bg-emeraldDeep/10 text-emeraldDeep font-semibold border-l-4 border-l-emeraldDeep"
-                : unlocked
-                ? "hover:bg-ivoryWarm text-charcoal"
-                : "bg-ivoryWarm/50 text-slateMuted/60 cursor-not-allowed"
-            }"
-          >
-            <div class="min-w-0 space-y-0.5">
-              <span class="block text-[10px] uppercase tracking-wider font-bold ${unlocked ? "text-emeraldDeep" : "text-slateMuted/60"}">
-                Lesson ${idx + 1} ${!unlocked ? "• Locked" : ""}
-              </span>
-              <span class="text-xs leading-snug block truncate">${les.title}</span>
-            </div>
-            <span class="shrink-0 w-5 h-5 rounded-full flex items-center justify-center text-[10px] ${
-              done
-                ? "bg-emeraldDeep text-white shadow-2xs"
-                : unlocked
-                ? "border border-emeraldDeep text-emeraldDeep bg-white"
-                : "bg-[#E5E1D8] text-slateMuted"
-            }">
-              ${done ? "✓" : unlocked ? "▶" : "🔒"}
-            </span>
-          </button>
-        `;
-      }).join("");
-
-      root.innerHTML = `
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-          <!-- Main Video + Lesson Info + Quiz Column -->
-          <div class="lg:col-span-8 space-y-4">
-
-            ${hasVideo ? `
-              <div class="space-y-2.5">
-                <div class="aspect-video rounded-2xl overflow-hidden bg-emeraldDark shadow-card ring-1 ring-black/10">
-                  <div id="yt-player-frame" class="w-full h-full"></div>
-                </div>
-                <div class="bg-white rounded-xl border border-[#E5E1D8] px-4 py-2.5 space-y-1.5 shadow-soft">
-                  <div class="flex items-center justify-between text-[11px] text-slateMuted">
-                    <span id="watch-progress-text" class="font-medium">1.0x Speed Locked • Forward Skip Disabled</span>
-                    <span id="watch-progress-pct" class="font-bold text-emeraldDeep">${isCompleted ? "100%" : "0%"}</span>
-                  </div>
-                  <div class="w-full h-1.5 rounded-full bg-ivorySoft overflow-hidden border border-[#E5E1D8]">
-                    <div id="watch-progress-bar" class="h-full bg-gradient-to-r from-emeraldDeep to-emeraldRich transition-all duration-300" style="width: ${isCompleted ? "100" : "0"}%"></div>
-                  </div>
-                </div>
-                <div id="player-guard-notice" class="hidden"></div>
-              </div>
-            ` : `
-              <div class="space-y-2.5">
-                <div class="rounded-2xl bg-gradient-to-br from-emeraldRich via-emeraldDeep to-emeraldDark text-white p-6 sm:p-8 text-center shadow-soft relative overflow-hidden">
-                  <div class="w-10 h-10 rounded-xl bg-white/10 text-goldBright mx-auto flex items-center justify-center mb-2.5">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
-                    </svg>
-                  </div>
-                  <p class="text-sm font-bold">Reading &amp; Study Material Lesson</p>
-                  <p class="text-xs text-white/80 mt-1 max-w-md mx-auto">Review the lesson notes below${hasQuiz ? " and score 100% in the lesson quiz" : ""} to unlock the next lesson.</p>
-                </div>
-                <div id="player-guard-notice" class="hidden"></div>
-              </div>
-            `}
-
-            <!-- Lesson Details, Notes & Direct Study Material Download -->
-            <div class="bg-white rounded-2xl border border-[#E5E1D8] p-5 space-y-4 shadow-soft relative overflow-hidden">
-              <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emeraldDeep via-goldMuted to-emeraldRich"></div>
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3.5 border-b border-[#ECE8DF]">
-                <div>
-                  <span class="text-[11px] font-bold uppercase tracking-wider text-emeraldDeep">Lesson ${activeIdx + 1} of ${orderedLessons.length}</span>
-                  <h2 class="text-base sm:text-lg font-extrabold text-charcoal mt-0.5">${activeLesson.title}</h2>
-                  ${activeLesson.titleMl ? `<p class="font-ml text-xs sm:text-sm text-emeraldDeep font-medium mt-0.5">${activeLesson.titleMl}</p>` : ""}
-                </div>
-
-                ${isCompleted ? `
-                  <span class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#D1E7DD] text-[#0F5132] shrink-0 self-start sm:self-center">
-                    ✓ Completed
-                  </span>
-                ` : !hasVideo && !hasQuiz ? `
-                  <button id="complete-reading-btn" type="button" class="btn-emerald-gradient px-4 py-2 rounded-xl text-white text-xs font-semibold shrink-0 self-start sm:self-center">
-                    Complete &amp; Unlock Next
-                  </button>
-                ` : `
-                  <span class="px-3 py-1.5 rounded-xl text-[11px] font-semibold bg-[#FFF8E6] text-[#664D03] border border-goldMuted/50 shrink-0 self-start sm:self-center">
-                    ${hasVideo && hasQuiz ? "Full Class + 100% Quiz" : hasVideo ? "Finish Full Class" : "100% Quiz Required"}
-                  </span>
-                `}
-              </div>
-
-              ${activeLesson.description ? `
-                <div class="text-xs sm:text-sm text-slateMuted leading-relaxed font-ml">
-                  ${activeLesson.description}
-                </div>
-              ` : ""}
-
-              ${rawMaterial ? `
-                <div class="pt-3 border-t border-[#ECE8DF] flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-ivoryWarm p-3.5 rounded-xl border border-[#E5E1D8]">
-                  <div>
-                    <p class="text-[11px] font-bold uppercase tracking-wider text-emeraldDeep">Lesson PDF Study Material</p>
-                    <p class="text-xs text-slateMuted mt-0.5">Download the study notes PDF directly to your device.</p>
-                  </div>
-                  ${isDirectExternalUrl ? `
-                    <a
-                      href="${directDownloadHref}"
-                      download="${(activeLesson.title || "study-material").replace(/[^a-z0-9]/gi, "_")}.pdf"
-                      class="btn-emerald-gradient inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-white text-xs font-semibold shrink-0"
-                    >
-                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                      </svg>
-                      <span>Download PDF</span>
-                    </a>
-                  ` : `
-                    <button
-                      id="download-b64-btn"
-                      type="button"
-                      class="btn-emerald-gradient inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-white text-xs font-semibold shrink-0"
-                    >
-                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                      </svg>
-                      <span>Download PDF</span>
-                    </button>
-                  `}
-                </div>
-              ` : ""}
-            </div>
-
-            <!-- Interactive Lesson Quiz Card (100% Full Marks Required) -->
-            ${renderInteractiveLessonQuizCard(hasVideo, isCompleted)}
-
-          </div>
-
-          <!-- Curriculum & Final Exam Sidebar -->
-          <aside class="lg:col-span-4 space-y-4">
-            <div class="bg-white rounded-2xl border border-[#E5E1D8] overflow-hidden shadow-soft">
-              <div class="px-4 py-3.5 bg-gradient-to-br from-emeraldRich via-emeraldDeep to-emeraldDark text-white">
-                <h2 class="text-xs font-bold uppercase tracking-wider text-goldBright">Sequential Curriculum</h2>
-                <p class="text-[11px] text-white/80 mt-0.5">Complete full class &amp; 100% quiz to unlock next</p>
-              </div>
-              <div class="max-h-[24rem] overflow-y-auto curriculum-scroll">${sidebarHtml}</div>
-            </div>
-
-            <!-- Final Course Exam Card -->
-            <div class="bg-white rounded-2xl border border-[#E5E1D8] p-4 sm:p-5 space-y-3 shadow-soft">
-              <div class="flex items-center justify-between">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-emeraldDeep">Final Qualification</span>
-                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-goldMuted/20 text-charcoal border border-goldMuted/30">80% Pass</span>
-              </div>
-              <h3 class="text-sm sm:text-base font-bold text-charcoal">Course Final Examination</h3>
-              <p class="text-xs text-slateMuted leading-relaxed">
-                ${courseFinished
-                  ? "All lessons completed! Take the Final Exam and score at least 80% to qualify for your certificate."
-                  : "Complete all lessons (full class + 100% quiz score where applicable) to unlock the Final Examination."}
-              </p>
-              <button
-                id="open-final-exam-btn"
-                type="button"
-                ${!courseFinished || !hasFinalExam ? "disabled" : ""}
-                class="w-full py-2.5 px-4 rounded-xl text-xs font-semibold transition-all ${
-                  courseFinished && hasFinalExam
-                    ? "bg-gradient-to-r from-goldMuted to-goldBright hover:brightness-95 text-charcoal shadow-xs"
-                    : "bg-ivorySoft text-slateMuted border border-[#E5E1D8] cursor-not-allowed"
-                }"
-              >
-                ${!courseFinished ? "🔒 Complete All Lessons First" : !hasFinalExam ? "Final Exam Not Published Yet" : "Start Final Exam (80% Required)"}
-              </button>
-            </div>
-          </aside>
-        </div>
-      `;
-
-      bindInteractiveLessonQuizEvents(hasVideo, isCompleted);
-
-      root.querySelectorAll("[data-select-idx]").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          const idx = Number(btn.getAttribute("data-select-idx"));
-          if (!isLessonUnlocked(idx)) return;
-          activeLesson = orderedLessons[idx];
-          initLessonQuizSession(activeLesson);
-          await renderPlayer();
-        });
-      });
-
-      document.getElementById("complete-reading-btn")?.addEventListener("click", async () => {
-        await completeLessonAndUnlockNext();
-      });
-
-      document.getElementById("download-b64-btn")?.addEventListener("click", async (e) => {
-        const btn = e.currentTarget;
-        btn.disabled = true;
-        try {
-          const dataUrl = await resolveProtectedFileUrl(activeLesson.privateMaterialPath);
-          const a = document.createElement("a");
-          a.href = dataUrl;
-          a.download = `${(activeLesson.title || "study-material").replace(/[^a-z0-9]/gi, "_")}.pdf`;
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-        } catch (err) {
-          showPlayerNotice("Unable to download study material: " + err.message, "warning");
-        } finally {
-          btn.disabled = false;
-        }
-      });
-
-      document.getElementById("open-final-exam-btn")?.addEventListener("click", async () => {
-        if (!allLessonsCompleted()) return;
-        viewMode = "final_exam";
-        await renderPlayer();
-      });
-
-      if (hasVideo) {
-        await initProtectedYouTubePlayer(activeLesson);
-      }
+      return `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#CFE2FF] text-[#084298] capitalize">${s.replace(/_/g, " ") || "pending"}</span>`;
     }
 
     observeAuthState(async (user) => {
@@ -1055,83 +215,207 @@
         window.location.href = "../auth/login.html";
         return;
       }
-      currentUser = user;
-      enforceSingleDeviceSession(user.uid, () => {
-        window.location.href = "../auth/login.html?reason=concurrent_device";
-      });
 
-      if (!courseId) {
-        document.getElementById("header-course-title").textContent = "Invalid Course";
-        root.innerHTML = `<div class="p-6 bg-white rounded-2xl border border-[#E5E1D8] text-center text-xs sm:text-sm text-slateMuted shadow-soft">Invalid course link.</div>`;
+      if (!user.emailVerified) {
+        root.innerHTML = `
+          <div class="max-w-md mx-auto bg-white rounded-2xl border border-[#E5E1D8] p-6 text-center space-y-3 shadow-soft">
+            <span class="inline-block px-3 py-1 rounded-full bg-[#FFF3CD] text-[#664D03] text-xs font-bold">Email Verification Required</span>
+            <h1 class="text-lg font-bold text-charcoal">Please Verify Your Email Address</h1>
+            <p class="text-xs sm:text-sm text-slateMuted">
+              We sent a verification link to <strong>${user.email}</strong>. Verify your email to access your student dashboard and apply for courses.
+            </p>
+            <div class="pt-2">
+              <a href="../auth/login.html" class="btn-emerald-gradient inline-block px-5 py-2.5 rounded-xl text-white text-xs sm:text-sm font-semibold">
+                Go to Verification &amp; Login Page
+              </a>
+            </div>
+          </div>
+        `;
         return;
       }
 
       try {
-        let hasEnrollment = false;
-        const enrQuery = await getDocs(query(
-          collection(db, "enrollments"),
-          where("studentUid", "==", user.uid)
-        ));
-        enrQuery.forEach((d) => {
-          const data = d.data();
-          if (data.courseId === courseId && ["active", "completed"].includes(data.status)) {
-            hasEnrollment = true;
-          }
-        });
+        const [profile, enrollments, applications, courses, progressList, announcements] = await Promise.all([
+          getUserProfile(user.uid),
+          fetchStudentEnrollments(user.uid),
+          fetchStudentApplications(user.uid),
+          fetchPublishedCourses(),
+          fetchAllStudentProgress(user.uid),
+          fetchPublishedAnnouncements().catch(() => [])
+        ]);
 
-        if (!hasEnrollment) {
-          document.getElementById("header-course-title").textContent = "Enrollment Required";
-          root.innerHTML = `
-            <div class="max-w-md mx-auto bg-white rounded-2xl border border-[#E5B8B8] p-6 text-center space-y-3 shadow-soft">
-              <h2 class="text-lg font-bold text-charcoal">Active Enrollment Required</h2>
-              <p class="text-xs sm:text-sm text-slateMuted">You do not have an active approved enrollment for this course yet.</p>
-              <a href="./index.html" class="btn-emerald-gradient inline-block px-5 py-2 rounded-xl text-white text-xs font-semibold">Back to Dashboard</a>
+        const courseMap = new Map(courses.map((c) => [c.courseId, c]));
+        const activeEnrollments = enrollments.filter((e) => ["active", "completed"].includes(e.status));
+        const pendingApps = applications.filter((a) => ["pending", "under_review", "more_info_required"].includes(a.status));
+
+        const enrolledCardsHtml = activeEnrollments.length === 0
+          ? `
+            <div class="bg-white rounded-2xl border border-[#E5E1D8] p-6 sm:p-7 text-center space-y-2.5 shadow-soft">
+              <h3 class="text-base font-bold text-charcoal">No Active Course Enrollments Yet</h3>
+              <p class="text-xs sm:text-sm text-slateMuted max-w-md mx-auto">
+                Browse our published courses and submit a payment reference or scholarship application. Courses unlock here once approved by an administrator.
+              </p>
+              <div class="pt-2 flex flex-wrap justify-center gap-2.5">
+                <a href="../courses/index.html" class="btn-emerald-gradient px-4 py-2 rounded-xl text-white text-xs font-semibold">
+                  Explore Courses
+                </a>
+                <a href="./applications.html" class="px-4 py-2 rounded-xl border border-[#D8D3C8] hover:bg-ivoryWarm text-charcoal text-xs font-semibold">
+                  Check My Applications
+                </a>
+              </div>
+            </div>
+          `
+          : `
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              ${activeEnrollments.map((enr) => {
+                const course = courseMap.get(enr.courseId) || { title: enr.courseId, language: "Malayalam" };
+                const completedCount = progressList.filter((p) => p.courseId === enr.courseId && p.completed).length;
+                const coverImg = String(course.thumbnailUrl || course.imageUrl || "").trim();
+                const hasImage = Boolean(coverImg);
+                return `
+                  <article class="bg-white rounded-2xl border border-[#E5E1D8] overflow-hidden shadow-soft hover:shadow-card transition-all flex flex-col">
+                    <div class="${hasImage ? "min-h-[10.5rem] bg-emeraldDark flex flex-col justify-between" : "bg-gradient-to-br from-emeraldRich via-emeraldDeep to-emeraldDark"} p-4 text-white relative overflow-hidden">
+                      ${hasImage ? `
+                        <img
+                          src="${coverImg}"
+                          alt="${course.title || "Course cover"}"
+                          class="absolute inset-0 w-full h-full object-cover"
+                          loading="lazy"
+                          onerror="this.style.display='none'"
+                        />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/30 pointer-events-none"></div>
+                      ` : ""}
+                      <div class="relative z-10 flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full ${hasImage ? "bg-black/45 backdrop-blur-xs" : "bg-white/15"}">${course.language || "Malayalam"}</span>
+                        ${badgeForStatus(enr.status)}
+                      </div>
+                      <div class="relative z-10 mt-2.5">
+                        <h3 class="text-sm sm:text-base font-bold leading-snug drop-shadow-xs">${course.title}</h3>
+                        ${course.titleMl ? `<p class="font-ml text-xs text-white/90 mt-0.5 drop-shadow-xs">${course.titleMl}</p>` : ""}
+                      </div>
+                    </div>
+                    <div class="p-4 flex-1 flex flex-col justify-between space-y-3.5">
+                      <div class="text-xs text-slateMuted flex items-center justify-between">
+                        <span>Lessons Completed:</span>
+                        <span class="font-bold text-charcoal">${completedCount}</span>
+                      </div>
+                      <a
+                        href="./learn.html?course=${encodeURIComponent(enr.courseId)}"
+                        class="btn-emerald-gradient block text-center w-full py-2 px-4 rounded-xl text-white text-xs sm:text-sm font-semibold"
+                      >
+                        Open Course Player
+                      </a>
+                    </div>
+                  </article>
+                `;
+              }).join("")}
             </div>
           `;
-          return;
-        }
 
-        const courseSnap = await getDoc(doc(db, "courses", courseId));
-        courseData = courseSnap.exists() ? courseSnap.data() : null;
-        document.getElementById("header-course-title").textContent = courseData?.title || "Course Player";
+        const recentAppsHtml = applications.length === 0
+          ? `<p class="text-xs sm:text-sm text-slateMuted">No applications submitted yet.</p>`
+          : `
+            <div class="divide-y divide-[#ECE8DF]">
+              ${applications.slice(0, 5).map((app) => {
+                const course = courseMap.get(app.courseId);
+                return `
+                  <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                      <p class="text-xs sm:text-sm font-semibold text-charcoal">${course ? course.title : app.courseId}</p>
+                      <p class="text-[11px] text-slateMuted capitalize">Track: ${app.applicationType}</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                      ${badgeForStatus(app.status)}
+                      <a href="./applications.html" class="text-xs font-semibold text-emeraldDeep hover:underline">Details</a>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          `;
 
-        const modsSnap = await getDocs(query(collection(db, "modules"), where("courseId", "==", courseId)));
-        const fetchedMods = [];
-        modsSnap.forEach((d) => {
-          const data = d.data();
-          if (data.published !== false) fetchedMods.push({ moduleId: d.id, ...data });
-        });
-        fetchedMods.sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
-        modules = fetchedMods;
+        const announcementsHtml = announcements.length === 0
+          ? `<p class="text-xs sm:text-sm text-slateMuted">No new announcements at this time.</p>`
+          : `
+            <div class="space-y-2.5">
+              ${announcements.slice(0, 3).map((ann) => `
+                <div class="p-3.5 rounded-xl bg-ivoryWarm border border-[#E5E1D8]">
+                  <h4 class="text-xs sm:text-sm font-bold text-charcoal">${ann.title}</h4>
+                  <p class="mt-1 text-xs text-slateMuted leading-relaxed">${ann.body}</p>
+                </div>
+              `).join("")}
+            </div>
+          `;
 
-        const lessonsSnap = await getDocs(query(collection(db, "lessons"), where("courseId", "==", courseId)));
-        const fetchedLessons = [];
-        lessonsSnap.forEach((d) => {
-          const data = d.data();
-          if (data.published !== false) fetchedLessons.push({ lessonId: d.id, ...data });
-        });
+        root.innerHTML = `
+          <div class="space-y-6">
+            <div class="bg-white rounded-2xl border border-[#E5E1D8] p-5 sm:p-6 shadow-soft flex flex-col md:flex-row md:items-center justify-between gap-4 relative overflow-hidden">
+              <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emeraldDeep via-goldMuted to-emeraldRich"></div>
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-emeraldDeep">Student Dashboard</span>
+                <h1 class="mt-0.5 text-xl sm:text-2xl font-extrabold text-charcoal">
+                  Welcome, ${profile?.fullName || user.displayName || "Student"}
+                </h1>
+                <p class="mt-1 text-xs text-slateMuted">
+                  ${user.email} • Preferred Language: <strong class="text-charcoal">${profile?.preferredLanguage || "Malayalam"}</strong>
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-2.5">
+                <a href="./applications.html" class="btn-emerald-gradient px-4 py-2 rounded-xl text-white text-xs font-semibold">
+                  Apply for a Course
+                </a>
+                <a href="./profile.html" class="px-4 py-2 rounded-xl border border-[#D8D3C8] hover:bg-ivoryWarm text-charcoal text-xs font-semibold transition-colors">
+                  Account Settings
+                </a>
+              </div>
+            </div>
 
-        const modOrderMap = new Map(modules.map((m) => [m.moduleId, Number(m.order) || 999]));
-        fetchedLessons.sort((a, b) => {
-          const mA = modOrderMap.get(a.moduleId) ?? 999;
-          const mB = modOrderMap.get(b.moduleId) ?? 999;
-          if (mA !== mB) return mA - mB;
-          return (Number(a.order) || 0) - (Number(b.order) || 0);
-        });
-        orderedLessons = fetchedLessons;
+            <div class="grid grid-cols-3 gap-3 sm:gap-5">
+              <div class="bg-white rounded-2xl border border-[#E5E1D8] p-4 sm:p-5 shadow-soft">
+                <span class="text-[10px] sm:text-xs font-bold text-slateMuted uppercase tracking-wide block truncate">Active Courses</span>
+                <p class="mt-1.5 text-xl sm:text-2xl font-extrabold text-emeraldDeep">${activeEnrollments.length}</p>
+              </div>
+              <div class="bg-white rounded-2xl border border-[#E5E1D8] p-4 sm:p-5 shadow-soft">
+                <span class="text-[10px] sm:text-xs font-bold text-slateMuted uppercase tracking-wide block truncate">Pending Apps</span>
+                <p class="mt-1.5 text-xl sm:text-2xl font-extrabold text-charcoal">${pendingApps.length}</p>
+              </div>
+              <div class="bg-white rounded-2xl border border-[#E5E1D8] p-4 sm:p-5 shadow-soft">
+                <span class="text-[10px] sm:text-xs font-bold text-slateMuted uppercase tracking-wide block truncate">Completed</span>
+                <p class="mt-1.5 text-xl sm:text-2xl font-extrabold text-charcoal">${progressList.filter((p) => p.completed).length}</p>
+              </div>
+            </div>
 
-        const progressList = await fetchCourseProgress(user.uid, courseId).catch(() => []);
-        progressMap = new Map(progressList.map((p) => [p.lessonId, p]));
+            <section class="space-y-3.5">
+              <div class="flex items-center justify-between">
+                <h2 class="text-base sm:text-lg font-bold text-charcoal">My Enrolled Courses</h2>
+                <a href="../courses/index.html" class="text-xs font-semibold text-emeraldDeep hover:underline">Browse Catalogue</a>
+              </div>
+              ${enrolledCardsHtml}
+            </section>
 
-        const examSnap = await getDoc(doc(db, "examResults", `${user.uid}_${courseId}`)).catch(() => null);
-        if (examSnap && examSnap.exists()) {
-          existingExamResult = examSnap.data();
-        }
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+              <section class="lg:col-span-7 bg-white rounded-2xl border border-[#E5E1D8] p-5 sm:p-6 shadow-soft space-y-3">
+                <div class="flex items-center justify-between">
+                  <h2 class="text-sm sm:text-base font-bold text-charcoal">Recent Applications</h2>
+                  <a href="./applications.html" class="text-xs font-semibold text-emeraldDeep hover:underline">View All</a>
+                </div>
+                ${recentAppsHtml}
+              </section>
 
-        await renderPlayer();
+              <section class="lg:col-span-5 bg-white rounded-2xl border border-[#E5E1D8] p-5 sm:p-6 shadow-soft space-y-3">
+                <h2 class="text-sm sm:text-base font-bold text-charcoal">Academy Announcements</h2>
+                ${announcementsHtml}
+              </section>
+            </div>
+          </div>
+        `;
       } catch (err) {
-        console.error("Course player error:", err);
-        root.innerHTML = `<div class="p-5 rounded-2xl bg-[#FDF4F4] border border-[#E5B8B8] text-xs sm:text-sm text-[#7A2020]">Unable to load course: ${err.message}</div>`;
+        console.error("Dashboard load error:", err);
+        root.innerHTML = `
+          <div class="p-5 rounded-2xl bg-[#FDF4F4] border border-[#E5B8B8] text-xs sm:text-sm text-[#7A2020]">
+            <strong>Unable to load dashboard data:</strong> ${err.message || "Please check Firestore Security Rules."}
+          </div>
+        `;
       }
     });
   </script>
