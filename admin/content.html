@@ -46,7 +46,7 @@
     <!-- Top Row: 1. Create Course | 2. Add Module | 3. Add Lesson -->
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
 
-      <!-- 1. Create Course (with ImgBB Intro / Preview Photo Direct URL) -->
+      <!-- 1. Create Course (with ImgBB Intro / Preview Photo Direct URL & Live Preview) -->
       <form id="create-course-form" class="bg-white rounded-2xl border border-[#E4E2DA] p-6 space-y-4">
         <h2 class="text-lg font-bold border-b border-[#ECEAE3] pb-2">1. Create Course</h2>
 
@@ -68,7 +68,10 @@
         <div>
           <label class="block text-xs font-bold uppercase text-[#5A605D] mb-1">Course Intro / Preview Photo URL (ImgBB Direct Link)</label>
           <input id="crs-thumb" type="url" placeholder="https://i.ibb.co/..." class="w-full px-3.5 py-2 rounded-xl border border-[#D4D1C7] text-sm" />
-          <p class="text-[11px] text-[#5A605D] mt-1">Displays automatically on Home, Catalogue, Course Detail, and Student Dashboard cards.</p>
+          <p class="text-[11px] text-[#5A605D] mt-1">Displays automatically on Home, Catalogue, Course Detail, Applications, and Student Dashboard.</p>
+          <div id="crs-thumb-preview-box" class="hidden mt-2.5 rounded-xl overflow-hidden border border-[#E4E2DA] bg-ivoryWarm">
+            <img id="crs-thumb-preview-img" alt="ImgBB Live Preview" class="w-full h-36 object-cover object-center" />
+          </div>
         </div>
 
         <div class="grid grid-cols-2 gap-3">
@@ -127,7 +130,7 @@
         </button>
       </form>
 
-      <!-- 3. Add Lesson (with Google Drive PDF Study Material Share Link) -->
+      <!-- 3. Add Lesson -->
       <form id="create-lesson-form" class="bg-white rounded-2xl border border-[#E4E2DA] p-6 space-y-4">
         <h2 class="text-lg font-bold border-b border-[#ECEAE3] pb-2">3. Add Lesson &amp; Study Material</h2>
 
@@ -287,6 +290,24 @@
     let allCourses = [];
     let allLessons = [];
     const alertEl = document.getElementById("content-alert");
+
+    // Live ImgBB preview while typing URL in Create Course
+    const thumbInput = document.getElementById("crs-thumb");
+    const thumbPreviewBox = document.getElementById("crs-thumb-preview-box");
+    const thumbPreviewImg = document.getElementById("crs-thumb-preview-img");
+
+    thumbInput.addEventListener("input", () => {
+      const url = thumbInput.value.trim();
+      if (url && /^https?:\/\//i.test(url)) {
+        thumbPreviewImg.src = url;
+        thumbPreviewBox.classList.remove("hidden");
+      } else {
+        thumbPreviewBox.classList.add("hidden");
+      }
+    });
+    thumbPreviewImg.addEventListener("error", () => {
+      thumbPreviewBox.classList.add("hidden");
+    });
 
     function notify(msg, ok = true) {
       alertEl.className = ok
@@ -547,13 +568,13 @@
         tableEl.innerHTML = `<p class="py-4 text-[#5A605D]">No courses created yet.</p>`;
       } else {
         tableEl.innerHTML = courses.map((c) => {
-          const thumb = String(c.thumbnailUrl || "").trim();
+          const thumb = String(c.thumbnailUrl || c.imageUrl || "").trim();
           return `
           <div class="py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
             <div class="flex items-center gap-3.5">
               ${thumb
-                ? `<img src="${thumb}" alt="${c.title}" class="w-20 h-14 rounded-lg object-cover border border-[#E4E2DA] shrink-0" />`
-                : `<div class="w-20 h-14 rounded-lg bg-emeraldDeep/10 text-emeraldDeep flex items-center justify-center text-[10px] font-bold shrink-0">No Photo</div>`
+                ? `<img src="${thumb}" alt="${c.title}" class="w-24 h-16 rounded-xl object-cover object-center border border-[#E4E2DA] shrink-0" />`
+                : `<div class="w-24 h-16 rounded-xl bg-emeraldDeep/10 text-emeraldDeep flex items-center justify-center text-[10px] font-bold shrink-0">No Photo</div>`
               }
               <div>
                 <p class="font-bold text-charcoal">${c.title} ${c.titleMl ? `(${c.titleMl})` : ""}</p>
@@ -570,7 +591,7 @@
                 id="thumb-edit-${c.courseId}"
                 value="${thumb}"
                 placeholder="https://i.ibb.co/..."
-                class="px-3 py-1.5 rounded-xl border border-[#D4D1C7] text-xs w-52"
+                class="px-3 py-1.5 rounded-xl border border-[#D4D1C7] text-xs w-56"
               />
               <button type="button" data-save-thumb="${c.courseId}" class="px-3 py-1.5 rounded-xl bg-emeraldDeep text-white text-xs font-semibold hover:bg-forestGreen">
                 Update Photo
@@ -592,8 +613,8 @@
             const course = courses.find((x) => x.courseId === id);
             if (!course) return;
             const newThumb = document.getElementById(`thumb-edit-${id}`)?.value || "";
-            await createOrUpdateCourse(adminUser.uid, { ...course, thumbnailUrl: newThumb }, id);
-            notify("Course ImgBB preview photo updated across all course pages!");
+            await createOrUpdateCourse(adminUser.uid, { ...course, thumbnailUrl: newThumb, imageUrl: newThumb }, id);
+            notify("Course ImgBB preview photo updated across all pages!");
             await refreshCoursesAndModules();
           });
         });
@@ -619,17 +640,20 @@
     document.getElementById("create-course-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       try {
+        const photoUrl = document.getElementById("crs-thumb").value.trim();
         await createOrUpdateCourse(adminUser.uid, {
           title: document.getElementById("crs-title").value,
           titleMl: document.getElementById("crs-title-ml").value,
           description: document.getElementById("crs-desc").value,
-          thumbnailUrl: document.getElementById("crs-thumb").value,
+          thumbnailUrl: photoUrl,
+          imageUrl: photoUrl,
           fee: document.getElementById("crs-fee").value,
           language: document.getElementById("crs-lang").value,
           scholarshipAvailable: document.getElementById("crs-schol").checked,
           published: document.getElementById("crs-pub").checked
         });
         e.target.reset();
+        thumbPreviewBox.classList.add("hidden");
         notify("Course and ImgBB preview photo saved to Firestore!");
         await refreshCoursesAndModules();
       } catch (err) {
@@ -647,8 +671,8 @@
           order: document.getElementById("mod-order").value,
           published: true
         });
-        document.getElementById("mod-title").value = "";
-        notify("Module added successfully!");
+        e.target.reset();
+        notify("Module added to course!");
         if (document.getElementById("les-course").value === selectedCourseId) {
           await loadModulesForDropdown(selectedCourseId);
         }
@@ -666,20 +690,22 @@
       try {
         const courseId = document.getElementById("les-course").value;
         const moduleId = document.getElementById("les-module").value;
-        if (!courseId || !moduleId) throw new Error("Please select both a course and a module.");
-
-        let materialPath = "";
-        const drivePdfUrl = document.getElementById("les-drive-pdf").value.trim();
-        const pdfFile = document.getElementById("les-pdf").files?.[0];
-
-        if (drivePdfUrl) {
-          materialPath = convertGoogleDriveToDirectDownload(drivePdfUrl);
-        } else if (pdfFile) {
-          materialPath = await uploadLessonPrivatePdf(adminUser.uid, courseId, pdfFile);
+        if (!moduleId) {
+          throw new Error("Please select a valid module first.");
         }
 
         const provider = document.getElementById("les-provider").value;
-        const cleanVideoId = normalizeVideoAsset(provider, document.getElementById("les-video-id").value);
+        const cleanVideoAsset = normalizeVideoAsset(provider, document.getElementById("les-video-id").value);
+
+        const drivePdfInput = document.getElementById("les-drive-pdf").value.trim();
+        const pdfFile = document.getElementById("les-pdf").files[0];
+        let materialRef = "";
+
+        if (drivePdfInput) {
+          materialRef = convertGoogleDriveToDirectDownload(drivePdfInput);
+        } else if (pdfFile) {
+          materialRef = await uploadLessonPrivatePdf(adminUser.uid, courseId, pdfFile);
+        }
 
         await createLesson(adminUser.uid, {
           courseId,
@@ -688,14 +714,15 @@
           titleMl: document.getElementById("les-title-ml").value,
           description: document.getElementById("les-desc").value,
           videoProvider: provider,
-          videoAssetId: cleanVideoId,
-          privateMaterialPath: materialPath,
+          videoAssetId: cleanVideoAsset,
+          privateMaterialPath: materialRef,
+          quizSets: [],
           order: document.getElementById("les-order").value,
           published: true
         });
 
         e.target.reset();
-        notify("Lesson and Study Material published successfully!");
+        notify("Lesson published successfully! You can now add optional 5-set quiz questions below.");
         await refreshCoursesAndModules();
       } catch (err) {
         notify("Error publishing lesson: " + err.message, false);
@@ -707,18 +734,18 @@
 
     observeAuthState(async (user) => {
       if (!user) {
-        window.location.href = "./login.html";
+        window.location.href = "../auth/login.html";
         return;
       }
       const check = await verifyAdminAccess(user);
       if (!check.isAdmin) {
         await logoutAccount();
-        window.location.href = "./login.html";
+        window.location.href = "../auth/login.html";
         return;
       }
       adminUser = user;
-      resetFiveSets([]);
       await refreshCoursesAndModules();
+      resetFiveSets([]);
     });
   </script>
 </body>
