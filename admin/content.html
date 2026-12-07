@@ -297,14 +297,14 @@
           <span class="text-[11px] font-bold uppercase tracking-wider text-emeraldDeep">5-Set Question Bank</span>
           <h2 class="text-xl font-extrabold text-charcoal mt-0.5">4. Lesson Quiz &amp; Final Exam Builder</h2>
         </div>
-        <span class="px-3 py-1 rounded-full bg-emeraldDeep/10 text-emeraldDeep text-xs font-bold self-start sm:self-center">80% Pass Rule</span>
+        <span class="px-3 py-1 rounded-full bg-emeraldDeep/10 text-emeraldDeep text-xs font-bold self-start sm:self-center">100% Lesson Quiz • 80% Final Exam</span>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div>
           <label class="block text-xs font-bold uppercase text-slateMuted mb-1">Assessment Type *</label>
           <select id="assess-target-type" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D8D3C8] bg-ivoryWarm/40 text-sm font-semibold focus:bg-white focus:border-emeraldDeep focus:outline-none">
-            <option value="lesson_quiz">Lesson Quiz (Optional)</option>
+            <option value="lesson_quiz">Lesson Quiz (100% Full Marks Required)</option>
             <option value="final_exam">Course Final Exam (80% Pass)</option>
           </select>
         </div>
@@ -350,17 +350,124 @@
       </div>
     </section>
 
-    <!-- Configured Courses List -->
-    <section class="bg-white rounded-2xl border border-[#E5E1D8] p-5 sm:p-6 shadow-soft space-y-4">
-      <div class="border-b border-[#ECE8DF] pb-3">
-        <h2 class="text-lg font-bold text-charcoal">Configured Courses</h2>
+    <!-- Configured Courses & Lessons Manager -->
+    <section class="bg-white rounded-2xl border border-[#E5E1D8] p-5 sm:p-6 shadow-soft space-y-5">
+      <div class="border-b border-[#ECE8DF] pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 class="text-lg font-bold text-charcoal">Configured Courses, Modules &amp; Lessons</h2>
+          <p class="text-xs text-slateMuted mt-0.5">Edit details, publish/unpublish, manage lessons, or delete courses &amp; lessons.</p>
+        </div>
       </div>
       <div id="courses-table" class="divide-y divide-[#ECE8DF] text-sm"></div>
     </section>
   </main>
 
+  <!-- Edit Course Modal -->
+  <div id="edit-course-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl border border-[#E5E1D8] max-w-lg w-full p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-[#ECE8DF] pb-3">
+        <h3 class="text-lg font-bold text-charcoal">Edit Course</h3>
+        <button id="close-edit-course-modal" type="button" class="p-1.5 rounded-lg hover:bg-ivoryWarm text-slateMuted font-bold">✕</button>
+      </div>
+      <form id="edit-course-form" class="space-y-3.5">
+        <input id="edit-crs-id" type="hidden" />
+        <div>
+          <label class="block text-xs font-bold uppercase text-slateMuted mb-1">Course Title (English) *</label>
+          <input id="edit-crs-title" type="text" required class="w-full px-3.5 py-2 rounded-xl border border-[#D8D3C8] text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-slateMuted mb-1">Course Title (Malayalam)</label>
+          <input id="edit-crs-title-ml" type="text" class="w-full px-3.5 py-2 rounded-xl border border-[#D8D3C8] text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-slateMuted mb-1">Description *</label>
+          <textarea id="edit-crs-desc" rows="3" required class="w-full px-3.5 py-2 rounded-xl border border-[#D8D3C8] text-sm"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-slateMuted mb-1">Thumbnail Photo URL</label>
+          <input id="edit-crs-thumb" type="url" class="w-full px-3.5 py-2 rounded-xl border border-[#D8D3C8] text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase text-slateMuted mb-1">Course Fee (INR)</label>
+            <input id="edit-crs-fee" type="number" min="0" class="w-full px-3.5 py-2 rounded-xl border border-[#D8D3C8] text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slateMuted mb-1">Language</label>
+            <select id="edit-crs-lang" class="w-full px-3.5 py-2 rounded-xl border border-[#D8D3C8] text-sm">
+              <option value="Malayalam">Malayalam</option>
+              <option value="English">English</option>
+            </select>
+          </div>
+        </div>
+        <div class="space-y-2 pt-1">
+          <label class="flex items-center gap-2 text-xs font-semibold text-charcoal cursor-pointer">
+            <input id="edit-crs-schol" type="checkbox" class="w-4 h-4 rounded text-emeraldDeep" />
+            <span>Enable Scholarship Applications</span>
+          </label>
+          <label class="flex items-center gap-2 text-xs font-semibold text-charcoal cursor-pointer">
+            <input id="edit-crs-pub" type="checkbox" class="w-4 h-4 rounded text-emeraldDeep" />
+            <span>Published (Visible to Students)</span>
+          </label>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-3 border-t border-[#ECE8DF]">
+          <button type="button" id="cancel-edit-course-btn" class="px-4 py-2 rounded-xl border border-[#D8D3C8] text-xs font-semibold">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-emeraldDeep hover:bg-forestGreen text-white text-xs font-semibold">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Lesson Modal -->
+  <div id="edit-lesson-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl border border-[#E5E1D8] max-w-lg w-full p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-[#ECE8DF] pb-3">
+        <h3 class="text-lg font-bold text-charcoal">Edit Lesson</h3>
+        <button id="close-edit-lesson-modal" type="button" class="p-1.5 rounded-lg hover:bg-ivoryWarm text-slateMuted font-bold">✕</button>
+      </div>
+      <form id="edit-lesson-form" class="space-y-3.5">
+        <input id="edit-les-id" type="hidden" />
+        <input id="edit-les-course-id" type="hidden" />
+        <div>
+          <label class="block text-xs font-bold uppercase text-slateMuted mb-1">Lesson Title (English) *</label>
+          <input id="edit-les-title" type="text" required class="w-full px-3.5 py-2 rounded-xl border border-[#D8D3C8] text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-slateMuted mb-1">Lesson Title (Malayalam)</label>
+          <input id="edit-les-title-ml" type="text" class="w-full px-3.5 py-2 rounded-xl border border-[#D8D3C8] text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-slateMuted mb-1">YouTube URL / ID</label>
+          <input id="edit-les-video-id" type="text" class="w-full px-3.5 py-2 rounded-xl border border-[#D8D3C8] text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-slateMuted mb-1">Lesson Notes</label>
+          <textarea id="edit-les-desc" rows="2" class="w-full px-3.5 py-2 rounded-xl border border-[#D8D3C8] text-sm"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-slateMuted mb-1">Google Drive PDF Link</label>
+          <input id="edit-les-drive-pdf" type="url" class="w-full px-3.5 py-2 rounded-xl border border-[#D8D3C8] text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-3 items-center">
+          <div>
+            <label class="block text-xs font-bold uppercase text-slateMuted mb-1">Lesson Order</label>
+            <input id="edit-les-order" type="number" min="1" required class="w-full px-3.5 py-2 rounded-xl border border-[#D8D3C8] text-sm" />
+          </div>
+          <label class="flex items-center gap-2 text-xs font-semibold text-charcoal cursor-pointer pt-4">
+            <input id="edit-les-pub" type="checkbox" class="w-4 h-4 rounded text-emeraldDeep" />
+            <span>Published</span>
+          </label>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-3 border-t border-[#ECE8DF]">
+          <button type="button" id="cancel-edit-lesson-btn" class="px-4 py-2 rounded-xl border border-[#D8D3C8] text-xs font-semibold">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-emeraldDeep hover:bg-forestGreen text-white text-xs font-semibold">Update Lesson</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <script type="module">
-    import { collection, getDocs, query, where } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+    import { collection, getDocs, query, where, doc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
     import { db } from "../assets/js/firebase.js";
     import { observeAuthState, logoutAccount } from "../assets/js/services/auth-service.js";
     import {
@@ -398,7 +505,11 @@
     drawerCloseBtn.addEventListener("click", closeDrawer);
     drawerBackdrop.addEventListener("click", closeDrawer);
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeDrawer();
+      if (e.key === "Escape") {
+        closeDrawer();
+        closeCourseModal();
+        closeLessonModal();
+      }
     });
 
     document.getElementById("admin-logout-btn").addEventListener("click", async () => {
@@ -409,6 +520,7 @@
     let adminUser = null;
     let allCourses = [];
     let allLessons = [];
+    let expandedCourses = new Set();
     const alertEl = document.getElementById("content-alert");
 
     function notify(msg, ok = true) {
@@ -653,6 +765,136 @@
       }
     });
 
+    // Edit Course Modal Logic
+    const editCourseModal = document.getElementById("edit-course-modal");
+    function openCourseModal(course) {
+      document.getElementById("edit-crs-id").value = course.courseId;
+      document.getElementById("edit-crs-title").value = course.title || "";
+      document.getElementById("edit-crs-title-ml").value = course.titleMl || "";
+      document.getElementById("edit-crs-desc").value = course.description || "";
+      document.getElementById("edit-crs-thumb").value = course.thumbnailUrl || course.imageUrl || "";
+      document.getElementById("edit-crs-fee").value = course.fee ?? "";
+      document.getElementById("edit-crs-lang").value = course.language || "Malayalam";
+      document.getElementById("edit-crs-schol").checked = Boolean(course.scholarshipAvailable);
+      document.getElementById("edit-crs-pub").checked = Boolean(course.published);
+      editCourseModal.classList.remove("hidden");
+      editCourseModal.classList.add("flex");
+    }
+    function closeCourseModal() {
+      editCourseModal.classList.add("hidden");
+      editCourseModal.classList.remove("flex");
+    }
+    document.getElementById("close-edit-course-modal").addEventListener("click", closeCourseModal);
+    document.getElementById("cancel-edit-course-btn").addEventListener("click", closeCourseModal);
+
+    document.getElementById("edit-course-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const id = document.getElementById("edit-crs-id").value;
+      const existing = allCourses.find((c) => c.courseId === id) || {};
+      try {
+        await createOrUpdateCourse(adminUser.uid, {
+          ...existing,
+          title: document.getElementById("edit-crs-title").value.trim(),
+          titleMl: document.getElementById("edit-crs-title-ml").value.trim(),
+          description: document.getElementById("edit-crs-desc").value.trim(),
+          thumbnailUrl: document.getElementById("edit-crs-thumb").value.trim(),
+          fee: document.getElementById("edit-crs-fee").value,
+          language: document.getElementById("edit-crs-lang").value,
+          scholarshipAvailable: document.getElementById("edit-crs-schol").checked,
+          published: document.getElementById("edit-crs-pub").checked
+        }, id);
+        closeCourseModal();
+        notify("Course updated successfully!");
+        await refreshCoursesAndModules();
+      } catch (err) {
+        notify("Failed to update course: " + err.message, false);
+      }
+    });
+
+    // Edit Lesson Modal Logic
+    const editLessonModal = document.getElementById("edit-lesson-modal");
+    function openLessonModal(lesson) {
+      document.getElementById("edit-les-id").value = lesson.lessonId;
+      document.getElementById("edit-les-course-id").value = lesson.courseId;
+      document.getElementById("edit-les-title").value = lesson.title || "";
+      document.getElementById("edit-les-title-ml").value = lesson.titleMl || "";
+      document.getElementById("edit-les-video-id").value = lesson.videoAssetId || "";
+      document.getElementById("edit-les-desc").value = lesson.description || "";
+      document.getElementById("edit-les-drive-pdf").value = lesson.privateMaterialPath || "";
+      document.getElementById("edit-les-order").value = lesson.order || 1;
+      document.getElementById("edit-les-pub").checked = lesson.published !== false;
+      editLessonModal.classList.remove("hidden");
+      editLessonModal.classList.add("flex");
+    }
+    function closeLessonModal() {
+      editLessonModal.classList.add("hidden");
+      editLessonModal.classList.remove("flex");
+    }
+    document.getElementById("close-edit-lesson-modal").addEventListener("click", closeLessonModal);
+    document.getElementById("cancel-edit-lesson-btn").addEventListener("click", closeLessonModal);
+
+    document.getElementById("edit-lesson-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const lid = document.getElementById("edit-les-id").value;
+      const rawVid = document.getElementById("edit-les-video-id").value.trim();
+      const cleanVid = normalizeVideoAsset("youtube", rawVid);
+      const rawPdf = document.getElementById("edit-les-drive-pdf").value.trim();
+      const cleanPdf = rawPdf ? convertGoogleDriveToDirectDownload(rawPdf) : "";
+
+      try {
+        await updateDoc(doc(db, "lessons", lid), {
+          title: document.getElementById("edit-les-title").value.trim(),
+          titleMl: document.getElementById("edit-les-title-ml").value.trim(),
+          videoAssetId: cleanVid,
+          description: document.getElementById("edit-les-desc").value.trim(),
+          privateMaterialPath: cleanPdf,
+          order: Number(document.getElementById("edit-les-order").value) || 1,
+          published: document.getElementById("edit-les-pub").checked
+        });
+        closeLessonModal();
+        notify("Lesson updated successfully!");
+        await refreshCoursesAndModules();
+      } catch (err) {
+        notify("Failed to update lesson: " + err.message, false);
+      }
+    });
+
+    async function deleteCourseCascade(courseId, courseTitle) {
+      const confirmed = confirm(`Are you sure you want to permanently DELETE "${courseTitle}" along with all its modules and lessons? This cannot be undone.`);
+      if (!confirmed) return;
+
+      try {
+        const [modsSnap, lesSnap] = await Promise.all([
+          getDocs(query(collection(db, "modules"), where("courseId", "==", courseId))),
+          getDocs(query(collection(db, "lessons"), where("courseId", "==", courseId)))
+        ]);
+
+        const deletions = [];
+        modsSnap.forEach((m) => deletions.push(deleteDoc(doc(db, "modules", m.id))));
+        lesSnap.forEach((l) => deletions.push(deleteDoc(doc(db, "lessons", l.id))));
+        deletions.push(deleteDoc(doc(db, "courses", courseId)));
+        await Promise.all(deletions);
+
+        expandedCourses.delete(courseId);
+        notify(`Course "${courseTitle}" and its lessons were deleted.`);
+        await refreshCoursesAndModules();
+      } catch (err) {
+        notify("Error deleting course: " + err.message, false);
+      }
+    }
+
+    async function deleteLessonItem(lessonId, lessonTitle) {
+      const confirmed = confirm(`Delete lesson "${lessonTitle}"?`);
+      if (!confirmed) return;
+      try {
+        await deleteDoc(doc(db, "lessons", lessonId));
+        notify(`Lesson "${lessonTitle}" deleted.`);
+        await refreshCoursesAndModules();
+      } catch (err) {
+        notify("Error deleting lesson: " + err.message, false);
+      }
+    }
+
     async function loadModulesForDropdown(cid) {
       const modSelect = document.getElementById("les-module");
       if (!cid) {
@@ -691,78 +933,142 @@
       } else {
         tableEl.innerHTML = courses.map((c) => {
           const thumb = String(c.thumbnailUrl || c.imageUrl || "").trim();
+          const courseLessons = allLessons
+            .filter((l) => l.courseId === c.courseId)
+            .sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
+          const isExpanded = expandedCourses.has(c.courseId);
+
           return `
-          <div class="py-4 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
-            <div class="flex items-center gap-3.5 min-w-0">
-              <div id="thumb-preview-wrap-${c.courseId}" class="w-20 h-14 sm:w-24 sm:h-16 rounded-xl overflow-hidden border border-[#E5E1D8] shrink-0 bg-emeraldDeep/10 flex items-center justify-center">
-                ${thumb
-                  ? `<img src="${thumb}" alt="${c.title}" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML='<span class=\\'text-[10px] font-bold text-[#842029]\\'>Invalid</span>'" />`
-                  : `<span class="text-[10px] font-bold text-emeraldDeep">No Photo</span>`
-                }
+          <div class="py-4 space-y-3">
+            <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div id="thumb-preview-wrap-${c.courseId}" class="w-20 h-14 sm:w-24 sm:h-16 rounded-xl overflow-hidden border border-[#E5E1D8] shrink-0 bg-emeraldDeep/10 flex items-center justify-center">
+                  ${thumb
+                    ? `<img src="${thumb}" alt="${c.title}" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML='<span class=\\'text-[10px] font-bold text-[#842029]\\'>Invalid</span>'" />`
+                    : `<span class="text-[10px] font-bold text-emeraldDeep">No Photo</span>`
+                  }
+                </div>
+                <div class="min-w-0">
+                  <p class="font-bold text-charcoal truncate">${c.title} ${c.titleMl ? `(${c.titleMl})` : ""}</p>
+                  <p class="text-xs text-slateMuted mt-0.5">
+                    Fee: ${typeof c.fee === "number" ? `₹${c.fee}` : "Free"} •
+                    Lessons: <strong>${courseLessons.length}</strong> •
+                    Exam Sets: <strong>${(c.finalExamSets || []).filter((s) => s.questions?.length > 0).length}/5</strong>
+                  </p>
+                </div>
               </div>
-              <div class="min-w-0">
-                <p class="font-bold text-charcoal truncate">${c.title} ${c.titleMl ? `(${c.titleMl})` : ""}</p>
-                <p class="text-xs text-slateMuted mt-0.5">
-                  Fee: ${typeof c.fee === "number" ? `₹${c.fee}` : "Free"} •
-                  Exam Sets: <strong>${(c.finalExamSets || []).filter((s) => s.questions?.length > 0).length}/5</strong>
-                </p>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" data-toggle-lessons="${c.courseId}" class="px-3 py-2 rounded-xl bg-ivoryWarm hover:bg-ivorySoft border border-[#D8D3C8] text-xs font-semibold text-charcoal transition-colors">
+                  ${isExpanded ? "Hide Lessons" : `Lessons (${courseLessons.length})`}
+                </button>
+                <button type="button" data-edit-course="${c.courseId}" class="px-3 py-2 rounded-xl bg-emeraldDeep/10 hover:bg-emeraldDeep/20 text-emeraldDeep text-xs font-semibold transition-colors">
+                  Edit
+                </button>
+                <span class="px-2.5 py-1 rounded-full text-xs font-semibold ${c.published ? "bg-[#D1E7DD] text-[#0F5132]" : "bg-[#FFF3CD] text-[#664D03]"}">
+                  ${c.published ? "Published" : "Unpublished"}
+                </span>
+                <button type="button" data-toggle-pub="${c.courseId}" data-cur="${c.published}" class="px-3 py-2 rounded-xl border border-[#D8D3C8] text-xs font-semibold hover:bg-ivoryWarm transition-colors">
+                  ${c.published ? "Unpublish" : "Publish"}
+                </button>
+                <button type="button" data-delete-course="${c.courseId}" class="px-3 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-semibold transition-colors">
+                  Delete
+                </button>
               </div>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2">
-              <input
-                type="url"
-                id="thumb-edit-${c.courseId}"
-                data-live-thumb-id="${c.courseId}"
-                value="${thumb}"
-                placeholder="https://i.ibb.co/..."
-                class="px-3 py-2 rounded-xl border border-[#D8D3C8] bg-ivoryWarm/40 text-xs w-full sm:w-52 focus:bg-white focus:border-emeraldDeep focus:outline-none"
-              />
-              <button type="button" data-save-thumb="${c.courseId}" class="px-3.5 py-2 rounded-xl bg-emeraldDeep text-white text-xs font-semibold hover:bg-forestGreen transition-colors">
-                Update Photo
-              </button>
-              <span class="px-2.5 py-1 rounded-full text-xs font-semibold ${c.published ? "bg-[#D1E7DD] text-[#0F5132]" : "bg-[#FFF3CD] text-[#664D03]"}">
-                ${c.published ? "Published" : "Draft"}
-              </span>
-              <button type="button" data-toggle-pub="${c.courseId}" data-cur="${c.published}" class="px-3.5 py-2 rounded-xl border border-[#D8D3C8] text-xs font-semibold hover:bg-ivoryWarm transition-colors">
-                ${c.published ? "Unpublish" : "Publish"}
-              </button>
-            </div>
+            ${isExpanded ? `
+              <div class="ml-0 sm:ml-6 pl-4 border-l-2 border-emeraldDeep/20 space-y-2 pt-1">
+                ${courseLessons.length === 0
+                  ? `<p class="text-xs text-slateMuted py-2">No lessons added for this course yet.</p>`
+                  : courseLessons.map((les, idx) => {
+                      const quizSetCount = (les.quizSets || []).filter((s) => s.questions?.length > 0).length;
+                      return `
+                        <div class="p-3 rounded-xl bg-ivoryWarm/70 border border-[#E5E1D8] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                          <div class="min-w-0">
+                            <p class="text-xs sm:text-sm font-bold text-charcoal truncate">
+                              ${idx + 1}. ${les.title} ${les.titleMl ? `<span class="font-normal text-slateMuted">(${les.titleMl})</span>` : ""}
+                            </p>
+                            <p class="text-[11px] text-slateMuted mt-0.5">
+                              Order: ${les.order || idx + 1} •
+                              Video: ${les.videoAssetId ? "Attached" : "None"} •
+                              Quiz Sets: <strong>${quizSetCount}/5</strong> •
+                              Status: <strong>${les.published !== false ? "Published" : "Unpublished"}</strong>
+                            </p>
+                          </div>
+                          <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                            <button type="button" data-edit-lesson="${les.lessonId}" class="px-3 py-1.5 rounded-lg bg-white hover:bg-emeraldDeep/10 border border-[#D8D3C8] text-xs font-semibold text-emeraldDeep">
+                              Edit Lesson
+                            </button>
+                            <button type="button" data-toggle-les-pub="${les.lessonId}" data-les-cur="${les.published !== false}" class="px-3 py-1.5 rounded-lg bg-white hover:bg-ivorySoft border border-[#D8D3C8] text-xs font-semibold text-charcoal">
+                              ${les.published !== false ? "Unpublish" : "Publish"}
+                            </button>
+                            <button type="button" data-delete-lesson="${les.lessonId}" class="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 border border-red-200 text-xs font-semibold text-red-700">
+                              Delete
+                            </button>
+                          </div>
+                        </div>
+                      `;
+                    }).join("")
+                }
+              </div>
+            ` : ""}
           </div>
         `;
         }).join("");
 
-        tableEl.querySelectorAll("[data-live-thumb-id]").forEach((inp) => {
-          inp.addEventListener("input", () => {
-            const id = inp.getAttribute("data-live-thumb-id");
-            const wrap = document.getElementById(`thumb-preview-wrap-${id}`);
-            if (!wrap) return;
-            const val = inp.value.trim();
-            if (val && /^https?:\/\//i.test(val)) {
-              wrap.innerHTML = `<img src="${val}" alt="Preview" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML='<span class=\\'text-[10px] font-bold text-[#842029]\\'>Invalid</span>'" />`;
-            } else {
-              wrap.innerHTML = `<span class="text-[10px] font-bold text-emeraldDeep">No Photo</span>`;
+        tableEl.querySelectorAll("[data-toggle-lessons]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const cid = btn.getAttribute("data-toggle-lessons");
+            if (expandedCourses.has(cid)) expandedCourses.delete(cid);
+            else expandedCourses.add(cid);
+            await refreshCoursesAndModules();
+          });
+        });
+
+        tableEl.querySelectorAll("[data-edit-course]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const cid = btn.getAttribute("data-edit-course");
+            const course = courses.find((x) => x.courseId === cid);
+            if (course) openCourseModal(course);
+          });
+        });
+
+        tableEl.querySelectorAll("[data-delete-course]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const cid = btn.getAttribute("data-delete-course");
+            const course = courses.find((x) => x.courseId === cid);
+            if (course) await deleteCourseCascade(cid, course.title);
+          });
+        });
+
+        tableEl.querySelectorAll("[data-edit-lesson]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const lid = btn.getAttribute("data-edit-lesson");
+            const les = lessons.find((x) => x.lessonId === lid);
+            if (les) openLessonModal(les);
+          });
+        });
+
+        tableEl.querySelectorAll("[data-toggle-les-pub]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const lid = btn.getAttribute("data-toggle-les-pub");
+            const cur = btn.getAttribute("data-les-cur") === "true";
+            try {
+              await updateDoc(doc(db, "lessons", lid), { published: !cur });
+              notify(`Lesson ${!cur ? "published" : "unpublished"}.`);
+              await refreshCoursesAndModules();
+            } catch (err) {
+              notify("Failed to update lesson status: " + err.message, false);
             }
           });
         });
 
-        tableEl.querySelectorAll("[data-save-thumb]").forEach((btn) => {
+        tableEl.querySelectorAll("[data-delete-lesson]").forEach((btn) => {
           btn.addEventListener("click", async () => {
-            const id = btn.getAttribute("data-save-thumb");
-            const course = courses.find((x) => x.courseId === id);
-            if (!course) return;
-            const newThumb = document.getElementById(`thumb-edit-${id}`)?.value || "";
-            btn.disabled = true;
-            btn.textContent = "Saving...";
-            try {
-              await createOrUpdateCourse(adminUser.uid, { ...course, thumbnailUrl: newThumb }, id);
-              notify("Course thumbnail updated!");
-              await refreshCoursesAndModules();
-            } catch (err) {
-              notify("Failed to update photo: " + err.message, false);
-              btn.disabled = false;
-              btn.textContent = "Update Photo";
-            }
+            const lid = btn.getAttribute("data-delete-lesson");
+            const les = lessons.find((x) => x.lessonId === lid);
+            if (les) await deleteLessonItem(lid, les.title);
           });
         });
 
@@ -773,7 +1079,7 @@
             const course = courses.find((x) => x.courseId === id);
             if (!course) return;
             await createOrUpdateCourse(adminUser.uid, { ...course, published: !cur }, id);
-            notify(`Course updated to ${!cur ? "Published" : "Draft"}.`);
+            notify(`Course updated to ${!cur ? "Published" : "Unpublished"}.`);
             await refreshCoursesAndModules();
           });
         });
