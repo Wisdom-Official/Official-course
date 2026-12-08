@@ -1,53 +1,53 @@
+
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Islamic Learning Academy — Structured Islamic Studies in Malayalam</title>
-  <meta name="description" content="Explore structured Islamic Studies courses with Malayalam lessons designed to help you learn step by step at your own pace." />
-  <link rel="canonical" href="https://example.github.io/islamic-learning-academy/" />
+  <title>Nuriqra Academy — Structured Islamic Studies</title>
+  <meta name="description" content="Explore structured Islamic Studies courses at Nuriqra Academy taught by qualified scholars with Ijazah from Madinah and Masjid al-Haram." />
+  <link rel="canonical" href="https://education.cltnorth.in/" />
 
   <!-- Open Graph Metadata -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Islamic Learning Academy — Structured Islamic Studies in Malayalam" />
-  <meta property="og:description" content="Structured Islamic Studies courses delivered primarily in Malayalam with step-by-step modules and study materials." />
+  <meta property="og:title" content="Nuriqra Academy — Structured Islamic Studies" />
+  <meta property="og:description" content="Structured Islamic Studies courses with step-by-step modules, study resources, and scholarship support by uploading an income certificate image." />
 
   <!-- SVG Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230F4C36'/%3E%3Cstop offset='100%25' stop-color='%2308291D'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Crect x='18' y='18' width='28' height='28' fill='none' stroke='%23E2B14C' stroke-width='3'/%3E%3Crect x='18' y='18' width='28' height='28' transform='rotate(45 32 32)' fill='none' stroke='%23E2B14C' stroke-width='3'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2300234E'/%3E%3Cstop offset='100%25' stop-color='%2300142E'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23F4E3AD' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='32' r='8' fill='none' stroke='%23F4E3AD' stroke-width='2'/%3E%3C/svg%3E" />
 
-  <!-- Google Fonts: Plus Jakarta Sans, Inter, and Noto Sans Malayalam -->
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
+    // Configure Tailwind theme tokens matching Nuriqra Academy's deep navy and warm gold identity
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            emeraldDeep: '#0F4C36',
-            emeraldRich: '#146146',
-            emeraldDark: '#07271B',
-            forestGreen: '#195E3E',
-            ivoryWarm: '#FBF9F5',
-            ivorySoft: '#F4F1EA',
-            goldMuted: '#D6A33E',
-            goldBright: '#E8BD62',
-            charcoal: '#1C2421',
-            slateMuted: '#53605B',
+            navyDeep: '#00234E',
+            navyRich: '#08346B',
+            navyDark: '#00142E',
+            ivoryWarm: '#FAF8F3',
+            ivorySoft: '#F2EFE8',
+            goldSoft: '#F4E3AD',
+            goldAccent: '#D8B45A',
+            charcoal: '#0F1C2E',
+            slateMuted: '#4D5D73',
           },
           fontFamily: {
             sans: ['Inter', 'system-ui', 'sans-serif'],
             display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
-            malayalam: ['Noto Sans Malayalam', 'sans-serif'],
           },
           boxShadow: {
-            soft: '0 4px 20px -2px rgba(15, 76, 54, 0.06)',
-            card: '0 10px 30px -5px rgba(15, 76, 54, 0.07), 0 4px 10px -3px rgba(15, 76, 54, 0.03)',
-            cardHover: '0 20px 40px -8px rgba(15, 76, 54, 0.14), 0 8px 16px -4px rgba(15, 76, 54, 0.05)',
-            goldGlow: '0 8px 24px -4px rgba(214, 163, 62, 0.35)',
+            soft: '0 4px 20px -2px rgba(0, 35, 78, 0.06)',
+            card: '0 10px 30px -5px rgba(0, 35, 78, 0.08), 0 4px 10px -3px rgba(0, 35, 78, 0.03)',
+            cardHover: '0 20px 40px -8px rgba(0, 35, 78, 0.15), 0 8px 16px -4px rgba(0, 35, 78, 0.06)',
+            goldGlow: '0 8px 24px -4px rgba(216, 180, 90, 0.35)',
           }
         }
       }
@@ -56,14 +56,15 @@
 
   <style>
     :root {
-      --color-primary: #0F4C36;
-      --color-primary-dark: #07271B;
-      --color-bg-page: #FBF9F5;
+      --color-primary: #00234E;
+      --color-primary-dark: #00142E;
+      --color-bg-page: #FAF8F3;
       --color-bg-surface: #FFFFFF;
-      --color-accent: #D6A33E;
-      --color-text-primary: #1C2421;
-      --color-text-muted: #53605B;
-      --color-border: #E5E1D8;
+      --color-accent: #D8B45A;
+      --color-accent-light: #F4E3AD;
+      --color-text-primary: #0F1C2E;
+      --color-text-muted: #4D5D73;
+      --color-border: #E2DDD2;
     }
 
     body {
@@ -77,48 +78,44 @@
       font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
     }
 
-    .font-ml {
-      font-family: 'Noto Sans Malayalam', 'Inter', sans-serif;
-    }
-
     :focus-visible {
       outline: 2px solid var(--color-accent);
       outline-offset: 2px;
     }
 
     .islamic-geo-bg {
-      background-image: 
-        radial-gradient(circle at 15% 20%, rgba(15, 76, 54, 0.06) 0%, transparent 45%),
-        radial-gradient(circle at 85% 75%, rgba(214, 163, 62, 0.09) 0%, transparent 50%),
-        url("data:image/svg+xml,%3Csvg width='84' height='84' viewBox='0 0 84 84' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%230F4C36' stroke-opacity='0.045' stroke-width='1'%3E%3Crect x='24' y='24' width='36' height='36'/%3E%3Crect x='24' y='24' width='36' height='36' transform='rotate(45 42 42)'/%3E%3Ccircle cx='42' cy='42' r='11'/%3E%3C/g%3E%3C/svg%3E");
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(0, 35, 78, 0.06) 0%, transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(216, 180, 90, 0.14) 0%, transparent 50%),
+        url("data:image/svg+xml,%3Csvg width='84' height='84' viewBox='0 0 84 84' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%2300234E' stroke-opacity='0.045' stroke-width='1'%3E%3Crect x='24' y='24' width='36' height='36'/%3E%3Crect x='24' y='24' width='36' height='36' transform='rotate(45 42 42)'/%3E%3Ccircle cx='42' cy='42' r='11'/%3E%3C/g%3E%3C/svg%3E");
     }
 
     .islamic-geo-dark {
-      background-image: url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23D6A33E' stroke-opacity='0.08' stroke-width='1'%3E%3Crect x='20' y='20' width='32' height='32'/%3E%3Crect x='20' y='20' width='32' height='32' transform='rotate(45 36 36)'/%3E%3C/g%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23F4E3AD' stroke-opacity='0.09' stroke-width='1'%3E%3Crect x='20' y='20' width='32' height='32'/%3E%3Crect x='20' y='20' width='32' height='32' transform='rotate(45 36 36)'/%3E%3C/g%3E%3C/svg%3E");
     }
 
-    .btn-emerald-gradient {
-      background: linear-gradient(135deg, #146146 0%, #0F4C36 55%, #0A3827 100%);
+    .btn-navy-gradient {
+      background: linear-gradient(135deg, #08346B 0%, #00234E 55%, #00142E 100%);
       transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
     }
-    .btn-emerald-gradient:hover {
-      background: linear-gradient(135deg, #187252 0%, #12583F 55%, #0C422E 100%);
+    .btn-navy-gradient:hover {
+      background: linear-gradient(135deg, #0D4285 0%, #052D5E 55%, #001A3B 100%);
       transform: translateY(-1px);
-      box-shadow: 0 10px 25px -5px rgba(15, 76, 54, 0.35);
+      box-shadow: 0 10px 25px -5px rgba(0, 35, 78, 0.35);
     }
 
     .btn-gold-gradient {
-      background: linear-gradient(135deg, #E8BD62 0%, #D6A33E 55%, #C28F2C 100%);
+      background: linear-gradient(135deg, #F4E3AD 0%, #DFBC63 55%, #C9A143 100%);
       transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
     }
     .btn-gold-gradient:hover {
-      background: linear-gradient(135deg, #F0C770 0%, #DEAC47 55%, #CA9632 100%);
+      background: linear-gradient(135deg, #F8EBC0 0%, #E7C673 55%, #D2AA4B 100%);
       transform: translateY(-1px);
-      box-shadow: 0 10px 25px -5px rgba(214, 163, 62, 0.45);
+      box-shadow: 0 10px 25px -5px rgba(216, 180, 90, 0.45);
     }
 
-    .text-emerald-gradient {
-      background: linear-gradient(135deg, #0F4C36 0%, #1B7A57 100%);
+    .text-navy-gradient {
+      background: linear-gradient(135deg, #00234E 0%, #144A8E 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -133,49 +130,50 @@
     }
   </style>
 </head>
-<body class="antialiased selection:bg-emeraldDeep selection:text-white">
+<body class="antialiased selection:bg-navyDeep selection:text-goldSoft">
 
-  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-emeraldDeep focus:text-white focus:px-4 focus:py-2 focus:rounded-lg focus:font-medium shadow-lg">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-navyDeep focus:text-white focus:px-4 focus:py-2 focus:rounded-lg focus:font-medium shadow-lg">
     Skip to main content
   </a>
 
   <!-- SHARED PUBLIC HEADER & NAVIGATION -->
-  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-[#E5E1D8]/80 shadow-[0_2px_15px_rgba(15,76,54,0.03)]">
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E2DDD2]/90 shadow-[0_2px_15px_rgba(0,35,78,0.04)]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-20">
 
-        <a href="./index.html" class="flex items-center gap-3.5 group rounded-xl focus:outline-none" aria-label="Islamic Learning Academy Home">
-          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-emeraldRich via-emeraldDeep to-emeraldDark flex items-center justify-center shrink-0 shadow-md ring-1 ring-goldMuted/30 group-hover:scale-105 transition-transform duration-300">
-            <svg class="w-6 h-6 text-goldBright" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-              <rect x="7" y="7" width="18" height="18" stroke="currentColor" stroke-width="1.8" />
-              <rect x="7" y="7" width="18" height="18" transform="rotate(45 16 16)" stroke="currentColor" stroke-width="1.8" />
-              <circle cx="16" cy="16" r="3.5" stroke="currentColor" stroke-width="1.5" />
-            </svg>
+        <a href="./index.html" class="flex items-center gap-3.5 group rounded-xl focus:outline-none" aria-label="Nuriqra Academy Home">
+          <div class="w-12 h-12 rounded-full bg-white flex items-center justify-center shrink-0 shadow-sm ring-1 ring-navyDeep/15 overflow-hidden group-hover:scale-105 transition-transform duration-300">
+            <img
+              src="Nuriqra.png"
+              alt="Nuriqra Academy Logo"
+              class="w-full h-full object-contain p-0.5"
+              onerror="this.onerror=null; this.src='Mainwhitelogo.png';"
+            />
           </div>
           <div class="flex flex-col">
-            <span data-brand-name class="font-display font-extrabold text-base sm:text-lg text-charcoal leading-tight tracking-tight group-hover:text-emeraldDeep transition-colors">
-              Islamic Learning Academy
+            <span data-brand-name class="font-display font-extrabold text-base sm:text-lg text-charcoal leading-tight tracking-tight group-hover:text-navyDeep transition-colors">
+              Nuriqra Academy
             </span>
-            <span class="text-[11px] font-semibold text-emeraldDeep/85 tracking-wider uppercase mt-0.5">
-              Malayalam Islamic Studies
+            <span class="text-[11px] font-semibold text-navyDeep/80 tracking-wider uppercase mt-0.5">
+              Authorized Ijazah &amp; Structured Studies
             </span>
           </div>
         </a>
 
         <nav class="hidden lg:flex items-center gap-8" aria-label="Primary Navigation">
-          <a href="#home" class="text-sm font-medium text-charcoal/85 hover:text-emeraldDeep transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-goldMuted hover:after:w-full after:transition-all">Home</a>
-          <a href="#courses" class="text-sm font-medium text-charcoal/85 hover:text-emeraldDeep transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-goldMuted hover:after:w-full after:transition-all">Courses</a>
-          <a href="#about" class="text-sm font-medium text-charcoal/85 hover:text-emeraldDeep transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-goldMuted hover:after:w-full after:transition-all">About</a>
-          <a href="#how-it-works" class="text-sm font-medium text-charcoal/85 hover:text-emeraldDeep transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-goldMuted hover:after:w-full after:transition-all">How It Works</a>
-          <a href="#faq" class="text-sm font-medium text-charcoal/85 hover:text-emeraldDeep transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-goldMuted hover:after:w-full after:transition-all">FAQ</a>
-          <a href="#contact" class="text-sm font-medium text-charcoal/85 hover:text-emeraldDeep transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-goldMuted hover:after:w-full after:transition-all">Contact</a>
+          <a href="#home" class="text-sm font-medium text-charcoal/85 hover:text-navyDeep transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-goldAccent hover:after:w-full after:transition-all">Home</a>
+          <a href="#courses" class="text-sm font-medium text-charcoal/85 hover:text-navyDeep transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-goldAccent hover:after:w-full after:transition-all">Courses</a>
+          <a href="#about" class="text-sm font-medium text-charcoal/85 hover:text-navyDeep transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-goldAccent hover:after:w-full after:transition-all">About</a>
+          <a href="#how-it-works" class="text-sm font-medium text-charcoal/85 hover:text-navyDeep transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-goldAccent hover:after:w-full after:transition-all">How It Works</a>
+          <a href="#faq" class="text-sm font-medium text-charcoal/85 hover:text-navyDeep transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-goldAccent hover:after:w-full after:transition-all">FAQ</a>
+          <a href="#contact" class="text-sm font-medium text-charcoal/85 hover:text-navyDeep transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-goldAccent hover:after:w-full after:transition-all">Contact</a>
         </nav>
 
-        <div id="desktop-auth-actions" class="hidden lg:flex items-center gap-3.5">
-          <a href="./auth/login.html" class="px-4 py-2.5 text-sm font-semibold text-emeraldDeep hover:bg-emeraldDeep/5 rounded-xl transition-colors">
+        <div id="desktop-auth-actions" class="hidden lg:flex items-center gap-3">
+          <a href="./auth/login.html" class="inline-flex items-center justify-center h-10 px-4 text-sm font-semibold text-navyDeep hover:bg-navyDeep/5 rounded-xl transition-colors">
             Login
           </a>
-          <a href="./auth/register.html" class="btn-emerald-gradient px-5 py-2.5 text-sm font-semibold text-white rounded-xl shadow-sm">
+          <a href="./auth/register.html" class="btn-navy-gradient inline-flex items-center justify-center h-10 px-5 text-sm font-semibold text-white rounded-xl shadow-sm">
             Get Started
           </a>
         </div>
@@ -183,7 +181,7 @@
         <button
           id="mobile-menu-btn"
           type="button"
-          class="lg:hidden inline-flex items-center justify-center p-2.5 rounded-xl text-charcoal hover:bg-ivoryWarm border border-[#E5E1D8] transition-colors"
+          class="lg:hidden inline-flex items-center justify-center p-2.5 rounded-xl text-charcoal hover:bg-ivoryWarm border border-[#E2DDD2] transition-colors"
           aria-controls="mobile-nav-drawer"
           aria-expanded="false"
           aria-label="Open navigation menu"
@@ -198,20 +196,20 @@
       </div>
     </div>
 
-    <div id="mobile-nav-drawer" class="hidden lg:hidden bg-white/98 backdrop-blur-md border-b border-[#E5E1D8] px-4 pt-3 pb-6 space-y-1 shadow-xl">
+    <div id="mobile-nav-drawer" class="hidden lg:hidden bg-white/98 backdrop-blur-md border-b border-[#E2DDD2] px-4 pt-3 pb-6 space-y-1 shadow-xl">
       <nav class="flex flex-col space-y-1" aria-label="Mobile Navigation">
-        <a href="#home" class="mobile-nav-link px-3.5 py-2.5 rounded-xl text-base font-medium text-charcoal hover:bg-ivoryWarm hover:text-emeraldDeep transition-colors">Home</a>
-        <a href="#courses" class="mobile-nav-link px-3.5 py-2.5 rounded-xl text-base font-medium text-charcoal hover:bg-ivoryWarm hover:text-emeraldDeep transition-colors">Courses</a>
-        <a href="#about" class="mobile-nav-link px-3.5 py-2.5 rounded-xl text-base font-medium text-charcoal hover:bg-ivoryWarm hover:text-emeraldDeep transition-colors">About</a>
-        <a href="#how-it-works" class="mobile-nav-link px-3.5 py-2.5 rounded-xl text-base font-medium text-charcoal hover:bg-ivoryWarm hover:text-emeraldDeep transition-colors">How It Works</a>
-        <a href="#faq" class="mobile-nav-link px-3.5 py-2.5 rounded-xl text-base font-medium text-charcoal hover:bg-ivoryWarm hover:text-emeraldDeep transition-colors">FAQ</a>
-        <a href="#contact" class="mobile-nav-link px-3.5 py-2.5 rounded-xl text-base font-medium text-charcoal hover:bg-ivoryWarm hover:text-emeraldDeep transition-colors">Contact</a>
+        <a href="#home" class="mobile-nav-link px-3.5 py-2.5 rounded-xl text-base font-medium text-charcoal hover:bg-ivoryWarm hover:text-navyDeep transition-colors">Home</a>
+        <a href="#courses" class="mobile-nav-link px-3.5 py-2.5 rounded-xl text-base font-medium text-charcoal hover:bg-ivoryWarm hover:text-navyDeep transition-colors">Courses</a>
+        <a href="#about" class="mobile-nav-link px-3.5 py-2.5 rounded-xl text-base font-medium text-charcoal hover:bg-ivoryWarm hover:text-navyDeep transition-colors">About</a>
+        <a href="#how-it-works" class="mobile-nav-link px-3.5 py-2.5 rounded-xl text-base font-medium text-charcoal hover:bg-ivoryWarm hover:text-navyDeep transition-colors">How It Works</a>
+        <a href="#faq" class="mobile-nav-link px-3.5 py-2.5 rounded-xl text-base font-medium text-charcoal hover:bg-ivoryWarm hover:text-navyDeep transition-colors">FAQ</a>
+        <a href="#contact" class="mobile-nav-link px-3.5 py-2.5 rounded-xl text-base font-medium text-charcoal hover:bg-ivoryWarm hover:text-navyDeep transition-colors">Contact</a>
       </nav>
-      <div id="mobile-auth-actions" class="pt-4 mt-3 border-t border-[#E5E1D8] grid grid-cols-2 gap-3">
-        <a href="./auth/login.html" class="text-center py-3 px-4 rounded-xl border border-emeraldDeep/30 text-emeraldDeep font-semibold text-sm hover:bg-emeraldDeep/5 transition-colors">
+      <div id="mobile-auth-actions" class="pt-4 mt-3 border-t border-[#E2DDD2] grid grid-cols-2 gap-3">
+        <a href="./auth/login.html" class="inline-flex items-center justify-center h-11 px-4 rounded-xl border border-navyDeep/30 text-navyDeep font-semibold text-sm hover:bg-navyDeep/5 transition-colors">
           Login
         </a>
-        <a href="./auth/register.html" class="btn-emerald-gradient text-center py-3 px-4 rounded-xl text-white font-semibold text-sm shadow-sm">
+        <a href="./auth/register.html" class="btn-navy-gradient inline-flex items-center justify-center h-11 px-4 rounded-xl text-white font-semibold text-sm shadow-sm">
           Get Started
         </a>
       </div>
@@ -221,86 +219,79 @@
   <main id="main-content">
 
     <!-- HERO SECTION -->
-    <section id="home" class="relative islamic-geo-bg border-b border-[#E5E1D8] py-16 sm:py-24 lg:py-28 overflow-hidden">
-      <div class="absolute -top-24 -left-24 w-96 h-96 bg-emeraldDeep/5 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
-      <div class="absolute -bottom-24 right-0 w-96 h-96 bg-goldMuted/10 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
+    <section id="home" class="relative islamic-geo-bg border-b border-[#E2DDD2] py-12 sm:py-16 lg:py-20 overflow-hidden">
+      <div class="absolute -top-24 -left-24 w-96 h-96 bg-navyDeep/5 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
+      <div class="absolute -bottom-24 right-0 w-96 h-96 bg-goldSoft/25 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
 
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
 
-          <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/90 border border-emeraldDeep/15 shadow-soft text-emeraldDeep text-xs sm:text-sm font-semibold">
-              <span class="w-2 h-2 rounded-full bg-gradient-to-r from-goldMuted to-goldBright animate-pulse"></span>
-              <span>Structured Online Learning • Malayalam Medium</span>
+          <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/95 border border-navyDeep/15 shadow-soft text-navyDeep text-xs font-semibold">
+              <span class="w-2 h-2 rounded-full bg-gradient-to-r from-goldAccent to-goldSoft"></span>
+              <span>Ijazah-Certified Faculties • Open Scholarships</span>
             </div>
 
-            <h1 class="text-3xl sm:text-5xl lg:text-[3.35rem] font-extrabold text-charcoal tracking-tight leading-[1.15]">
-              Learn Islamic Knowledge with <span class="text-emerald-gradient">Confidence</span>
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-charcoal tracking-tight leading-[1.15]">
+              Learn Authentic Islamic Knowledge with <span class="text-navy-gradient">Confidence</span>
             </h1>
 
-            <p class="text-base sm:text-lg lg:text-xl text-slateMuted max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-              Explore structured Islamic Studies courses with Malayalam lessons designed to help you learn step by step at your own pace.
+            <p class="text-base sm:text-lg text-slateMuted max-w-xl mx-auto lg:mx-0 leading-relaxed">
+              Structured courses taught by scholars holding Ijazah from Madinah and Masjid al-Haram, backed by a thriving community of graduates.
             </p>
 
-            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-4 pt-2">
-              <a href="#courses" class="btn-emerald-gradient inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl text-white font-semibold text-base shadow-md">
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3 pt-1">
+              <a href="#courses" class="btn-navy-gradient inline-flex items-center justify-center gap-2 h-12 px-6 rounded-xl text-white font-semibold text-sm sm:text-base shadow-md">
                 <span>Explore Courses</span>
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
                 </svg>
               </a>
-              <a href="./auth/register.html" class="inline-flex items-center justify-center px-7 py-4 rounded-xl bg-white hover:bg-ivorySoft text-charcoal border border-[#D8D3C8] hover:border-emeraldDeep/30 font-semibold text-base shadow-soft transition-all">
-                Create Your Account
+              <a href="./auth/register.html" class="inline-flex items-center justify-center h-12 px-6 rounded-xl bg-white hover:bg-ivorySoft text-charcoal border border-[#D4CEC0] hover:border-navyDeep/30 font-semibold text-sm sm:text-base shadow-soft transition-all">
+                Create Account
               </a>
             </div>
 
-            <div class="pt-2 flex items-center justify-center lg:justify-start gap-2.5 text-xs sm:text-sm text-slateMuted">
-              <svg class="w-4 h-4 text-emeraldDeep shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <div class="pt-1 flex items-center justify-center lg:justify-start gap-2 text-xs text-slateMuted">
+              <svg class="w-4 h-4 text-navyDeep shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
-              <span>Course enrollment is activated following application review and payment or scholarship verification.</span>
+              <span>Enrollment activates upon payment or scholarship verification.</span>
             </div>
           </div>
 
           <div class="lg:col-span-5">
-            <div class="relative bg-white/95 backdrop-blur-sm rounded-3xl border border-[#E5E1D8] p-6 sm:p-8 shadow-card">
-              <div class="w-20 h-1.5 bg-gradient-to-r from-goldMuted to-goldBright rounded-full mb-6"></div>
+            <div class="relative bg-white/95 backdrop-blur-sm rounded-3xl border border-[#E2DDD2] p-5 sm:p-6 shadow-card max-w-md mx-auto lg:max-w-none">
+              <div class="w-16 h-1 bg-gradient-to-r from-goldAccent to-goldSoft rounded-full mb-4"></div>
 
-              <div class="aspect-[4/3] rounded-2xl bg-gradient-to-br from-emeraldRich via-emeraldDeep to-emeraldDark islamic-geo-dark p-6 sm:p-8 flex flex-col items-center justify-center text-center relative overflow-hidden shadow-inner ring-1 ring-inset ring-white/10">
-                <svg class="w-40 h-40 sm:w-48 sm:h-48 text-goldBright drop-shadow-md" viewBox="0 0 200 200" fill="none" role="img" aria-label="Decorative geometric arch and open book emblem">
-                  <rect x="42" y="42" width="116" height="116" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.45" />
-                  <rect x="42" y="42" width="116" height="116" transform="rotate(45 100 100)" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.45" />
-                  <circle cx="100" cy="100" r="64" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" stroke-opacity="0.55" />
-                  <path d="M56 122V76C72 72 88 76 100 84C112 76 128 72 144 76V122C128 118 112 122 100 130C88 122 72 118 56 122Z" fill="#0F4C36" stroke="#FBF9F5" stroke-width="2.2" stroke-linejoin="round" />
-                  <path d="M100 84V130" stroke="#E8BD62" stroke-width="2.2" />
-                  <path d="M68 89C77 88 85 90 92 93" stroke="#FBF9F5" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.85" />
-                  <path d="M68 100C77 99 85 101 92 104" stroke="#FBF9F5" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.85" />
-                  <path d="M68 111C77 110 85 112 92 115" stroke="#FBF9F5" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.85" />
-                  <path d="M132 89C123 88 115 90 108 93" stroke="#FBF9F5" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.85" />
-                  <path d="M132 100C123 99 115 101 108 104" stroke="#FBF9F5" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.85" />
-                  <path d="M132 111C123 110 115 112 108 115" stroke="#FBF9F5" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.85" />
-                </svg>
+              <div class="aspect-[4/3] rounded-2xl bg-gradient-to-br from-navyRich via-navyDeep to-navyDark islamic-geo-dark p-5 sm:p-6 flex flex-col items-center justify-center text-center relative overflow-hidden shadow-inner ring-1 ring-inset ring-goldSoft/20">
+                <img
+                  src="Mainbluelogo.png"
+                  alt="Nuriqra Academy Emblem"
+                  class="w-32 h-32 sm:w-40 sm:h-40 object-contain drop-shadow-lg rounded-2xl"
+                  onerror="this.onerror=null; this.src='Logowhite.png';"
+                />
 
-                <p class="mt-3 text-[11px] tracking-[0.2em] uppercase text-goldBright font-bold">
-                  Step-by-Step Curriculum
+                <p class="mt-3 text-[11px] tracking-[0.2em] uppercase text-goldSoft font-bold">
+                  Ijazah-Certified Instruction
                 </p>
-                <p class="font-ml text-sm sm:text-base text-white/95 font-medium mt-1">
-                  മലയാളത്തിൽ ലളിതവും ക്രമബദ്ധവുമായ പഠനം
+                <p class="text-xs sm:text-sm text-white/95 font-medium mt-0.5">
+                  Madinah &amp; Masjid al-Haram Lineage
                 </p>
               </div>
 
-              <div class="mt-6 grid grid-cols-3 gap-2 text-center pt-5 border-t border-[#ECE8DF]">
+              <div class="mt-4 grid grid-cols-3 gap-2 text-center pt-4 border-t border-[#ECE7DC]">
                 <div class="px-1">
-                  <span class="block text-[11px] uppercase tracking-wider font-medium text-slateMuted">Curriculum</span>
-                  <span class="text-xs sm:text-sm font-bold text-charcoal mt-0.5 block">Modules &amp; Lessons</span>
+                  <span class="block text-[10px] uppercase tracking-wider font-medium text-slateMuted">Curriculum</span>
+                  <span class="text-xs font-bold text-charcoal mt-0.5 block">Modules</span>
                 </div>
-                <div class="border-x border-[#ECE8DF] px-1">
-                  <span class="block text-[11px] uppercase tracking-wider font-medium text-slateMuted">Instruction</span>
-                  <span class="text-xs sm:text-sm font-bold text-emeraldDeep mt-0.5 block">Malayalam</span>
+                <div class="border-x border-[#ECE7DC] px-1">
+                  <span class="block text-[10px] uppercase tracking-wider font-medium text-slateMuted">Faculties</span>
+                  <span class="text-xs font-bold text-navyDeep mt-0.5 block">Ijazah Holders</span>
                 </div>
                 <div class="px-1">
-                  <span class="block text-[11px] uppercase tracking-wider font-medium text-slateMuted">Resources</span>
-                  <span class="text-xs sm:text-sm font-bold text-charcoal mt-0.5 block">Video &amp; PDFs</span>
+                  <span class="block text-[10px] uppercase tracking-wider font-medium text-slateMuted">Resources</span>
+                  <span class="text-xs font-bold text-charcoal mt-0.5 block">Video &amp; PDFs</span>
                 </div>
               </div>
             </div>
@@ -311,107 +302,107 @@
     </section>
 
     <!-- TRUST & LEARNING BENEFITS ("Why Learn With Us?") -->
-    <section class="py-18 sm:py-24 bg-gradient-to-b from-ivoryWarm to-ivorySoft/60 border-b border-[#E5E1D8]">
+    <section class="py-14 sm:py-20 bg-gradient-to-b from-ivoryWarm to-ivorySoft/70 border-b border-[#E2DDD2]">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-2xl">
-          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-emeraldDeep">
-            <span class="w-6 h-0.5 bg-goldMuted"></span>
-            <span>Platform Design</span>
+        <div class="max-w-xl">
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-navyDeep">
+            <span class="w-5 h-0.5 bg-goldAccent"></span>
+            <span>Academic Excellence</span>
           </div>
-          <h2 class="mt-2.5 text-2xl sm:text-3xl lg:text-4xl font-extrabold text-charcoal tracking-tight">Why Learn With Us?</h2>
-          <p class="mt-3 text-base sm:text-lg text-slateMuted leading-relaxed">
-            Planned educational capabilities designed to support clear, organized, and accessible Islamic studies online.
+          <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold text-charcoal tracking-tight">Why Learn With Us?</h2>
+          <p class="mt-2 text-sm sm:text-base text-slateMuted leading-relaxed">
+            Guided by Ijazah-certified scholars and backed by generations of graduated learners.
           </p>
         </div>
 
-        <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
-          <article class="group bg-white rounded-2xl border border-[#E5E1D8] hover:border-emeraldDeep/30 p-7 shadow-soft hover:shadow-cardHover transition-all duration-300 flex flex-col">
-            <div class="flex items-center justify-between mb-5">
-              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emeraldDeep/15 to-emeraldDeep/5 text-emeraldDeep flex items-center justify-center group-hover:scale-105 transition-transform">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+        <div class="mt-8 sm:mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+          <article class="group bg-white rounded-2xl border border-[#E2DDD2] hover:border-navyDeep/30 p-6 shadow-soft hover:shadow-cardHover transition-all duration-300 flex flex-col">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-navyDeep/15 to-navyDeep/5 text-navyDeep flex items-center justify-center group-hover:scale-105 transition-transform">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
                 </svg>
               </div>
-              <span class="text-[11px] font-semibold px-3 py-1 rounded-full bg-ivoryWarm border border-[#E5E1D8] text-slateMuted">Planned Capability</span>
+              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-ivoryWarm border border-[#E2DDD2] text-navyDeep">Verified Lineage</span>
             </div>
-            <h3 class="text-lg font-bold text-charcoal group-hover:text-emeraldDeep transition-colors">Malayalam Lessons</h3>
-            <p class="mt-2.5 text-sm text-slateMuted leading-relaxed">
-              Educational lessons delivered primarily in Malayalam so learners can follow concepts clearly in their own language.
+            <h3 class="text-base sm:text-lg font-bold text-charcoal group-hover:text-navyDeep transition-colors">Ijazah-Certified Faculties</h3>
+            <p class="mt-2 text-sm text-slateMuted leading-relaxed">
+              Scholars holding Ijazah from Madinah and course Ijazah from Masjid al-Haram with authorization to teach.
             </p>
           </article>
 
-          <article class="group bg-white rounded-2xl border border-[#E5E1D8] hover:border-emeraldDeep/30 p-7 shadow-soft hover:shadow-cardHover transition-all duration-300 flex flex-col">
-            <div class="flex items-center justify-between mb-5">
-              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emeraldDeep/15 to-emeraldDeep/5 text-emeraldDeep flex items-center justify-center group-hover:scale-105 transition-transform">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <article class="group bg-white rounded-2xl border border-[#E2DDD2] hover:border-navyDeep/30 p-6 shadow-soft hover:shadow-cardHover transition-all duration-300 flex flex-col">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-navyDeep/15 to-navyDeep/5 text-navyDeep flex items-center justify-center group-hover:scale-105 transition-transform">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h10M4 18h10" />
                 </svg>
               </div>
-              <span class="text-[11px] font-semibold px-3 py-1 rounded-full bg-ivoryWarm border border-[#E5E1D8] text-slateMuted">Planned Capability</span>
+              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-ivoryWarm border border-[#E2DDD2] text-navyDeep">Curriculum</span>
             </div>
-            <h3 class="text-lg font-bold text-charcoal group-hover:text-emeraldDeep transition-colors">Structured Learning</h3>
-            <p class="mt-2.5 text-sm text-slateMuted leading-relaxed">
-              Courses are organized sequentially into clear modules and individual lessons rather than scattered videos.
+            <h3 class="text-base sm:text-lg font-bold text-charcoal group-hover:text-navyDeep transition-colors">Structured Learning</h3>
+            <p class="mt-2 text-sm text-slateMuted leading-relaxed">
+              Courses are organized sequentially into clear modules and lessons for steady progression.
             </p>
           </article>
 
-          <article class="group bg-white rounded-2xl border border-[#E5E1D8] hover:border-emeraldDeep/30 p-7 shadow-soft hover:shadow-cardHover transition-all duration-300 flex flex-col">
-            <div class="flex items-center justify-between mb-5">
-              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emeraldDeep/15 to-emeraldDeep/5 text-emeraldDeep flex items-center justify-center group-hover:scale-105 transition-transform">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <article class="group bg-white rounded-2xl border border-[#E2DDD2] hover:border-navyDeep/30 p-6 shadow-soft hover:shadow-cardHover transition-all duration-300 flex flex-col">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-navyDeep/15 to-navyDeep/5 text-navyDeep flex items-center justify-center group-hover:scale-105 transition-transform">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
               </div>
-              <span class="text-[11px] font-semibold px-3 py-1 rounded-full bg-ivoryWarm border border-[#E5E1D8] text-slateMuted">Planned Capability</span>
+              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-ivoryWarm border border-[#E2DDD2] text-navyDeep">Flexible</span>
             </div>
-            <h3 class="text-lg font-bold text-charcoal group-hover:text-emeraldDeep transition-colors">Learn at Your Own Pace</h3>
-            <p class="mt-2.5 text-sm text-slateMuted leading-relaxed">
-              Once enrolled, access your approved course materials on mobile, tablet, or desktop whenever your schedule permits.
+            <h3 class="text-base sm:text-lg font-bold text-charcoal group-hover:text-navyDeep transition-colors">Learn at Your Own Pace</h3>
+            <p class="mt-2 text-sm text-slateMuted leading-relaxed">
+              Access your approved course lessons anytime on mobile, tablet, or desktop.
             </p>
           </article>
 
-          <article class="group bg-white rounded-2xl border border-[#E5E1D8] hover:border-emeraldDeep/30 p-7 shadow-soft hover:shadow-cardHover transition-all duration-300 flex flex-col">
-            <div class="flex items-center justify-between mb-5">
-              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emeraldDeep/15 to-emeraldDeep/5 text-emeraldDeep flex items-center justify-center group-hover:scale-105 transition-transform">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <article class="group bg-white rounded-2xl border border-[#E2DDD2] hover:border-navyDeep/30 p-6 shadow-soft hover:shadow-cardHover transition-all duration-300 flex flex-col">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-navyDeep/15 to-navyDeep/5 text-navyDeep flex items-center justify-center group-hover:scale-105 transition-transform">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                 </svg>
               </div>
-              <span class="text-[11px] font-semibold px-3 py-1 rounded-full bg-ivoryWarm border border-[#E5E1D8] text-slateMuted">Planned Capability</span>
+              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-ivoryWarm border border-[#E2DDD2] text-navyDeep">Study Aids</span>
             </div>
-            <h3 class="text-lg font-bold text-charcoal group-hover:text-emeraldDeep transition-colors">Accessible Course Materials</h3>
-            <p class="mt-2.5 text-sm text-slateMuted leading-relaxed">
-              Lessons pair video instruction with accompanying study notes and PDF reference documents inside the student portal.
+            <h3 class="text-base sm:text-lg font-bold text-charcoal group-hover:text-navyDeep transition-colors">Course Materials</h3>
+            <p class="mt-2 text-sm text-slateMuted leading-relaxed">
+              Video lessons paired with structured study notes and downloadable PDF references.
             </p>
           </article>
 
-          <article class="group bg-white rounded-2xl border border-[#E5E1D8] hover:border-emeraldDeep/30 p-7 shadow-soft hover:shadow-cardHover transition-all duration-300 flex flex-col">
-            <div class="flex items-center justify-between mb-5">
-              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emeraldDeep/15 to-emeraldDeep/5 text-emeraldDeep flex items-center justify-center group-hover:scale-105 transition-transform">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <article class="group bg-white rounded-2xl border border-[#E2DDD2] hover:border-navyDeep/30 p-6 shadow-soft hover:shadow-cardHover transition-all duration-300 flex flex-col">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-navyDeep/15 to-navyDeep/5 text-navyDeep flex items-center justify-center group-hover:scale-105 transition-transform">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
                 </svg>
               </div>
-              <span class="text-[11px] font-semibold px-3 py-1 rounded-full bg-ivoryWarm border border-[#E5E1D8] text-slateMuted">Planned Capability</span>
+              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-ivoryWarm border border-[#E2DDD2] text-navyDeep">Milestones</span>
             </div>
-            <h3 class="text-lg font-bold text-charcoal group-hover:text-emeraldDeep transition-colors">Learning Progress Tracking</h3>
-            <p class="mt-2.5 text-sm text-slateMuted leading-relaxed">
-              Keep track of completed lessons and resume where you left off across modules in your personal dashboard.
+            <h3 class="text-base sm:text-lg font-bold text-charcoal group-hover:text-navyDeep transition-colors">Progress Tracking</h3>
+            <p class="mt-2 text-sm text-slateMuted leading-relaxed">
+              Track completed lessons and resume seamlessly from your student dashboard.
             </p>
           </article>
 
-          <article class="group bg-white rounded-2xl border border-[#E5E1D8] hover:border-emeraldDeep/30 p-7 shadow-soft hover:shadow-cardHover transition-all duration-300 flex flex-col">
-            <div class="flex items-center justify-between mb-5">
-              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emeraldDeep/15 to-emeraldDeep/5 text-emeraldDeep flex items-center justify-center group-hover:scale-105 transition-transform">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z" />
+          <article class="group bg-white rounded-2xl border border-[#E2DDD2] hover:border-navyDeep/30 p-6 shadow-soft hover:shadow-cardHover transition-all duration-300 flex flex-col">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-navyDeep/15 to-navyDeep/5 text-navyDeep flex items-center justify-center group-hover:scale-105 transition-transform">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
                 </svg>
               </div>
-              <span class="text-[11px] font-semibold px-3 py-1 rounded-full bg-ivoryWarm border border-[#E5E1D8] text-slateMuted">Planned Capability</span>
+              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-ivoryWarm border border-[#E2DDD2] text-navyDeep">Community</span>
             </div>
-            <h3 class="text-lg font-bold text-charcoal group-hover:text-emeraldDeep transition-colors">Student Support</h3>
-            <p class="mt-2.5 text-sm text-slateMuted leading-relaxed">
-              Transparent application tracking for enrollment, payment verification, and scholarship review requests.
+            <h3 class="text-base sm:text-lg font-bold text-charcoal group-hover:text-navyDeep transition-colors">Graduated Learners</h3>
+            <p class="mt-2 text-sm text-slateMuted leading-relaxed">
+              Supported by a strong network of alumni who have studied and graduated through this path.
             </p>
           </article>
         </div>
@@ -419,78 +410,49 @@
     </section>
 
     <!-- FEATURED COURSES ("Explore Our Courses" — Live Cloud Firestore Query with Course Preview Thumbnails) -->
-    <section id="courses" class="py-18 sm:py-24 bg-white border-b border-[#E5E1D8]">
+    <section id="courses" class="py-14 sm:py-20 bg-white border-b border-[#E2DDD2]">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-emeraldDeep">
-              <span class="w-6 h-0.5 bg-goldMuted"></span>
+            <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-navyDeep">
+              <span class="w-5 h-0.5 bg-goldAccent"></span>
               <span>Course Catalogue</span>
             </div>
-            <h2 class="mt-2.5 text-2xl sm:text-3xl lg:text-4xl font-extrabold text-charcoal tracking-tight">Explore Our Courses</h2>
-            <p class="mt-2.5 text-base text-slateMuted">
-              Published courses loaded from Cloud Firestore (<code class="text-xs font-mono bg-ivoryWarm px-2 py-0.5 rounded-md border border-[#E5E1D8] text-emeraldDeep">course-958a1</code>).
+            <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold text-charcoal tracking-tight">Explore Our Courses</h2>
+            <p class="mt-1.5 text-sm sm:text-base text-slateMuted">
+              Published courses from Nuriqra Academy's catalog.
             </p>
           </div>
 
-          <div class="flex flex-wrap items-center gap-3">
-            <button
-              id="toggle-demo-courses-btn"
-              type="button"
-              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold border border-[#D8D3C8] bg-ivoryWarm hover:bg-ivorySoft text-charcoal transition-all shadow-xs"
-              aria-pressed="false"
-            >
-              <span class="w-2 h-2 rounded-full bg-goldMuted"></span>
-              <span id="demo-toggle-label">Preview Sample Course Layout (Demo)</span>
-            </button>
-
-            <a href="./courses/index.html" class="inline-flex items-center gap-1.5 text-sm font-semibold text-emeraldDeep hover:text-emeraldRich px-4 py-2.5 rounded-xl bg-emeraldDeep/5 hover:bg-emeraldDeep/10 transition-colors">
-              <span>View All Courses</span>
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-              </svg>
-            </a>
-          </div>
-        </div>
-
-        <!-- Explicit Demo Mode Warning Banner -->
-        <div id="demo-mode-banner" class="hidden mt-7 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-[#FFF9EB] to-[#FFF4D6] border border-goldMuted/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-soft">
-          <div class="flex items-start gap-3.5">
-            <div class="w-8 h-8 rounded-lg bg-goldMuted/20 text-[#8A6314] flex items-center justify-center shrink-0 mt-0.5">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-            </div>
-            <div class="text-xs sm:text-sm text-[#5C410C] leading-relaxed">
-              <strong>Development Demo Mode Active:</strong> The cards below are placeholder templates to preview layout responsiveness. Live published documents in your Firestore <code class="font-mono bg-white/70 px-1.5 py-0.5 rounded">courses</code> collection will appear automatically once added.
-            </div>
-          </div>
-          <button id="exit-demo-btn" type="button" class="text-xs font-bold text-[#5C410C] bg-white/80 hover:bg-white px-3.5 py-2 rounded-lg border border-goldMuted/40 transition-colors shrink-0 self-end sm:self-center">
-            Exit Demo Preview
-          </button>
+          <a href="./courses/index.html" class="inline-flex items-center justify-center gap-1.5 h-10 px-4 text-sm font-semibold text-navyDeep hover:text-navyRich rounded-xl bg-navyDeep/5 hover:bg-navyDeep/10 transition-colors self-start sm:self-auto shrink-0">
+            <span>View All Courses</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </a>
         </div>
 
         <!-- Dynamic Firestore Course Container -->
-        <div id="courses-container" class="mt-10" aria-live="polite">
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7" aria-label="Loading courses from Firestore">
-            <div class="rounded-2xl border border-[#E5E1D8] bg-ivoryWarm p-6 animate-pulse space-y-4">
-              <div class="h-40 rounded-xl bg-[#E5E1D8]/70"></div>
-              <div class="h-4 w-24 rounded bg-[#E5E1D8]"></div>
-              <div class="h-6 w-3/4 rounded bg-[#E5E1D8]"></div>
-              <div class="h-14 w-full rounded bg-[#E5E1D8]/70"></div>
+        <div id="courses-container" class="mt-8 sm:mt-10" aria-live="polite">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" aria-label="Loading courses">
+            <div class="rounded-2xl border border-[#E2DDD2] bg-ivoryWarm p-5 animate-pulse space-y-3.5">
+              <div class="h-36 rounded-xl bg-[#E2DDD2]/70"></div>
+              <div class="h-4 w-24 rounded bg-[#E2DDD2]"></div>
+              <div class="h-5 w-3/4 rounded bg-[#E2DDD2]"></div>
+              <div class="h-12 w-full rounded bg-[#E2DDD2]/70"></div>
             </div>
-            <div class="rounded-2xl border border-[#E5E1D8] bg-ivoryWarm p-6 animate-pulse space-y-4 hidden md:block">
-              <div class="h-40 rounded-xl bg-[#E5E1D8]/70"></div>
-              <div class="h-4 w-24 rounded bg-[#E5E1D8]"></div>
-              <div class="h-6 w-3/4 rounded bg-[#E5E1D8]"></div>
-              <div class="h-14 w-full rounded bg-[#E5E1D8]/70"></div>
+            <div class="rounded-2xl border border-[#E2DDD2] bg-ivoryWarm p-5 animate-pulse space-y-3.5 hidden md:block">
+              <div class="h-36 rounded-xl bg-[#E2DDD2]/70"></div>
+              <div class="h-4 w-24 rounded bg-[#E2DDD2]"></div>
+              <div class="h-5 w-3/4 rounded bg-[#E2DDD2]"></div>
+              <div class="h-12 w-full rounded bg-[#E2DDD2]/70"></div>
             </div>
-            <div class="rounded-2xl border border-[#E5E1D8] bg-ivoryWarm p-6 animate-pulse space-y-4 hidden lg:block">
-              <div class="h-40 rounded-xl bg-[#E5E1D8]/70"></div>
-              <div class="h-4 w-24 rounded bg-[#E5E1D8]"></div>
-              <div class="h-6 w-3/4 rounded bg-[#E5E1D8]"></div>
-              <div class="h-14 w-full rounded bg-[#E5E1D8]/70"></div>
+            <div class="rounded-2xl border border-[#E2DDD2] bg-ivoryWarm p-5 animate-pulse space-y-3.5 hidden lg:block">
+              <div class="h-36 rounded-xl bg-[#E2DDD2]/70"></div>
+              <div class="h-4 w-24 rounded bg-[#E2DDD2]"></div>
+              <div class="h-5 w-3/4 rounded bg-[#E2DDD2]"></div>
+              <div class="h-12 w-full rounded bg-[#E2DDD2]/70"></div>
             </div>
           </div>
         </div>
@@ -499,61 +461,61 @@
     </section>
 
     <!-- HOW IT WORKS -->
-    <section id="how-it-works" class="py-18 sm:py-24 bg-gradient-to-b from-ivoryWarm to-ivorySoft/50 border-b border-[#E5E1D8]">
+    <section id="how-it-works" class="py-14 sm:py-20 bg-gradient-to-b from-ivoryWarm to-ivorySoft/60 border-b border-[#E2DDD2]">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-2xl">
-          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-emeraldDeep">
-            <span class="w-6 h-0.5 bg-goldMuted"></span>
+        <div class="max-w-xl">
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-navyDeep">
+            <span class="w-5 h-0.5 bg-goldAccent"></span>
             <span>Enrollment Process</span>
           </div>
-          <h2 class="mt-2.5 text-2xl sm:text-3xl lg:text-4xl font-extrabold text-charcoal tracking-tight">How It Works</h2>
-          <p class="mt-3 text-base sm:text-lg text-slateMuted leading-relaxed">
-            Every enrollment follows a verified four-step process to ensure accurate record keeping and fair scholarship review.
+          <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold text-charcoal tracking-tight">How It Works</h2>
+          <p class="mt-2 text-sm sm:text-base text-slateMuted leading-relaxed">
+            A streamlined four-step enrollment and verification process.
           </p>
         </div>
 
-        <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
-          <div class="relative bg-white rounded-2xl border border-[#E5E1D8] p-7 shadow-soft hover:shadow-card transition-all duration-300 flex flex-col">
-            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emeraldRich to-emeraldDeep text-white font-display font-bold text-base flex items-center justify-center mb-5 shadow-sm">1</div>
-            <h3 class="text-lg font-bold text-charcoal">Create Your Account</h3>
-            <p class="mt-2.5 text-sm text-slateMuted leading-relaxed">
-              Register with your name and email address and complete email verification to activate your student profile.
+        <div class="mt-8 sm:mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+          <div class="relative bg-white rounded-2xl border border-[#E2DDD2] p-6 shadow-soft hover:shadow-card transition-all duration-300 flex flex-col">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-navyRich to-navyDeep text-white font-display font-bold text-sm flex items-center justify-center mb-4 shadow-sm">1</div>
+            <h3 class="text-base sm:text-lg font-bold text-charcoal">Create Account</h3>
+            <p class="mt-2 text-sm text-slateMuted leading-relaxed">
+              Register with your name and email and verify your address to activate your profile.
             </p>
           </div>
 
-          <div class="relative bg-white rounded-2xl border border-[#E5E1D8] p-7 shadow-soft hover:shadow-card transition-all duration-300 flex flex-col">
-            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emeraldRich to-emeraldDeep text-white font-display font-bold text-base flex items-center justify-center mb-5 shadow-sm">2</div>
-            <h3 class="text-lg font-bold text-charcoal">Choose a Course</h3>
-            <p class="mt-2.5 text-sm text-slateMuted leading-relaxed">
-              Browse published courses, review module outlines and lesson languages, and submit an enrollment application.
+          <div class="relative bg-white rounded-2xl border border-[#E2DDD2] p-6 shadow-soft hover:shadow-card transition-all duration-300 flex flex-col">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-navyRich to-navyDeep text-white font-display font-bold text-sm flex items-center justify-center mb-4 shadow-sm">2</div>
+            <h3 class="text-base sm:text-lg font-bold text-charcoal">Choose a Course</h3>
+            <p class="mt-2 text-sm text-slateMuted leading-relaxed">
+              Browse published courses, review module outlines, and submit your application.
             </p>
           </div>
 
-          <div class="relative bg-white rounded-2xl border border-[#E5E1D8] p-7 shadow-soft hover:shadow-card transition-all duration-300 flex flex-col">
-            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emeraldRich to-emeraldDeep text-white font-display font-bold text-base flex items-center justify-center mb-5 shadow-sm">3</div>
-            <h3 class="text-lg font-bold text-charcoal">Complete Payment or Apply for a Scholarship</h3>
-            <p class="mt-2.5 text-sm text-slateMuted leading-relaxed">
-              Submit your UPI payment reference details or apply for a scholarship where available. Submitting a payment reference does not itself confirm payment, and scholarship applications require administrative review.
+          <div class="relative bg-white rounded-2xl border border-[#E2DDD2] p-6 shadow-soft hover:shadow-card transition-all duration-300 flex flex-col">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-navyRich to-navyDeep text-white font-display font-bold text-sm flex items-center justify-center mb-4 shadow-sm">3</div>
+            <h3 class="text-base sm:text-lg font-bold text-charcoal">Payment or Scholarship</h3>
+            <p class="mt-2 text-sm text-slateMuted leading-relaxed">
+              Submit your UPI reference or apply for a scholarship by uploading an income certificate image.
             </p>
           </div>
 
-          <div class="relative bg-white rounded-2xl border border-[#E5E1D8] p-7 shadow-soft hover:shadow-card transition-all duration-300 flex flex-col">
-            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-goldBright to-goldMuted text-charcoal font-display font-bold text-base flex items-center justify-center mb-5 shadow-sm">4</div>
-            <h3 class="text-lg font-bold text-charcoal">Start Learning After Approval</h3>
-            <p class="mt-2.5 text-sm text-slateMuted leading-relaxed">
-              Course access is granted only after your payment is verified or your scholarship application is officially approved.
+          <div class="relative bg-white rounded-2xl border border-[#E2DDD2] p-6 shadow-soft hover:shadow-card transition-all duration-300 flex flex-col">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-goldSoft to-goldAccent text-charcoal font-display font-bold text-sm flex items-center justify-center mb-4 shadow-sm">4</div>
+            <h3 class="text-base sm:text-lg font-bold text-charcoal">Start Learning</h3>
+            <p class="mt-2 text-sm text-slateMuted leading-relaxed">
+              Course access unlocks automatically once your payment or scholarship is approved.
             </p>
           </div>
         </div>
 
-        <div class="mt-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 p-6 sm:p-8 rounded-2xl bg-white border border-[#E5E1D8] shadow-soft">
-          <div class="flex items-center gap-3.5">
-            <span class="w-3 h-3 rounded-full bg-emeraldDeep shrink-0 hidden sm:block"></span>
-            <p class="text-sm sm:text-base font-medium text-charcoal">
-              Ready to register your student profile and explore available enrollment paths?
+        <div class="mt-8 sm:mt-10 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 p-5 sm:p-6 rounded-2xl bg-white border border-[#E2DDD2] shadow-soft">
+          <div class="flex items-center gap-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-navyDeep shrink-0 hidden sm:block"></span>
+            <p class="text-sm font-medium text-charcoal">
+              Ready to create your student profile and explore courses?
             </p>
           </div>
-          <a href="./auth/register.html" class="btn-emerald-gradient inline-flex items-center justify-center px-7 py-3.5 rounded-xl text-white font-semibold text-sm shadow-sm shrink-0 w-full sm:w-auto">
+          <a href="./auth/register.html" class="btn-navy-gradient inline-flex items-center justify-center h-11 px-6 rounded-xl text-white font-semibold text-sm shadow-sm shrink-0">
             Get Started
           </a>
         </div>
@@ -561,41 +523,39 @@
     </section>
 
     <!-- SCHOLARSHIP INFORMATION SECTION -->
-    <section id="scholarships" class="py-18 sm:py-24 bg-white border-b border-[#E5E1D8]">
+    <section id="scholarships" class="py-14 sm:py-20 bg-white border-b border-[#E2DDD2]">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="rounded-3xl bg-gradient-to-br from-emeraldRich via-emeraldDeep to-emeraldDark islamic-geo-dark text-white p-8 sm:p-12 lg:p-14 relative overflow-hidden shadow-card ring-1 ring-goldMuted/25">
-          <svg class="hidden md:block absolute -right-12 -bottom-12 w-80 h-80 text-goldBright/15 pointer-events-none" viewBox="0 0 200 200" fill="none" aria-hidden="true">
-            <rect x="35" y="35" width="130" height="130" stroke="currentColor" stroke-width="2" />
-            <rect x="35" y="35" width="130" height="130" transform="rotate(45 100 100)" stroke="currentColor" stroke-width="2" />
-            <circle cx="100" cy="100" r="45" stroke="currentColor" stroke-width="1.5" />
-          </svg>
+        <div class="rounded-3xl bg-gradient-to-br from-navyRich via-navyDeep to-navyDark islamic-geo-dark text-white p-6 sm:p-10 lg:p-12 relative overflow-hidden shadow-card ring-1 ring-goldSoft/25">
+          <img
+            src="Logowhite.png"
+            alt=""
+            aria-hidden="true"
+            class="hidden md:block absolute -right-10 -bottom-10 w-72 h-72 object-contain opacity-10 pointer-events-none select-none"
+            onerror="this.style.display='none';"
+          />
 
-          <div class="relative z-10 max-w-3xl space-y-6">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-xs border border-white/15 text-goldBright text-xs font-bold tracking-wider uppercase">
-              <span class="w-1.5 h-1.5 rounded-full bg-goldBright"></span>
-              <span>Student Support</span>
+          <div class="relative z-10 max-w-2xl space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-xs border border-goldSoft/25 text-goldSoft text-xs font-bold tracking-wider uppercase">
+              <span class="w-1.5 h-1.5 rounded-full bg-goldSoft"></span>
+              <span>Open Scholarship Support</span>
             </div>
 
-            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight">
-              Scholarship Opportunities
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              Scholarships Open to Anyone
             </h2>
 
-            <p class="text-base sm:text-lg text-white/90 leading-relaxed">
-              Eligible students may apply for scholarship support, subject to the academy's eligibility criteria and application review.
+            <p class="text-sm sm:text-base text-white/90 leading-relaxed">
+              Anyone can apply for scholarship support at Nuriqra Academy—simply upload a clear image of your income certificate during enrollment.
             </p>
-
-            <div class="p-4 sm:p-5 rounded-2xl bg-black/25 backdrop-blur-xs border border-white/15 text-sm text-white/90 leading-relaxed">
-              <strong class="text-goldBright">Notice:</strong> Detailed scholarship information and eligibility criteria will be announced soon. All scholarship requests are subject to document review and approval.
-            </div>
 
             <div class="pt-2">
               <button
                 id="scholarship-info-btn"
                 type="button"
-                class="btn-gold-gradient inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl text-charcoal font-bold text-sm shadow-goldGlow"
+                class="btn-gold-gradient inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl text-charcoal font-bold text-sm shadow-goldGlow w-full sm:w-auto"
               >
-                <span>Learn About Scholarships</span>
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <span>How to Apply</span>
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
                 </svg>
               </button>
@@ -606,32 +566,32 @@
     </section>
 
     <!-- ABOUT SECTION -->
-    <section id="about" class="py-18 sm:py-24 bg-ivoryWarm border-b border-[#E5E1D8]">
+    <section id="about" class="py-14 sm:py-20 bg-ivoryWarm border-b border-[#E2DDD2]">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           <div class="lg:col-span-5">
-            <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-emeraldDeep">
-              <span class="w-6 h-0.5 bg-goldMuted"></span>
-              <span>About the Platform</span>
+            <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-navyDeep">
+              <span class="w-5 h-0.5 bg-goldAccent"></span>
+              <span>About Us</span>
             </div>
-            <h2 class="mt-2.5 text-2xl sm:text-3xl lg:text-4xl font-extrabold text-charcoal tracking-tight leading-tight">
-              Accessible Islamic Learning in Malayalam
+            <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold text-charcoal tracking-tight leading-tight">
+              Authentic Scholarship &amp; Graduated Learners
             </h2>
-            <div class="w-16 h-1.5 bg-gradient-to-r from-goldMuted to-goldBright rounded-full mt-5"></div>
+            <div class="w-14 h-1 bg-gradient-to-r from-goldAccent to-goldSoft rounded-full mt-4"></div>
           </div>
 
-          <div class="lg:col-span-7 space-y-5 text-base sm:text-lg text-slateMuted leading-relaxed bg-white p-7 sm:p-10 rounded-3xl border border-[#E5E1D8] shadow-card">
+          <div class="lg:col-span-7 space-y-4 text-sm sm:text-base text-slateMuted leading-relaxed bg-white p-6 sm:p-8 rounded-3xl border border-[#E2DDD2] shadow-card">
             <p>
-              <strong class="text-charcoal font-bold" data-brand-name>Islamic Learning Academy</strong> is an online educational initiative dedicated to making structured Islamic Studies accessible to Malayalam-speaking learners.
+              <strong class="text-charcoal font-bold" data-brand-name>Nuriqra Academy</strong> delivers structured Islamic Studies led by qualified scholars holding Ijazah from Madinah and course Ijazah from Masjid al-Haram.
             </p>
             <p>
-              Our curriculum approach focuses on clear, module-by-module instruction paired with organized study materials so learners can build foundational understanding systematically from anywhere.
+              Our academy stands on the legacy of numerous graduated students who have completed their studies along this path, supported by accessible online modules and open scholarships.
             </p>
-            <div class="pt-4 border-t border-[#ECE8DF] flex items-start gap-3 text-sm text-slateMuted">
-              <svg class="w-5 h-5 text-emeraldDeep shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            <div class="pt-3 border-t border-[#ECE7DC] flex items-center gap-2.5 text-xs sm:text-sm text-slateMuted">
+              <svg class="w-4 h-4 text-navyDeep shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
-              <span>Official institutional details, faculty profiles, and syllabus specifics will be published here once finalized by the academy administration.</span>
+              <span>Portal: <strong class="text-charcoal">education.cltnorth.in</strong></span>
             </div>
           </div>
         </div>
@@ -639,131 +599,128 @@
     </section>
 
     <!-- FAQ SECTION -->
-    <section id="faq" class="py-18 sm:py-24 bg-white border-b border-[#E5E1D8]">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto">
-          <div class="inline-flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-widest text-emeraldDeep">
-            <span class="w-5 h-0.5 bg-goldMuted"></span>
-            <span>Common Questions</span>
-            <span class="w-5 h-0.5 bg-goldMuted"></span>
+    <section id="faq" class="py-14 sm:py-20 bg-white border-b border-[#E2DDD2]">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-xl mx-auto">
+          <div class="inline-flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-widest text-navyDeep">
+            <span class="w-4 h-0.5 bg-goldAccent"></span>
+            <span>FAQ</span>
+            <span class="w-4 h-0.5 bg-goldAccent"></span>
           </div>
-          <h2 class="mt-2.5 text-2xl sm:text-3xl lg:text-4xl font-extrabold text-charcoal tracking-tight">Frequently Asked Questions</h2>
-          <p class="mt-3 text-base sm:text-lg text-slateMuted">
-            Clear answers regarding course delivery, registration, payment verification, and scholarships.
-          </p>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold text-charcoal tracking-tight">Frequently Asked Questions</h2>
         </div>
 
-        <div class="mt-12 space-y-3.5" id="faq-accordion">
+        <div class="mt-8 sm:mt-10 space-y-3" id="faq-accordion">
 
-          <div class="rounded-2xl border border-[#E5E1D8] bg-ivoryWarm/80 hover:bg-ivoryWarm transition-colors overflow-hidden">
+          <div class="rounded-2xl border border-[#E2DDD2] bg-ivoryWarm/80 hover:bg-ivoryWarm transition-colors overflow-hidden">
             <h3>
-              <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left font-bold text-charcoal text-base transition-colors" aria-expanded="false">
-                <span>1. What language are the lessons taught in?</span>
-                <span class="w-8 h-8 rounded-full bg-white border border-[#E5E1D8] flex items-center justify-center shrink-0">
-                  <svg class="faq-icon w-4 h-4 text-emeraldDeep transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <button type="button" class="faq-trigger w-full flex items-center justify-between gap-3 p-4 sm:p-5 text-left font-bold text-charcoal text-sm sm:text-base transition-colors" aria-expanded="false">
+                <span>1. Who are the faculties at Nuriqra Academy?</span>
+                <span class="w-7 h-7 rounded-full bg-white border border-[#E2DDD2] flex items-center justify-center shrink-0">
+                  <svg class="faq-icon w-3.5 h-3.5 text-navyDeep transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                   </svg>
                 </span>
               </button>
             </h3>
-            <div class="faq-panel hidden px-5 sm:px-6 pb-6 text-sm sm:text-base text-slateMuted leading-relaxed border-t border-[#E5E1D8]/70 pt-4 bg-white/60">
-              The educational lessons and study explanations are delivered primarily in Malayalam, while the website navigation and student portal interface are provided in English.
+            <div class="faq-panel hidden px-4 sm:px-5 pb-4 text-sm text-slateMuted leading-relaxed border-t border-[#E2DDD2]/70 pt-3 bg-white/60">
+              Our faculties are scholars holding Ijazah from Madinah and course Ijazah from Masjid al-Haram, with formal authorization to teach.
             </div>
           </div>
 
-          <div class="rounded-2xl border border-[#E5E1D8] bg-ivoryWarm/80 hover:bg-ivoryWarm transition-colors overflow-hidden">
+          <div class="rounded-2xl border border-[#E2DDD2] bg-ivoryWarm/80 hover:bg-ivoryWarm transition-colors overflow-hidden">
             <h3>
-              <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left font-bold text-charcoal text-base transition-colors" aria-expanded="false">
+              <button type="button" class="faq-trigger w-full flex items-center justify-between gap-3 p-4 sm:p-5 text-left font-bold text-charcoal text-sm sm:text-base transition-colors" aria-expanded="false">
                 <span>2. How do I create a student account?</span>
-                <span class="w-8 h-8 rounded-full bg-white border border-[#E5E1D8] flex items-center justify-center shrink-0">
-                  <svg class="faq-icon w-4 h-4 text-emeraldDeep transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <span class="w-7 h-7 rounded-full bg-white border border-[#E2DDD2] flex items-center justify-center shrink-0">
+                  <svg class="faq-icon w-3.5 h-3.5 text-navyDeep transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                   </svg>
                 </span>
               </button>
             </h3>
-            <div class="faq-panel hidden px-5 sm:px-6 pb-6 text-sm sm:text-base text-slateMuted leading-relaxed border-t border-[#E5E1D8]/70 pt-4 bg-white/60">
-              Select "Get Started" or "Create Your Account" to open the student registration form. After submitting your details, you will verify your email address to activate your account.
+            <div class="faq-panel hidden px-4 sm:px-5 pb-4 text-sm text-slateMuted leading-relaxed border-t border-[#E2DDD2]/70 pt-3 bg-white/60">
+              Click "Get Started" or "Create Account", submit your details, and verify your email address to activate your profile.
             </div>
           </div>
 
-          <div class="rounded-2xl border border-[#E5E1D8] bg-ivoryWarm/80 hover:bg-ivoryWarm transition-colors overflow-hidden">
+          <div class="rounded-2xl border border-[#E2DDD2] bg-ivoryWarm/80 hover:bg-ivoryWarm transition-colors overflow-hidden">
             <h3>
-              <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left font-bold text-charcoal text-base transition-colors" aria-expanded="false">
+              <button type="button" class="faq-trigger w-full flex items-center justify-between gap-3 p-4 sm:p-5 text-left font-bold text-charcoal text-sm sm:text-base transition-colors" aria-expanded="false">
                 <span>3. How do I enroll in a course?</span>
-                <span class="w-8 h-8 rounded-full bg-white border border-[#E5E1D8] flex items-center justify-center shrink-0">
-                  <svg class="faq-icon w-4 h-4 text-emeraldDeep transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <span class="w-7 h-7 rounded-full bg-white border border-[#E2DDD2] flex items-center justify-center shrink-0">
+                  <svg class="faq-icon w-3.5 h-3.5 text-navyDeep transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                   </svg>
                 </span>
               </button>
             </h3>
-            <div class="faq-panel hidden px-5 sm:px-6 pb-6 text-sm sm:text-base text-slateMuted leading-relaxed border-t border-[#E5E1D8]/70 pt-4 bg-white/60">
-              Once logged in to your active student account, choose a published course and submit an enrollment application through either the standard payment path or, if eligible and available for that course, the scholarship application path.
+            <div class="faq-panel hidden px-4 sm:px-5 pb-4 text-sm text-slateMuted leading-relaxed border-t border-[#E2DDD2]/70 pt-3 bg-white/60">
+              Sign in to your account, choose a published course, and apply either through standard payment or scholarship submission.
             </div>
           </div>
 
-          <div class="rounded-2xl border border-[#E5E1D8] bg-ivoryWarm/80 hover:bg-ivoryWarm transition-colors overflow-hidden">
+          <div class="rounded-2xl border border-[#E2DDD2] bg-ivoryWarm/80 hover:bg-ivoryWarm transition-colors overflow-hidden">
             <h3>
-              <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left font-bold text-charcoal text-base transition-colors" aria-expanded="false">
+              <button type="button" class="faq-trigger w-full flex items-center justify-between gap-3 p-4 sm:p-5 text-left font-bold text-charcoal text-sm sm:text-base transition-colors" aria-expanded="false">
                 <span>4. How does payment verification work?</span>
-                <span class="w-8 h-8 rounded-full bg-white border border-[#E5E1D8] flex items-center justify-center shrink-0">
-                  <svg class="faq-icon w-4 h-4 text-emeraldDeep transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <span class="w-7 h-7 rounded-full bg-white border border-[#E2DDD2] flex items-center justify-center shrink-0">
+                  <svg class="faq-icon w-3.5 h-3.5 text-navyDeep transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                   </svg>
                 </span>
               </button>
             </h3>
-            <div class="faq-panel hidden px-5 sm:px-6 pb-6 text-sm sm:text-base text-slateMuted leading-relaxed border-t border-[#E5E1D8]/70 pt-4 bg-white/60">
-              After completing the payment using the official instructions provided for your selected course, you submit your UPI transaction reference number, amount, and transaction date in the portal. Your application remains in "Pending verification" until an authorized administrator verifies the transaction.
+            <div class="faq-panel hidden px-4 sm:px-5 pb-4 text-sm text-slateMuted leading-relaxed border-t border-[#E2DDD2]/70 pt-3 bg-white/60">
+              Complete the payment per the course instructions and enter your UPI reference number, amount, and date in the portal for verification.
             </div>
           </div>
 
-          <div class="rounded-2xl border border-[#E5E1D8] bg-ivoryWarm/80 hover:bg-ivoryWarm transition-colors overflow-hidden">
+          <div class="rounded-2xl border border-[#E2DDD2] bg-ivoryWarm/80 hover:bg-ivoryWarm transition-colors overflow-hidden">
             <h3>
-              <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left font-bold text-charcoal text-base transition-colors" aria-expanded="false">
-                <span>5. How can I apply for a scholarship?</span>
-                <span class="w-8 h-8 rounded-full bg-white border border-[#E5E1D8] flex items-center justify-center shrink-0">
-                  <svg class="faq-icon w-4 h-4 text-emeraldDeep transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <button type="button" class="faq-trigger w-full flex items-center justify-between gap-3 p-4 sm:p-5 text-left font-bold text-charcoal text-sm sm:text-base transition-colors" aria-expanded="false">
+                <span>5. Who can apply for a scholarship?</span>
+                <span class="w-7 h-7 rounded-full bg-white border border-[#E2DDD2] flex items-center justify-center shrink-0">
+                  <svg class="faq-icon w-3.5 h-3.5 text-navyDeep transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                   </svg>
                 </span>
               </button>
             </h3>
-            <div class="faq-panel hidden px-5 sm:px-6 pb-6 text-sm sm:text-base text-slateMuted leading-relaxed border-t border-[#E5E1D8]/70 pt-4 bg-white/60">
-              For courses where scholarship applications are enabled, you can select the scholarship option during application and upload the requested supporting documents through our private document upload workflow. Applications are reviewed individually by the administration.
+            <div class="faq-panel hidden px-4 sm:px-5 pb-4 text-sm text-slateMuted leading-relaxed border-t border-[#E2DDD2]/70 pt-3 bg-white/60">
+              Anyone can apply—just select the scholarship option during enrollment and upload a clear image of your income certificate.
             </div>
           </div>
 
-          <div class="rounded-2xl border border-[#E5E1D8] bg-ivoryWarm/80 hover:bg-ivoryWarm transition-colors overflow-hidden">
+          <div class="rounded-2xl border border-[#E2DDD2] bg-ivoryWarm/80 hover:bg-ivoryWarm transition-colors overflow-hidden">
             <h3>
-              <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left font-bold text-charcoal text-base transition-colors" aria-expanded="false">
-                <span>6. When will I receive course access?</span>
-                <span class="w-8 h-8 rounded-full bg-white border border-[#E5E1D8] flex items-center justify-center shrink-0">
-                  <svg class="faq-icon w-4 h-4 text-emeraldDeep transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <button type="button" class="faq-trigger w-full flex items-center justify-between gap-3 p-4 sm:p-5 text-left font-bold text-charcoal text-sm sm:text-base transition-colors" aria-expanded="false">
+                <span>6. When will I get course access?</span>
+                <span class="w-7 h-7 rounded-full bg-white border border-[#E2DDD2] flex items-center justify-center shrink-0">
+                  <svg class="faq-icon w-3.5 h-3.5 text-navyDeep transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                   </svg>
                 </span>
               </button>
             </h3>
-            <div class="faq-panel hidden px-5 sm:px-6 pb-6 text-sm sm:text-base text-slateMuted leading-relaxed border-t border-[#E5E1D8]/70 pt-4 bg-white/60">
-              Course lessons and downloadable study PDFs become accessible in your Student Portal only after an administrator verifies your payment or approves your scholarship application and activates your enrollment.
+            <div class="faq-panel hidden px-4 sm:px-5 pb-4 text-sm text-slateMuted leading-relaxed border-t border-[#E2DDD2]/70 pt-3 bg-white/60">
+              Lessons and study PDFs open in your Student Portal as soon as your payment is verified or your scholarship is approved.
             </div>
           </div>
 
-          <div class="rounded-2xl border border-[#E5E1D8] bg-ivoryWarm/80 hover:bg-ivoryWarm transition-colors overflow-hidden">
+          <div class="rounded-2xl border border-[#E2DDD2] bg-ivoryWarm/80 hover:bg-ivoryWarm transition-colors overflow-hidden">
             <h3>
-              <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left font-bold text-charcoal text-base transition-colors" aria-expanded="false">
+              <button type="button" class="faq-trigger w-full flex items-center justify-between gap-3 p-4 sm:p-5 text-left font-bold text-charcoal text-sm sm:text-base transition-colors" aria-expanded="false">
                 <span>7. How can I contact support?</span>
-                <span class="w-8 h-8 rounded-full bg-white border border-[#E5E1D8] flex items-center justify-center shrink-0">
-                  <svg class="faq-icon w-4 h-4 text-emeraldDeep transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <span class="w-7 h-7 rounded-full bg-white border border-[#E2DDD2] flex items-center justify-center shrink-0">
+                  <svg class="faq-icon w-3.5 h-3.5 text-navyDeep transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                   </svg>
                 </span>
               </button>
             </h3>
-            <div class="faq-panel hidden px-5 sm:px-6 pb-6 text-sm sm:text-base text-slateMuted leading-relaxed border-t border-[#E5E1D8]/70 pt-4 bg-white/60">
-              You can reach our administrative support team using the official contact channels listed in the Contact section below, or through the support section inside the Student Portal once registered.
+            <div class="faq-panel hidden px-4 sm:px-5 pb-4 text-sm text-slateMuted leading-relaxed border-t border-[#E2DDD2]/70 pt-3 bg-white/60">
+              Email <a href="mailto:Support@education.cltnorth.in" class="text-navyDeep underline">Support@education.cltnorth.in</a> or call/WhatsApp <a href="tel:+919446220670" class="text-navyDeep underline">+91 9446220670</a>.
             </div>
           </div>
 
@@ -772,45 +729,45 @@
     </section>
 
     <!-- CONTACT SECTION -->
-    <section id="contact" class="py-18 sm:py-24 bg-gradient-to-b from-ivoryWarm to-ivorySoft/70">
+    <section id="contact" class="py-14 sm:py-20 bg-gradient-to-b from-ivoryWarm to-ivorySoft/70">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
-          <div class="lg:col-span-5 space-y-5">
-            <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-emeraldDeep">
-              <span class="w-6 h-0.5 bg-goldMuted"></span>
+          <div class="lg:col-span-5 space-y-4">
+            <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-navyDeep">
+              <span class="w-5 h-0.5 bg-goldAccent"></span>
               <span>Get in Touch</span>
             </div>
-            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-charcoal tracking-tight">Contact Support</h2>
-            <p class="text-base text-slateMuted leading-relaxed">
-              Have questions about course structure, registration, or enrollment verification? Reach out using our official support channels.
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-charcoal tracking-tight">Contact Support</h2>
+            <p class="text-sm sm:text-base text-slateMuted leading-relaxed">
+              Need help with courses, scholarships, or registration? Connect with our team directly.
             </p>
 
-            <div class="pt-2 space-y-4">
-              <div class="p-5 rounded-2xl bg-white border border-[#E5E1D8] shadow-soft flex items-start gap-4">
-                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-emeraldDeep/15 to-emeraldDeep/5 text-emeraldDeep flex items-center justify-center shrink-0">
+            <div class="pt-1 space-y-3">
+              <div class="p-4 rounded-2xl bg-white border border-[#E2DDD2] shadow-soft flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-navyDeep/15 to-navyDeep/5 text-navyDeep flex items-center justify-center shrink-0">
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                   </svg>
                 </div>
-                <div>
-                  <span class="block text-xs font-bold uppercase tracking-wider text-slateMuted">Support Email</span>
-                  <span id="contact-email-display" class="text-sm font-semibold text-charcoal mt-1 block break-all">
-                    [Official support email to be configured]
+                <div class="min-w-0">
+                  <span class="block text-[11px] font-bold uppercase tracking-wider text-slateMuted">Email</span>
+                  <span id="contact-email-display" class="text-sm font-semibold text-charcoal mt-0.5 block truncate">
+                    <a href="mailto:Support@education.cltnorth.in" class="text-navyDeep underline hover:text-navyRich">Support@education.cltnorth.in</a>
                   </span>
                 </div>
               </div>
 
-              <div class="p-5 rounded-2xl bg-white border border-[#E5E1D8] shadow-soft flex items-start gap-4">
-                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-emeraldDeep/15 to-emeraldDeep/5 text-emeraldDeep flex items-center justify-center shrink-0">
+              <div class="p-4 rounded-2xl bg-white border border-[#E2DDD2] shadow-soft flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-navyDeep/15 to-navyDeep/5 text-navyDeep flex items-center justify-center shrink-0">
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                   </svg>
                 </div>
-                <div>
-                  <span class="block text-xs font-bold uppercase tracking-wider text-slateMuted">Phone / WhatsApp (Optional)</span>
-                  <span id="contact-phone-display" class="text-sm font-semibold text-charcoal mt-1 block">
-                    [Optional phone / WhatsApp link to be configured]
+                <div class="min-w-0">
+                  <span class="block text-[11px] font-bold uppercase tracking-wider text-slateMuted">Phone &amp; WhatsApp</span>
+                  <span id="contact-phone-display" class="text-sm font-semibold text-charcoal mt-0.5 block">
+                    <a href="tel:+919446220670" class="text-navyDeep hover:underline">+91 9446220670</a> • <a href="https://wa.me/919446220670" target="_blank" rel="noopener noreferrer" class="text-navyDeep underline hover:text-navyRich">WhatsApp</a>
                   </span>
                 </div>
               </div>
@@ -818,19 +775,24 @@
           </div>
 
           <div class="lg:col-span-7">
-            <div class="bg-white rounded-3xl border border-[#E5E1D8] p-7 sm:p-9 shadow-card">
-              <div class="flex items-center gap-3 pb-5 border-b border-[#ECE8DF]">
-                <span class="w-3 h-3 rounded-full bg-gradient-to-r from-goldMuted to-goldBright"></span>
-                <h3 class="text-lg sm:text-xl font-bold text-charcoal">Direct Inquiry Form</h3>
+            <div class="bg-white rounded-3xl border border-[#E2DDD2] p-6 sm:p-8 shadow-card">
+              <div class="flex items-center gap-2.5 pb-4 border-b border-[#ECE7DC]">
+                <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-goldAccent to-goldSoft"></span>
+                <h3 class="text-base sm:text-lg font-bold text-charcoal">Student &amp; Admissions Desk</h3>
               </div>
 
-              <div class="mt-6 p-6 rounded-2xl bg-gradient-to-br from-ivoryWarm to-ivorySoft border border-[#E5E1D8] space-y-3">
-                <p class="text-sm sm:text-base font-bold text-charcoal">
-                  Public Contact Endpoint Pending Configuration
-                </p>
+              <div class="mt-5 p-5 rounded-2xl bg-gradient-to-br from-ivoryWarm to-ivorySoft border border-[#E2DDD2] space-y-4">
                 <p class="text-sm text-slateMuted leading-relaxed">
-                  Registered students can submit support requests directly from their Student Portal once signed in. Public contact inquiries can be directed to the official support channels once configured.
+                  Manage enrollments and scholarships inside your Student Portal, or reach our admissions team directly via WhatsApp or email.
                 </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <a href="https://wa.me/919446220670" target="_blank" rel="noopener noreferrer" class="btn-navy-gradient inline-flex items-center justify-center h-11 px-5 rounded-xl text-white text-sm font-semibold shadow-sm">
+                    Chat on WhatsApp
+                  </a>
+                  <a href="mailto:Support@education.cltnorth.in" class="inline-flex items-center justify-center h-11 px-5 rounded-xl bg-white border border-[#D4CEC0] text-charcoal hover:border-navyDeep/30 text-sm font-semibold transition-colors">
+                    Send Email
+                  </a>
+                </div>
               </div>
             </div>
           </div>
@@ -842,64 +804,69 @@
   </main>
 
   <!-- SHARED PUBLIC FOOTER -->
-  <footer class="bg-gradient-to-b from-emeraldDeep to-emeraldDark text-white border-t border-emeraldRich/40">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-18">
+  <footer class="bg-gradient-to-b from-navyDeep to-navyDark text-white border-t border-navyRich/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
 
         <div class="sm:col-span-2 lg:col-span-1 space-y-4">
           <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-xl bg-white/10 ring-1 ring-goldMuted/30 flex items-center justify-center text-goldBright">
-              <svg class="w-5 h-5" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                <rect x="7" y="7" width="18" height="18" stroke="currentColor" stroke-width="2" />
-                <rect x="7" y="7" width="18" height="18" transform="rotate(45 16 16)" stroke="currentColor" stroke-width="2" />
-              </svg>
+            <div class="w-10 h-10 rounded-full bg-white ring-1 ring-goldSoft/40 flex items-center justify-center overflow-hidden shrink-0">
+              <img
+                src="Nuriqra.png"
+                alt="Nuriqra Academy Logo"
+                class="w-full h-full object-contain p-0.5"
+                onerror="this.onerror=null; this.src='Mainwhitelogo.png';"
+              />
             </div>
             <span data-brand-name class="font-display font-bold text-base sm:text-lg text-white">
-              Islamic Learning Academy
+              Nuriqra Academy
             </span>
           </div>
           <p class="text-sm text-white/80 leading-relaxed">
-            Structured online Islamic Studies platform delivering step-by-step lessons primarily in Malayalam.
+            Structured online Islamic Studies platform led by Ijazah-certified scholars and supported by a strong community of graduates.
+          </p>
+          <p class="text-xs text-goldSoft font-medium">
+            education.cltnorth.in • +91 9446220670
           </p>
         </div>
 
         <div>
-          <h3 class="text-xs font-bold uppercase tracking-widest text-goldBright mb-4">Explore</h3>
+          <h3 class="text-xs font-bold uppercase tracking-widest text-goldSoft mb-4">Explore</h3>
           <ul class="space-y-3 text-sm text-white/85">
-            <li><a href="#courses" class="hover:text-goldBright transition-colors">Explore Courses</a></li>
-            <li><a href="#scholarships" class="hover:text-goldBright transition-colors">Scholarships</a></li>
-            <li><a href="#how-it-works" class="hover:text-goldBright transition-colors">How It Works</a></li>
-            <li><a href="#faq" class="hover:text-goldBright transition-colors">FAQ</a></li>
+            <li><a href="#courses" class="hover:text-goldSoft transition-colors">Explore Courses</a></li>
+            <li><a href="#scholarships" class="hover:text-goldSoft transition-colors">Scholarships</a></li>
+            <li><a href="#how-it-works" class="hover:text-goldSoft transition-colors">How It Works</a></li>
+            <li><a href="#faq" class="hover:text-goldSoft transition-colors">FAQ</a></li>
           </ul>
         </div>
 
         <div>
-          <h3 class="text-xs font-bold uppercase tracking-widest text-goldBright mb-4">Student Access</h3>
+          <h3 class="text-xs font-bold uppercase tracking-widest text-goldSoft mb-4">Student Access</h3>
           <ul class="space-y-3 text-sm text-white/85">
             <li>
-              <a href="./auth/login.html" class="hover:text-goldBright transition-colors">
+              <a href="./auth/login.html" class="hover:text-goldSoft transition-colors">
                 Student Login
               </a>
             </li>
             <li>
-              <a href="./auth/register.html" class="hover:text-goldBright transition-colors">
+              <a href="./auth/register.html" class="hover:text-goldSoft transition-colors">
                 Create Account
               </a>
             </li>
-            <li><a href="#contact" class="hover:text-goldBright transition-colors">Contact Support</a></li>
+            <li><a href="#contact" class="hover:text-goldSoft transition-colors">Contact Support</a></li>
           </ul>
         </div>
 
         <div>
-          <h3 class="text-xs font-bold uppercase tracking-widest text-goldBright mb-4">Policies</h3>
+          <h3 class="text-xs font-bold uppercase tracking-widest text-goldSoft mb-4">Policies</h3>
           <ul class="space-y-3 text-sm text-white/85">
             <li>
-              <a href="./pages/privacy.html" class="hover:text-goldBright transition-colors inline-flex items-center gap-2">
+              <a href="./pages/privacy.html" class="hover:text-goldSoft transition-colors inline-flex items-center gap-2">
                 <span>Privacy Policy</span>
               </a>
             </li>
             <li>
-              <a href="./pages/terms.html" class="hover:text-goldBright transition-colors inline-flex items-center gap-2">
+              <a href="./pages/terms.html" class="hover:text-goldSoft transition-colors inline-flex items-center gap-2">
                 <span>Terms &amp; Conditions</span>
               </a>
             </li>
@@ -909,19 +876,19 @@
       </div>
 
       <div class="mt-12 pt-7 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/75">
-        <p>&copy; <span id="current-year"></span> <span data-brand-name>Islamic Learning Academy</span>. All rights reserved.</p>
-        <p class="font-medium text-white/85">Interface in English • Lessons in Malayalam</p>
+        <p>&copy; <span id="current-year"></span> <span data-brand-name>Nuriqra Academy</span>. All rights reserved.</p>
+        <p class="font-medium text-goldSoft/90">education.cltnorth.in • Support@education.cltnorth.in</p>
       </div>
     </div>
   </footer>
 
   <!-- SHARED ACCESSIBLE DIALOG MODAL -->
-  <div id="info-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-emeraldDark/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="info-modal-title">
-    <div class="bg-white rounded-3xl border border-[#E5E1D8] max-w-md w-full p-6 sm:p-7 shadow-2xl">
+  <div id="info-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navyDark/65 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="info-modal-title">
+    <div class="bg-white rounded-3xl border border-[#E2DDD2] max-w-md w-full p-6 sm:p-7 shadow-2xl">
       <div class="flex items-start justify-between gap-4">
         <div class="flex items-center gap-3">
-          <span class="w-3 h-3 rounded-full bg-gradient-to-r from-goldMuted to-goldBright"></span>
-          <h3 id="info-modal-title" class="text-lg font-bold text-charcoal">Notice</h3>
+          <span class="w-3 h-3 rounded-full bg-gradient-to-r from-goldAccent to-goldSoft"></span>
+          <h3 id="info-modal-title" class="text-lg font-bold text-charcoal">Scholarship Support</h3>
         </div>
         <button id="info-modal-close-x" type="button" class="p-1.5 rounded-xl text-slateMuted hover:bg-ivoryWarm transition-colors" aria-label="Close dialog">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
@@ -931,7 +898,7 @@
       </div>
       <p id="info-modal-body" class="mt-4 text-sm sm:text-base text-slateMuted leading-relaxed"></p>
       <div class="mt-7 flex justify-end">
-        <button id="info-modal-ok" type="button" class="btn-emerald-gradient px-6 py-2.5 rounded-xl text-white text-sm font-semibold shadow-sm">
+        <button id="info-modal-ok" type="button" class="btn-navy-gradient px-6 py-2.5 rounded-xl text-white text-sm font-semibold shadow-sm">
           Understood
         </button>
       </div>
@@ -945,33 +912,39 @@
     import { auth } from "./assets/js/firebase.js";
     import { fetchPublishedCourses } from "./assets/js/services/course-service.js";
 
+    // Apply brand name and footer year while keeping Nuriqra Academy defaults intact
+    const academyName = (SITE_SETTINGS && SITE_SETTINGS.academyName) || 'Nuriqra Academy';
     document.querySelectorAll('[data-brand-name]').forEach((el) => {
-      el.textContent = SITE_SETTINGS.academyName;
+      el.textContent = academyName;
     });
-    document.getElementById('current-year').textContent = new Date().getFullYear();
+    document.getElementById('current-year').textContent = String(new Date().getFullYear());
 
-    if (SITE_SETTINGS.supportEmail) {
+    // Apply configured contact channels if present without overwriting defaults with empty values
+    if (SITE_SETTINGS && SITE_SETTINGS.supportEmail) {
       document.getElementById('contact-email-display').innerHTML =
-        `<a href="mailto:${SITE_SETTINGS.supportEmail}" class="text-emeraldDeep underline hover:text-emeraldRich">${SITE_SETTINGS.supportEmail}</a>`;
+        `<a href="mailto:${SITE_SETTINGS.supportEmail}" class="text-navyDeep underline hover:text-navyRich">${SITE_SETTINGS.supportEmail}</a>`;
     }
-    if (SITE_SETTINGS.supportPhone) {
-      document.getElementById('contact-phone-display').textContent = SITE_SETTINGS.supportPhone;
+    if (SITE_SETTINGS && SITE_SETTINGS.supportPhone) {
+      const cleanDigits = String(SITE_SETTINGS.supportPhone).replace(/[^\d]/g, '');
+      document.getElementById('contact-phone-display').innerHTML =
+        `<a href="tel:${SITE_SETTINGS.supportPhone}" class="text-navyDeep hover:underline">${SITE_SETTINGS.supportPhone}</a> • <a href="https://wa.me/${cleanDigits}" target="_blank" rel="noopener noreferrer" class="text-navyDeep underline hover:text-navyRich">WhatsApp: ${cleanDigits}</a>`;
     }
 
+    // Update header auth buttons when a user is signed in
     onAuthStateChanged(auth, (user) => {
       if (user) {
         const desktopActions = document.getElementById('desktop-auth-actions');
         const mobileActions = document.getElementById('mobile-auth-actions');
         if (desktopActions) {
           desktopActions.innerHTML = `
-            <a href="./student/index.html" class="btn-emerald-gradient px-5 py-2.5 text-sm font-semibold text-white rounded-xl shadow-sm">
+            <a href="./student/index.html" class="btn-navy-gradient inline-flex items-center justify-center h-10 px-5 text-sm font-semibold text-white rounded-xl shadow-sm">
               Student Dashboard
             </a>
           `;
         }
         if (mobileActions) {
           mobileActions.innerHTML = `
-            <a href="./student/index.html" class="btn-emerald-gradient col-span-2 text-center py-3 px-4 rounded-xl text-white font-semibold text-sm shadow-sm">
+            <a href="./student/index.html" class="btn-navy-gradient col-span-2 inline-flex items-center justify-center h-11 px-4 rounded-xl text-white font-semibold text-sm shadow-sm">
               Student Dashboard
             </a>
           `;
@@ -979,6 +952,7 @@
       }
     });
 
+    // Accessible dialog controller
     const InfoModal = (() => {
       const modal = document.getElementById('info-modal');
       const titleEl = document.getElementById('info-modal-title');
@@ -1016,11 +990,12 @@
 
     document.getElementById('scholarship-info-btn').addEventListener('click', () => {
       InfoModal.open(
-        'Scholarship Information',
-        'Scholarship policies, eligibility requirements, and supporting document guidelines will be published here once configured by the academy administration.'
+        'Scholarship Applications',
+        'Anyone can apply for scholarship support. Simply select the scholarship option during enrollment and upload an image of your income certificate for review.'
       );
     });
 
+    // Mobile drawer toggle logic
     (() => {
       const menuBtn = document.getElementById('mobile-menu-btn');
       const drawer = document.getElementById('mobile-nav-drawer');
@@ -1044,6 +1019,7 @@
       });
     })();
 
+    // FAQ accordion controller
     document.querySelectorAll('.faq-trigger').forEach((trigger) => {
       trigger.addEventListener('click', () => {
         const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
@@ -1056,108 +1032,63 @@
       });
     });
 
+    // Course catalogue loader from Firestore
     const CourseCatalogue = (() => {
       const container = document.getElementById('courses-container');
-      const banner = document.getElementById('demo-mode-banner');
-      const toggleBtn = document.getElementById('toggle-demo-courses-btn');
-      const toggleLabel = document.getElementById('demo-toggle-label');
-      const exitDemoBtn = document.getElementById('exit-demo-btn');
-      let isDemoActive = SITE_SETTINGS.demoMode;
-
-      const DEMO_SAMPLE_COURSES = [
-        {
-          courseId: 'DEMO_CRS_01',
-          title: 'Sample Course Template A (Placeholder)',
-          titleMl: 'മാതൃകാ കോഴ്‌സ് ഘടന (ഡെമോ)',
-          description: 'Placeholder layout demonstrating how a published Malayalam course with structured modules will appear from Firestore.',
-          language: 'Malayalam',
-          duration: null,
-          fee: null,
-          scholarshipAvailable: null,
-          published: true
-        },
-        {
-          courseId: 'DEMO_CRS_02',
-          title: 'Sample Course Template B (Placeholder)',
-          titleMl: 'രണ്ടാമത്തെ മാതൃകാ കോഴ്‌സ് (ഡെമോ)',
-          description: 'Demonstrates optional metadata display when fee and scholarship fields are configured in Firestore.',
-          language: 'Malayalam',
-          duration: '8 Modules (Sample)',
-          fee: 500,
-          scholarshipAvailable: true,
-          published: true
-        },
-        {
-          courseId: 'DEMO_CRS_03',
-          title: 'Sample Course Template C (Placeholder)',
-          titleMl: 'മൂന്നാമത്തെ മാതൃകാ കോഴ്‌സ് (ഡെമോ)',
-          description: 'Demonstrates a course card where scholarship support is not enabled and fee details are configured.',
-          language: 'Malayalam',
-          duration: '6 Modules (Sample)',
-          fee: 350,
-          scholarshipAvailable: false,
-          published: true
-        }
-      ];
 
       function renderEmpty() {
         container.innerHTML = `
-          <div class="rounded-3xl border border-[#E5E1D8] bg-gradient-to-b from-ivoryWarm to-ivorySoft/60 p-8 sm:p-14 text-center max-w-2xl mx-auto shadow-soft">
-            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emeraldDeep/15 to-emeraldDeep/5 text-emeraldDeep flex items-center justify-center mx-auto mb-5">
-              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <div class="rounded-3xl border border-[#E2DDD2] bg-gradient-to-b from-ivoryWarm to-ivorySoft/70 p-7 sm:p-10 text-center max-w-xl mx-auto shadow-soft">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-navyDeep/15 to-navyDeep/5 text-navyDeep flex items-center justify-center mx-auto mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
               </svg>
             </div>
-            <h3 class="text-xl font-bold text-charcoal">No Published Courses Available Yet</h3>
-            <p class="mt-2.5 text-sm sm:text-base text-slateMuted leading-relaxed">
-              Connected to Cloud Firestore (<code class="text-xs font-mono bg-white px-1.5 py-0.5 rounded border border-[#E5E1D8]">course-958a1</code>). Published courses will appear here automatically once added in the Admin Portal.
+            <h3 class="text-lg font-bold text-charcoal">Courses Updating Soon</h3>
+            <p class="mt-2 text-sm text-slateMuted leading-relaxed">
+              New courses from our Ijazah-certified faculties are published directly here. Create an account now to get ready.
             </p>
-            <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
-              <button type="button" id="btn-empty-demo" class="btn-emerald-gradient px-5 py-2.5 rounded-xl text-white text-xs sm:text-sm font-semibold shadow-sm">
-                Preview Card Layout (Demo)
-              </button>
+            <div class="mt-5 flex justify-center">
+              <a href="./auth/register.html" class="btn-navy-gradient inline-flex items-center justify-center h-11 px-6 rounded-xl text-white text-sm font-semibold shadow-sm">
+                Create Student Account
+              </a>
             </div>
           </div>
         `;
-        document.getElementById('btn-empty-demo')?.addEventListener('click', enableDemo);
       }
 
       function renderError(message) {
         container.innerHTML = `
-          <div class="rounded-3xl border border-[#E5B8B8] bg-gradient-to-b from-[#FDF6F6] to-[#FAEAEA] p-8 sm:p-10 text-center max-w-2xl mx-auto shadow-soft">
-            <h3 class="text-lg font-bold text-[#7A2020]">Unable to Load Courses</h3>
-            <p class="mt-2.5 text-sm text-[#5E2626] leading-relaxed">
-              ${message || 'Could not retrieve courses from Cloud Firestore. Please verify Firestore is enabled and security rules are published.'}
+          <div class="rounded-3xl border border-[#E2B8B8] bg-gradient-to-b from-[#FDF6F6] to-[#FAEAEA] p-7 sm:p-9 text-center max-w-xl mx-auto shadow-soft">
+            <h3 class="text-base sm:text-lg font-bold text-[#7A2020]">Unable to Load Courses</h3>
+            <p class="mt-2 text-sm text-[#5E2626] leading-relaxed">
+              ${message || 'Please try again in a moment or contact support.'}
             </p>
-            <div class="mt-6 flex flex-wrap justify-center gap-3">
-              <button type="button" id="btn-retry-courses" class="px-5 py-2.5 rounded-xl bg-white border border-[#D8A3A3] text-[#7A2020] text-xs font-semibold hover:bg-[#FAF0F0] transition-colors">
+            <div class="mt-5 flex justify-center">
+              <button type="button" id="btn-retry-courses" class="btn-navy-gradient inline-flex items-center justify-center h-10 px-5 rounded-xl text-white text-xs sm:text-sm font-semibold shadow-sm">
                 Retry Loading
-              </button>
-              <button type="button" id="btn-err-demo" class="btn-emerald-gradient px-5 py-2.5 rounded-xl text-white text-xs font-semibold shadow-sm">
-                Preview Demo Layout
               </button>
             </div>
           </div>
         `;
         document.getElementById('btn-retry-courses')?.addEventListener('click', init);
-        document.getElementById('btn-err-demo')?.addEventListener('click', enableDemo);
       }
 
-      function renderCards(courses, isDemo = false) {
-        const visibleCourses = courses.filter((c) => c.published === true);
+      function renderCards(courses) {
+        const visibleCourses = Array.isArray(courses) ? courses.filter((c) => c.published === true) : [];
         if (!visibleCourses.length) {
           renderEmpty();
           return;
         }
 
         container.innerHTML = `
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             ${visibleCourses.map((course) => {
               const coverImg = String(course.thumbnailUrl || course.imageUrl || "").trim();
               const hasImage = Boolean(coverImg);
               return `
-              <article class="group bg-white rounded-3xl border border-[#E5E1D8] hover:border-emeraldDeep/35 overflow-hidden shadow-soft hover:shadow-cardHover transition-all duration-300 flex flex-col">
-                <div class="${hasImage ? "h-48 bg-emeraldDark" : "h-44 bg-gradient-to-br from-emeraldRich via-emeraldDeep to-emeraldDark islamic-geo-dark"} p-6 flex flex-col justify-between relative overflow-hidden">
+              <article class="group bg-white rounded-3xl border border-[#E2DDD2] hover:border-navyDeep/35 overflow-hidden shadow-soft hover:shadow-cardHover transition-all duration-300 flex flex-col">
+                <div class="${hasImage ? "h-44 bg-navyDark" : "h-40 bg-gradient-to-br from-navyRich via-navyDeep to-navyDark islamic-geo-dark"} p-5 flex flex-col justify-between relative overflow-hidden">
                   ${hasImage ? `
                     <img
                       src="${coverImg}"
@@ -1169,25 +1100,24 @@
                     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/30 pointer-events-none"></div>
                   ` : ""}
                   <div class="flex items-center justify-between gap-2 relative z-10">
-                    <span class="px-3 py-1 rounded-full ${hasImage ? "bg-black/45 backdrop-blur-xs" : "bg-white/15 backdrop-blur-xs"} border border-white/15 text-white text-xs font-semibold">
-                      ${course.language || 'Malayalam'}
+                    <span class="px-2.5 py-0.5 rounded-full ${hasImage ? "bg-black/45 backdrop-blur-xs" : "bg-white/15 backdrop-blur-xs"} border border-goldSoft/25 text-goldSoft text-xs font-semibold">
+                      ${course.language || 'Structured Course'}
                     </span>
-                    ${isDemo ? `<span class="px-3 py-1 rounded-full bg-gradient-to-r from-goldBright to-goldMuted text-charcoal text-[11px] font-extrabold uppercase shadow-xs">Demo Sample</span>` : ''}
                   </div>
-                  <p class="font-ml text-base sm:text-lg text-white font-semibold line-clamp-1 relative z-10 drop-shadow-xs">
-                    ${course.titleMl || ''}
+                  <p class="text-sm sm:text-base text-white font-semibold line-clamp-1 relative z-10 drop-shadow-xs">
+                    ${course.subtitle || course.title || ''}
                   </p>
                 </div>
 
-                <div class="p-6 sm:p-7 flex-1 flex flex-col">
-                  <h3 class="text-lg sm:text-xl font-bold text-charcoal leading-snug group-hover:text-emeraldDeep transition-colors">
+                <div class="p-5 sm:p-6 flex-1 flex flex-col">
+                  <h3 class="text-base sm:text-lg font-bold text-charcoal leading-snug group-hover:text-navyDeep transition-colors">
                     ${course.title}
                   </h3>
-                  <p class="mt-2.5 text-sm text-slateMuted leading-relaxed flex-1">
+                  <p class="mt-2 text-sm text-slateMuted leading-relaxed line-clamp-3 flex-1">
                     ${course.description || ''}
                   </p>
 
-                  <div class="mt-5 pt-4 border-t border-[#ECE8DF] space-y-2.5 text-xs text-slateMuted">
+                  <div class="mt-4 pt-3.5 border-t border-[#ECE7DC] space-y-2 text-xs text-slateMuted">
                     ${course.duration ? `
                       <div class="flex items-center justify-between">
                         <span>Structure:</span>
@@ -1203,16 +1133,16 @@
                     ${course.scholarshipAvailable === true ? `
                       <div class="flex items-center justify-between">
                         <span>Scholarship:</span>
-                        <span class="font-bold text-emeraldDeep">Available (Subject to Review)</span>
+                        <span class="font-bold text-navyDeep">Open (Income Certificate)</span>
                       </div>
                     ` : ''}
                   </div>
 
-                  <div class="mt-6">
+                  <div class="mt-5">
                     <button
                       type="button"
                       data-course-id="${course.courseId}"
-                      class="view-course-btn btn-emerald-gradient w-full py-3 px-4 rounded-xl text-white text-sm font-semibold shadow-sm"
+                      class="view-course-btn btn-navy-gradient inline-flex items-center justify-center w-full h-11 px-4 rounded-xl text-white text-sm font-semibold shadow-sm"
                     >
                       View Course
                     </button>
@@ -1227,54 +1157,26 @@
         container.querySelectorAll('.view-course-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
             const cid = btn.getAttribute('data-course-id');
-            window.location.href = `./courses/detail.html?id=${encodeURIComponent(cid)}${isDemo ? '&demo=1' : ''}`;
+            window.location.href = `./courses/detail.html?id=${encodeURIComponent(cid)}`;
           });
         });
       }
 
-      function enableDemo() {
-        isDemoActive = true;
-        banner.classList.remove('hidden');
-        toggleBtn.setAttribute('aria-pressed', 'true');
-        toggleLabel.textContent = 'Demo Preview Active';
-        renderCards(DEMO_SAMPLE_COURSES, true);
-      }
-
-      function disableDemo() {
-        isDemoActive = false;
-        banner.classList.add('hidden');
-        toggleBtn.setAttribute('aria-pressed', 'false');
-        toggleLabel.textContent = 'Preview Sample Course Layout (Demo)';
-        init();
-      }
-
       async function init() {
-        if (isDemoActive) {
-          enableDemo();
-          return;
-        }
-
         try {
           const courses = await fetchPublishedCourses(6);
-          renderCards(courses, false);
+          renderCards(courses);
         } catch (err) {
           console.warn('Firestore courses query notice:', err);
-          if (err.code === 'permission-denied') {
-            renderError('Firestore permission denied. Please publish the Firestore Security Rules.');
+          if (err && err.code === 'permission-denied') {
+            renderError('Course catalog access is restricted. Please check your account permissions or contact support.');
           } else {
-            renderError('Could not load courses from Cloud Firestore yet. You can preview the card layout using Demo Mode.');
+            renderEmpty();
           }
         }
       }
 
-      toggleBtn.addEventListener('click', () => {
-        if (isDemoActive) disableDemo();
-        else enableDemo();
-      });
-
-      exitDemoBtn.addEventListener('click', disableDemo);
-
-      return { init, enableDemo, disableDemo };
+      return { init };
     })();
 
     CourseCatalogue.init();
