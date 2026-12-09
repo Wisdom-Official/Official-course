@@ -581,7 +581,8 @@
                 let badgeHtml = `<span class="w-5 h-5 rounded-full border border-[#B8B4A8] flex items-center justify-center text-[10px] font-bold shrink-0">${String.fromCharCode(65 + optIdx)}</span>`;
 
                 if (answeredCurrent) {
-                  if (isRightOption) {
+                  // Only highlight the option chosen by the student (do NOT reveal the right answer when wrong)
+                  if (isPicked && isRightOption) {
                     cardStyle = "bg-[#EDF7F2] border-navyDeep text-[#0F5132] font-semibold ring-1 ring-navyDeep";
                     badgeHtml = `
                       <span class="w-5 h-5 rounded-full bg-navyDeep text-white flex items-center justify-center shrink-0">
@@ -628,7 +629,7 @@
               <div class="text-xs font-semibold">
                 ${priorAnswer.isCorrect
                   ? "Answer is correct! You can proceed to the next question."
-                  : `Incorrect answer. The correct answer is Option ${String.fromCharCode(65 + Number(q.correctIndex))}: ${q.options?.[Number(q.correctIndex)] || ""}.`}
+                  : "Incorrect answer. Please review the lesson carefully and try again later."}
               </div>
               <button
                 id="next-quiz-question-btn"
