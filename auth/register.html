@@ -1,29 +1,37 @@
+
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
   <!-- FILE PATH: auth/register.html -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Create Student Account — Islamic Learning Academy</title>
+  <title>Create Student Account — Nuriqra Academy</title>
   <meta name="description" content="Register for a student account to explore structured Malayalam Islamic Studies courses." />
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23145A40'/%3E%3Crect x='18' y='18' width='28' height='28' fill='none' stroke='%23D6A641' stroke-width='3'/%3E%3Crect x='18' y='18' width='28' height='28' transform='rotate(45 32 32)' fill='none' stroke='%23D6A641' stroke-width='3'/%3E%3C/svg%3E" />
+  <!-- SVG Favicon matching index.html -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2300234E'/%3E%3Cstop offset='100%25' stop-color='%2300142E'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23F4E3AD' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='32' r='8' fill='none' stroke='%23F4E3AD' stroke-width='2'/%3E%3C/svg%3E" />
 
+  <!-- Google Fonts: Plus Jakarta Sans, Inter, Noto Sans Malayalam & Amiri -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            emeraldDeep: '#145A40',
-            forestGreen: '#1B5E20',
-            ivoryWarm: '#FAF9F6',
-            goldMuted: '#D6A641',
-            charcoal: '#292929',
+            navyDeep: '#00234E',
+            navyRich: '#08346B',
+            navyDark: '#00142E',
+            ivoryWarm: '#FAF8F3',
+            ivorySoft: '#F2EFE8',
+            goldSoft: '#F4E3AD',
+            goldAccent: '#D8B45A',
+            charcoal: '#0F1C2E',
+            slateMuted: '#4D5D73',
           },
           fontFamily: {
             sans: ['Inter', 'system-ui', 'sans-serif'],
@@ -32,52 +40,102 @@
             arabic: ['Amiri', 'serif'],
           },
           boxShadow: {
-            card: '0 2px 10px rgba(20, 90, 64, 0.06)',
+            soft: '0 4px 20px -2px rgba(0, 35, 78, 0.06)',
+            card: '0 10px 30px -5px rgba(0, 35, 78, 0.08), 0 4px 10px -3px rgba(0, 35, 78, 0.03)',
+            goldGlow: '0 8px 24px -4px rgba(216, 180, 90, 0.35)',
           }
         }
       }
     };
   </script>
   <style>
+    :root {
+      --color-primary: #00234E;
+      --color-primary-dark: #00142E;
+      --color-bg-page: #FAF8F3;
+      --color-bg-surface: #FFFFFF;
+      --color-accent: #D8B45A;
+      --color-accent-light: #F4E3AD;
+      --color-text-primary: #0F1C2E;
+      --color-text-muted: #4D5D73;
+      --color-border: #E2DDD2;
+    }
+
     body {
-      background-color: #FAF9F6;
-      color: #292929;
+      background-color: var(--color-bg-page);
+      color: var(--color-text-primary);
       font-family: 'Inter', system-ui, sans-serif;
       overflow-x: hidden;
     }
+
     h1, h2, h3 {
       font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
     }
+
     .font-ml {
       font-family: 'Noto Sans Malayalam', 'Inter', sans-serif;
     }
+
     .font-ar {
       font-family: 'Amiri', serif;
     }
+
     :focus-visible {
-      outline: 2px solid #D6A641;
+      outline: 2px solid var(--color-accent);
       outline-offset: 2px;
+    }
+
+    .islamic-geo-bg {
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(0, 35, 78, 0.06) 0%, transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(216, 180, 90, 0.14) 0%, transparent 50%),
+        url("data:image/svg+xml,%3Csvg width='84' height='84' viewBox='0 0 84 84' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%2300234E' stroke-opacity='0.045' stroke-width='1'%3E%3Crect x='24' y='24' width='36' height='36'/%3E%3Crect x='24' y='24' width='36' height='36' transform='rotate(45 42 42)'/%3E%3Ccircle cx='42' cy='42' r='11'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .islamic-geo-dark {
+      background-image: url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23F4E3AD' stroke-opacity='0.09' stroke-width='1'%3E%3Crect x='20' y='20' width='32' height='32'/%3E%3Crect x='20' y='20' width='32' height='32' transform='rotate(45 36 36)'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .btn-navy-gradient {
+      background: linear-gradient(135deg, #08346B 0%, #00234E 55%, #00142E 100%);
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .btn-navy-gradient:hover:not(:disabled) {
+      background: linear-gradient(135deg, #0D4285 0%, #052D5E 55%, #001A3B 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 25px -5px rgba(0, 35, 78, 0.35);
     }
   </style>
 </head>
-<body class="antialiased min-h-screen flex flex-col">
+<body class="antialiased min-h-screen flex flex-col selection:bg-navyDeep selection:text-goldSoft">
 
-  <!-- Header -->
-  <header class="bg-white border-b border-[#E4E2DA]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <a href="../index.html" class="flex items-center gap-2.5 rounded-lg">
-        <div class="w-9 h-9 rounded-xl bg-emeraldDeep flex items-center justify-center text-goldMuted">
-          <svg class="w-5 h-5" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-            <rect x="7" y="7" width="18" height="18" stroke="currentColor" stroke-width="1.8" />
-            <rect x="7" y="7" width="18" height="18" transform="rotate(45 16 16)" stroke="currentColor" stroke-width="1.8" />
-          </svg>
+  <!-- Shared Public Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E2DDD2]/90 shadow-[0_2px_15px_rgba(0,35,78,0.04)]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <a href="../index.html" class="flex items-center gap-2.5 sm:gap-3.5 min-w-0 group rounded-xl focus:outline-none" aria-label="Nuriqra Academy Home">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white flex items-center justify-center shrink-0 shadow-xs ring-1 ring-navyDeep/15 overflow-hidden group-hover:scale-105 transition-transform duration-300">
+          <img
+            src="../Nuriqra.png"
+            alt="Nuriqra Academy Logo"
+            class="w-full h-full object-contain p-0.5"
+            onerror="this.onerror=null; this.src='../Mainwhitelogo.png';"
+          />
         </div>
-        <span data-brand-name class="font-display font-bold text-base sm:text-lg text-charcoal">Islamic Learning Academy</span>
+        <div class="flex flex-col min-w-0">
+          <span data-brand-name class="font-display font-extrabold text-base sm:text-lg text-charcoal leading-tight tracking-tight truncate group-hover:text-navyDeep transition-colors">
+            Nuriqra Academy
+          </span>
+          <span class="text-[10px] sm:text-[11px] font-semibold text-navyDeep/80 tracking-wider uppercase mt-0.5 truncate">
+            Authorized Ijazah Studies
+          </span>
+        </div>
       </a>
 
-      <div class="flex items-center gap-3">
-        <a href="../index.html" class="text-sm font-medium text-[#4A4F4D] hover:text-emeraldDeep hidden sm:inline">Home</a>
-        <a href="./login.html" class="px-4 py-2 rounded-xl border border-emeraldDeep text-emeraldDeep hover:bg-emeraldDeep/5 text-sm font-semibold transition-colors">
+      <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
+        <a href="../index.html" class="inline-flex items-center justify-center h-10 px-3.5 text-sm font-semibold text-navyDeep hover:bg-navyDeep/5 rounded-xl transition-colors hidden sm:inline-flex">
+          Home
+        </a>
+        <a href="./login.html" class="inline-flex items-center justify-center h-10 px-4 sm:px-5 rounded-xl border border-navyDeep/30 text-navyDeep hover:bg-navyDeep/5 text-sm font-semibold transition-colors">
           Login
         </a>
       </div>
@@ -85,257 +143,339 @@
   </header>
 
   <!-- Main Content -->
-  <main class="flex-1 py-10 sm:py-14 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-xl mx-auto">
+  <main class="flex-1 islamic-geo-bg py-10 sm:py-14 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+    <div class="absolute -top-24 -left-24 w-96 h-96 bg-navyDeep/5 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
+    <div class="absolute -bottom-24 right-0 w-96 h-96 bg-goldSoft/25 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
 
-      <div class="text-center mb-8">
-        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emeraldDeep/10 text-emeraldDeep text-xs font-semibold">
-          <span class="w-2 h-2 rounded-full bg-goldMuted"></span>
-          <span>Student Registration</span>
-        </span>
-        <h1 class="mt-3 text-2xl sm:text-3xl font-bold text-charcoal">Create Your Student Account</h1>
-        <p class="mt-2 text-sm sm:text-base text-[#4A4F4D]">
-          Register with your official student details for course enrollment and certificate issuance.
-        </p>
-      </div>
+    <div class="max-w-6xl mx-auto relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
 
-      <div class="bg-white rounded-2xl border border-[#E4E2DA] p-6 sm:p-8 shadow-card">
+        <!-- Left Academic Identity Panel (Matching Hero Visual Card from index.html) -->
+        <div class="hidden lg:block lg:col-span-5 lg:sticky lg:top-28">
+          <div class="relative bg-white/95 backdrop-blur-sm rounded-3xl border border-[#E2DDD2] p-6 shadow-card">
+            <div class="w-16 h-1 bg-gradient-to-r from-goldAccent to-goldSoft rounded-full mb-4"></div>
 
-        <!-- Status / Error / Recovery Banner -->
-        <div id="form-feedback" class="hidden mb-6 p-4 rounded-xl text-sm border" role="alert" aria-live="polite"></div>
+            <div class="aspect-[4/3] rounded-2xl bg-gradient-to-br from-navyRich via-navyDeep to-navyDark islamic-geo-dark p-6 flex flex-col items-center justify-center text-center relative overflow-hidden shadow-inner ring-1 ring-inset ring-goldSoft/20">
+              <img
+                src="../Mainbluelogo.png"
+                alt="Nuriqra Academy Emblem"
+                class="w-36 h-36 object-contain drop-shadow-lg rounded-2xl"
+                onerror="this.onerror=null; this.src='../Logowhite.png';"
+              />
 
-        <!-- Recoverable Profile Retry Box -->
-        <div id="profile-retry-box" class="hidden mb-6 p-4 rounded-xl bg-[#FFF8E6] border border-goldMuted/60 space-y-3">
-          <p class="text-sm font-semibold text-[#5C410C]">
-            Authentication account created, but saving your Firestore student profile encountered an issue.
-          </p>
-          <p class="text-xs text-[#5C410C]">
-            Click below to retry saving your profile without creating a duplicate account.
-          </p>
-          <button
-            id="retry-profile-btn"
-            type="button"
-            class="px-4 py-2 rounded-xl bg-emeraldDeep hover:bg-forestGreen text-white text-xs font-semibold transition-colors"
-          >
-            Retry Saving Student Profile
-          </button>
+              <p class="mt-3 text-[11px] tracking-[0.2em] uppercase text-goldSoft font-bold">
+                Ijazah &amp; Certification
+              </p>
+              <p class="text-xs sm:text-sm text-white/95 font-medium mt-0.5">
+                Madinah &amp; Masjid al-Haram Lineage
+              </p>
+            </div>
+
+            <div class="mt-5 space-y-3.5 pt-4 border-t border-[#ECE7DC]">
+              <div class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-lg bg-navyDeep/10 text-navyDeep flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </span>
+                <div>
+                  <p class="text-xs font-bold text-charcoal">Official Certificate &amp; Sanad Records</p>
+                  <p class="text-xs text-slateMuted mt-0.5 leading-relaxed">
+                    Your English name, Arabic name, and Father's name are used directly on your formal Ijazah and certificate.
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-lg bg-goldSoft/60 text-charcoal flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                  </svg>
+                </span>
+                <div>
+                  <p class="text-xs font-bold text-charcoal">Open Scholarship Support</p>
+                  <p class="text-xs text-slateMuted mt-0.5 leading-relaxed">
+                    Apply for standard enrollment or upload an income certificate for scholarship consideration after registration.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <!-- Success Box -->
-        <div id="registration-success-box" class="hidden p-5 rounded-xl bg-[#EDF7F2] border border-[#A8D5BE] space-y-3">
-          <h2 class="text-base font-bold text-[#0F5132]">Account &amp; Profile Created Successfully</h2>
-          <p id="success-details" class="text-sm text-[#1E4632] leading-relaxed"></p>
-          <div class="pt-2 flex flex-wrap gap-3">
-            <a href="./login.html" class="px-5 py-2.5 rounded-xl bg-emeraldDeep hover:bg-forestGreen text-white text-sm font-semibold transition-colors">
-              Proceed to Login
-            </a>
-            <a href="../index.html" class="px-4 py-2.5 rounded-xl bg-white border border-[#C6DFD2] text-[#0F5132] text-sm font-semibold hover:bg-[#F5FBF8] transition-colors">
-              Back to Home
-            </a>
+        <!-- Right Registration Form Card -->
+        <div class="lg:col-span-7 max-w-xl w-full mx-auto">
+          <div class="text-center lg:text-left mb-6">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-navyDeep/10 text-navyDeep border border-navyDeep/15 text-xs font-bold">
+              <span class="w-2 h-2 rounded-full bg-goldAccent"></span>
+              <span>Student Registration</span>
+            </span>
+            <h1 class="mt-3 text-2xl sm:text-3xl font-extrabold text-charcoal tracking-tight">Create Your Student Account</h1>
+            <p class="mt-1.5 text-sm sm:text-base text-slateMuted leading-relaxed">
+              Register with your official student details for course enrollment and certificate issuance.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-3xl border border-[#E2DDD2] p-6 sm:p-8 shadow-card relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-navyDeep via-goldAccent to-navyRich"></div>
+
+            <!-- Status / Error / Recovery Banner -->
+            <div id="form-feedback" class="hidden mb-6 p-4 rounded-xl text-sm border" role="alert" aria-live="polite"></div>
+
+            <!-- Recoverable Profile Retry Box -->
+            <div id="profile-retry-box" class="hidden mb-6 p-4 rounded-2xl bg-[#FFF8E6] border border-goldAccent/60 space-y-3">
+              <p class="text-sm font-semibold text-[#5C410C]">
+                Authentication account created, but saving your Firestore student profile encountered an issue.
+              </p>
+              <p class="text-xs text-[#5C410C]">
+                Click below to retry saving your profile without creating a duplicate account.
+              </p>
+              <button
+                id="retry-profile-btn"
+                type="button"
+                class="btn-navy-gradient px-4 py-2 rounded-xl text-white text-xs font-semibold shadow-2xs"
+              >
+                Retry Saving Student Profile
+              </button>
+            </div>
+
+            <!-- Success Box -->
+            <div id="registration-success-box" class="hidden p-5 rounded-2xl bg-[#EDF7F2] border border-[#A8D5BE] space-y-3">
+              <h2 class="text-base font-bold text-[#0F5132]">Account &amp; Profile Created Successfully</h2>
+              <p id="success-details" class="text-sm text-[#1E4632] leading-relaxed"></p>
+              <div class="pt-2 flex flex-wrap gap-3">
+                <a href="./login.html" class="btn-navy-gradient px-5 py-2.5 rounded-xl text-white text-sm font-semibold shadow-sm">
+                  Proceed to Login
+                </a>
+                <a href="../index.html" class="px-4 py-2.5 rounded-xl bg-white border border-[#C6DFD2] text-[#0F5132] text-sm font-semibold hover:bg-[#F5FBF8] transition-colors">
+                  Back to Home
+                </a>
+              </div>
+            </div>
+
+            <form id="register-form" class="space-y-5" novalidate>
+
+              <!-- Full Name (English) -->
+              <div>
+                <label for="fullName" class="block text-sm font-semibold text-charcoal mb-1.5">
+                  Full Name (English) <span class="text-[#842029]">*</span>
+                </label>
+                <input
+                  id="fullName"
+                  name="fullName"
+                  type="text"
+                  required
+                  autocomplete="name"
+                  placeholder="Enter your full name in English"
+                  class="w-full px-4 py-2.5 rounded-xl border border-[#D4CEC0] bg-ivoryWarm/60 text-sm text-charcoal focus:bg-white focus:border-navyDeep focus:outline-none transition-colors"
+                />
+              </div>
+
+              <!-- Arabic Name & Father's Name -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="arabicName" class="block text-sm font-semibold text-charcoal mb-1.5">
+                    Arabic Name (الاسم بالعربية) <span class="text-[#842029]">*</span>
+                  </label>
+                  <input
+                    id="arabicName"
+                    name="arabicName"
+                    type="text"
+                    dir="rtl"
+                    required
+                    placeholder="اكتب اسمك باللغة العربية"
+                    class="font-ar w-full px-4 py-2.5 rounded-xl border border-[#D4CEC0] bg-ivoryWarm/60 text-base text-charcoal focus:bg-white focus:border-navyDeep focus:outline-none transition-colors"
+                  />
+                </div>
+
+                <div>
+                  <label for="fatherName" class="block text-sm font-semibold text-charcoal mb-1.5">
+                    Father's Name <span class="text-[#842029]">*</span>
+                  </label>
+                  <input
+                    id="fatherName"
+                    name="fatherName"
+                    type="text"
+                    required
+                    placeholder="Enter father's full name"
+                    class="w-full px-4 py-2.5 rounded-xl border border-[#D4CEC0] bg-ivoryWarm/60 text-sm text-charcoal focus:bg-white focus:border-navyDeep focus:outline-none transition-colors"
+                  />
+                </div>
+              </div>
+
+              <!-- Email Address -->
+              <div>
+                <label for="email" class="block text-sm font-semibold text-charcoal mb-1.5">
+                  Email Address <span class="text-[#842029]">*</span>
+                </label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  required
+                  autocomplete="email"
+                  placeholder="name@example.com"
+                  class="w-full px-4 py-2.5 rounded-xl border border-[#D4CEC0] bg-ivoryWarm/60 text-sm text-charcoal focus:bg-white focus:border-navyDeep focus:outline-none transition-colors"
+                />
+              </div>
+
+              <!-- Mobile Number -->
+              <div>
+                <label for="mobile" class="block text-sm font-semibold text-charcoal mb-1.5">
+                  Mobile Number <span class="text-[#842029]">*</span>
+                </label>
+                <input
+                  id="mobile"
+                  name="mobile"
+                  type="tel"
+                  required
+                  autocomplete="tel"
+                  placeholder="+91 98765 43210"
+                  class="w-full px-4 py-2.5 rounded-xl border border-[#D4CEC0] bg-ivoryWarm/60 text-sm text-charcoal focus:bg-white focus:border-navyDeep focus:outline-none transition-colors"
+                />
+              </div>
+
+              <!-- Optional Place / City & Preferred Language -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="place" class="block text-sm font-semibold text-charcoal mb-1.5">
+                    Place / City <span class="text-xs font-normal text-slateMuted">(Optional)</span>
+                  </label>
+                  <input
+                    id="place"
+                    name="place"
+                    type="text"
+                    autocomplete="address-level2"
+                    placeholder="e.g., Kozhikode"
+                    class="w-full px-4 py-2.5 rounded-xl border border-[#D4CEC0] bg-ivoryWarm/60 text-sm text-charcoal focus:bg-white focus:border-navyDeep focus:outline-none transition-colors"
+                  />
+                </div>
+
+                <div>
+                  <label for="preferredLanguage" class="block text-sm font-semibold text-charcoal mb-1.5">
+                    Preferred Language <span class="text-xs font-normal text-slateMuted">(Optional)</span>
+                  </label>
+                  <select
+                    id="preferredLanguage"
+                    name="preferredLanguage"
+                    class="w-full px-4 py-2.5 rounded-xl border border-[#D4CEC0] bg-ivoryWarm/60 text-sm text-charcoal focus:bg-white focus:border-navyDeep focus:outline-none transition-colors"
+                  >
+                    <option value="Malayalam" selected>Malayalam (Lessons Medium)</option>
+                    <option value="English">English (UI Preference)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Password & Confirm Password -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="password" class="block text-sm font-semibold text-charcoal mb-1.5">
+                    Password <span class="text-[#842029]">*</span>
+                  </label>
+                  <div class="relative">
+                    <input
+                      id="password"
+                      name="password"
+                      type="password"
+                      required
+                      minlength="6"
+                      autocomplete="new-password"
+                      placeholder="At least 6 characters"
+                      class="w-full px-4 py-2.5 pr-14 rounded-xl border border-[#D4CEC0] bg-ivoryWarm/60 text-sm text-charcoal focus:bg-white focus:border-navyDeep focus:outline-none transition-colors"
+                    />
+                    <button
+                      type="button"
+                      data-toggle-password="password"
+                      class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-slateMuted hover:text-navyDeep px-1.5 py-1"
+                    >
+                      Show
+                    </button>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="confirmPassword" class="block text-sm font-semibold text-charcoal mb-1.5">
+                    Confirm Password <span class="text-[#842029]">*</span>
+                  </label>
+                  <div class="relative">
+                    <input
+                      id="confirmPassword"
+                      name="confirmPassword"
+                      type="password"
+                      required
+                      minlength="6"
+                      autocomplete="new-password"
+                      placeholder="Re-enter password"
+                      class="w-full px-4 py-2.5 pr-14 rounded-xl border border-[#D4CEC0] bg-ivoryWarm/60 text-sm text-charcoal focus:bg-white focus:border-navyDeep focus:outline-none transition-colors"
+                    />
+                    <button
+                      type="button"
+                      data-toggle-password="confirmPassword"
+                      class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-slateMuted hover:text-navyDeep px-1.5 py-1"
+                    >
+                      Show
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Terms & Privacy Policy -->
+              <div class="pt-1">
+                <label class="flex items-start gap-3 cursor-pointer">
+                  <input
+                    id="acceptTerms"
+                    name="acceptTerms"
+                    type="checkbox"
+                    required
+                    class="mt-1 w-4 h-4 rounded border-[#D4CEC0] text-navyDeep focus:ring-navyDeep"
+                  />
+                  <span class="text-xs sm:text-sm text-slateMuted leading-relaxed">
+                    I agree to the <a href="../pages/terms.html" target="_blank" class="text-navyDeep font-semibold underline hover:text-navyRich">Terms and Conditions</a> and <a href="../pages/privacy.html" target="_blank" class="text-navyDeep font-semibold underline hover:text-navyRich">Privacy Policy</a>. <span class="text-[#842029]">*</span>
+                  </span>
+                </label>
+              </div>
+
+              <!-- Submit Button -->
+              <button
+                id="submit-btn"
+                type="submit"
+                class="btn-navy-gradient w-full py-3 px-6 rounded-xl text-white font-semibold text-sm sm:text-base shadow-sm disabled:opacity-60 disabled:cursor-not-allowed"
+              >
+                Create Student Account
+              </button>
+
+              <p class="text-center text-sm text-slateMuted pt-2">
+                Already have an account?
+                <a href="./login.html" class="font-semibold text-navyDeep hover:underline">Sign In</a>
+              </p>
+            </form>
           </div>
         </div>
 
-        <form id="register-form" class="space-y-5" novalidate>
-
-          <!-- Full Name (English) -->
-          <div>
-            <label for="fullName" class="block text-sm font-semibold text-charcoal mb-1.5">
-              Full Name (English) <span class="text-[#842029]">*</span>
-            </label>
-            <input
-              id="fullName"
-              name="fullName"
-              type="text"
-              required
-              autocomplete="name"
-              placeholder="Enter your full name in English"
-              class="w-full px-4 py-2.5 rounded-xl border border-[#D4D1C7] bg-ivoryWarm/50 text-sm text-charcoal focus:bg-white focus:border-emeraldDeep focus:outline-none"
-            />
-          </div>
-
-          <!-- Arabic Name & Father's Name -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label for="arabicName" class="block text-sm font-semibold text-charcoal mb-1.5">
-                Arabic Name (الاسم بالعربية) <span class="text-[#842029]">*</span>
-              </label>
-              <input
-                id="arabicName"
-                name="arabicName"
-                type="text"
-                dir="rtl"
-                required
-                placeholder="اكتب اسمك باللغة العربية"
-                class="font-ar w-full px-4 py-2.5 rounded-xl border border-[#D4D1C7] bg-ivoryWarm/50 text-base text-charcoal focus:bg-white focus:border-emeraldDeep focus:outline-none"
-              />
-            </div>
-
-            <div>
-              <label for="fatherName" class="block text-sm font-semibold text-charcoal mb-1.5">
-                Father's Name <span class="text-[#842029]">*</span>
-              </label>
-              <input
-                id="fatherName"
-                name="fatherName"
-                type="text"
-                required
-                placeholder="Enter father's full name"
-                class="w-full px-4 py-2.5 rounded-xl border border-[#D4D1C7] bg-ivoryWarm/50 text-sm text-charcoal focus:bg-white focus:border-emeraldDeep focus:outline-none"
-              />
-            </div>
-          </div>
-
-          <!-- Email Address -->
-          <div>
-            <label for="email" class="block text-sm font-semibold text-charcoal mb-1.5">
-              Email Address <span class="text-[#842029]">*</span>
-            </label>
-            <input
-              id="email"
-              name="email"
-              type="email"
-              required
-              autocomplete="email"
-              placeholder="name@example.com"
-              class="w-full px-4 py-2.5 rounded-xl border border-[#D4D1C7] bg-ivoryWarm/50 text-sm text-charcoal focus:bg-white focus:border-emeraldDeep focus:outline-none"
-            />
-          </div>
-
-          <!-- Mobile Number -->
-          <div>
-            <label for="mobile" class="block text-sm font-semibold text-charcoal mb-1.5">
-              Mobile Number <span class="text-[#842029]">*</span>
-            </label>
-            <input
-              id="mobile"
-              name="mobile"
-              type="tel"
-              required
-              autocomplete="tel"
-              placeholder="+91 98765 43210"
-              class="w-full px-4 py-2.5 rounded-xl border border-[#D4D1C7] bg-ivoryWarm/50 text-sm text-charcoal focus:bg-white focus:border-emeraldDeep focus:outline-none"
-            />
-          </div>
-
-          <!-- Optional Place / City & Preferred Language -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label for="place" class="block text-sm font-semibold text-charcoal mb-1.5">
-                Place / City <span class="text-xs font-normal text-[#5A605D]">(Optional)</span>
-              </label>
-              <input
-                id="place"
-                name="place"
-                type="text"
-                autocomplete="address-level2"
-                placeholder="e.g., Kozhikode"
-                class="w-full px-4 py-2.5 rounded-xl border border-[#D4D1C7] bg-ivoryWarm/50 text-sm text-charcoal focus:bg-white focus:border-emeraldDeep focus:outline-none"
-              />
-            </div>
-
-            <div>
-              <label for="preferredLanguage" class="block text-sm font-semibold text-charcoal mb-1.5">
-                Preferred Language <span class="text-xs font-normal text-[#5A605D]">(Optional)</span>
-              </label>
-              <select
-                id="preferredLanguage"
-                name="preferredLanguage"
-                class="w-full px-4 py-2.5 rounded-xl border border-[#D4D1C7] bg-ivoryWarm/50 text-sm text-charcoal focus:bg-white focus:border-emeraldDeep focus:outline-none"
-              >
-                <option value="Malayalam" selected>Malayalam (Lessons Medium)</option>
-                <option value="English">English (UI Preference)</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- Password -->
-          <div>
-            <label for="password" class="block text-sm font-semibold text-charcoal mb-1.5">
-              Password <span class="text-[#842029]">*</span>
-            </label>
-            <div class="relative">
-              <input
-                id="password"
-                name="password"
-                type="password"
-                required
-                minlength="6"
-                autocomplete="new-password"
-                placeholder="At least 6 characters"
-                class="w-full px-4 py-2.5 pr-12 rounded-xl border border-[#D4D1C7] bg-ivoryWarm/50 text-sm text-charcoal focus:bg-white focus:border-emeraldDeep focus:outline-none"
-              />
-              <button
-                type="button"
-                data-toggle-password="password"
-                class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-[#5A605D] hover:text-emeraldDeep px-1.5 py-1"
-              >
-                Show
-              </button>
-            </div>
-          </div>
-
-          <!-- Confirm Password -->
-          <div>
-            <label for="confirmPassword" class="block text-sm font-semibold text-charcoal mb-1.5">
-              Confirm Password <span class="text-[#842029]">*</span>
-            </label>
-            <div class="relative">
-              <input
-                id="confirmPassword"
-                name="confirmPassword"
-                type="password"
-                required
-                minlength="6"
-                autocomplete="new-password"
-                placeholder="Re-enter your password"
-                class="w-full px-4 py-2.5 pr-12 rounded-xl border border-[#D4D1C7] bg-ivoryWarm/50 text-sm text-charcoal focus:bg-white focus:border-emeraldDeep focus:outline-none"
-              />
-              <button
-                type="button"
-                data-toggle-password="confirmPassword"
-                class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-[#5A605D] hover:text-emeraldDeep px-1.5 py-1"
-              >
-                Show
-              </button>
-            </div>
-          </div>
-
-          <!-- Terms & Privacy Policy -->
-          <div class="pt-1">
-            <label class="flex items-start gap-3 cursor-pointer">
-              <input
-                id="acceptTerms"
-                name="acceptTerms"
-                type="checkbox"
-                required
-                class="mt-1 w-4 h-4 rounded border-[#C6C2B6] text-emeraldDeep focus:ring-emeraldDeep"
-              />
-              <span class="text-xs sm:text-sm text-[#4A4F4D] leading-relaxed">
-                I agree to the <a href="../pages/terms.html" target="_blank" class="text-emeraldDeep font-semibold underline">Terms and Conditions</a> and <a href="../pages/privacy.html" target="_blank" class="text-emeraldDeep font-semibold underline">Privacy Policy</a>. <span class="text-[#842029]">*</span>
-              </span>
-            </label>
-          </div>
-
-          <!-- Submit Button -->
-          <button
-            id="submit-btn"
-            type="submit"
-            class="w-full py-3 px-6 rounded-xl bg-emeraldDeep hover:bg-forestGreen text-white font-semibold text-sm sm:text-base shadow-sm transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
-          >
-            Create Student Account
-          </button>
-
-          <p class="text-center text-sm text-[#4A4F4D] pt-2">
-            Already have an account?
-            <a href="./login.html" class="font-semibold text-emeraldDeep hover:underline">Sign In</a>
-          </p>
-        </form>
       </div>
     </div>
   </main>
 
-  <footer class="bg-white border-t border-[#E4E2DA] py-6 text-center text-xs text-[#5A605D]">
-    <p>&copy; <span id="year"></span> <span data-brand-name>Islamic Learning Academy</span> • Interface in English • Lessons in Malayalam</p>
+  <!-- Shared Public Footer -->
+  <footer class="bg-gradient-to-b from-navyDeep to-navyDark text-white border-t border-navyRich/40 py-7 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/80">
+      <div class="flex items-center gap-2.5">
+        <div class="w-7 h-7 rounded-full bg-white ring-1 ring-goldSoft/40 flex items-center justify-center overflow-hidden shrink-0">
+          <img
+            src="../Nuriqra.png"
+            alt="Nuriqra Academy Logo"
+            class="w-full h-full object-contain p-0.5"
+            onerror="this.onerror=null; this.src='../Mainwhitelogo.png';"
+          />
+        </div>
+        <p>&copy; <span id="year"></span> <span data-brand-name>Nuriqra Academy</span> • Interface in English • Lessons in Malayalam</p>
+      </div>
+      <div class="flex items-center gap-4 text-goldSoft/90 font-medium">
+        <a href="../pages/privacy.html" class="hover:text-goldSoft transition-colors">Privacy Policy</a>
+        <span>•</span>
+        <a href="../pages/terms.html" class="hover:text-goldSoft transition-colors">Terms &amp; Conditions</a>
+      </div>
+    </div>
   </footer>
 
   <script type="module">
@@ -343,8 +483,12 @@
     import { registerStudentAccount, mapAuthError } from "../assets/js/services/auth-service.js";
     import { createOrEnsureStudentProfile } from "../assets/js/services/user-service.js";
 
+    const configuredName = (SITE_SETTINGS && SITE_SETTINGS.academyName || '').trim();
+    const academyName = (!configuredName || configuredName === 'Islamic Learning Academy')
+      ? 'Nuriqra Academy'
+      : configuredName;
     document.querySelectorAll("[data-brand-name]").forEach((el) => {
-      el.textContent = SITE_SETTINGS.academyName;
+      el.textContent = academyName;
     });
     document.getElementById("year").textContent = new Date().getFullYear();
 
@@ -369,7 +513,7 @@
     let pendingProfileRecovery = null;
 
     function showError(message) {
-      feedbackEl.className = "mb-6 p-4 rounded-xl text-sm border bg-[#FDF4F4] border-[#E5B8B8] text-[#7A2020]";
+      feedbackEl.className = "mb-6 p-4 rounded-xl text-sm border bg-[#FDF6F6] border-[#E2B8B8] text-[#7A2020]";
       feedbackEl.textContent = message;
       feedbackEl.classList.remove("hidden");
     }
