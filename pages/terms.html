@@ -1,63 +1,289 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Terms &amp; Conditions — Islamic Learning Academy</title>
+  <title>Terms &amp; Conditions — Nuriqra Academy</title>
+  <meta name="description" content="Terms and Conditions for Nuriqra Academy (education.cltnorth.in), covering enrollment, conditional refund policy, scholarships, intellectual property, and Ijazah certification." />
+
+  <!-- Matching SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2300234E'/%3E%3Cstop offset='100%25' stop-color='%2300142E'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23F4E3AD' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='32' r='8' fill='none' stroke='%23F4E3AD' stroke-width='2'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            emeraldDeep: '#145A40',
-            ivoryWarm: '#FAF9F6',
-            goldMuted: '#D6A641',
-            charcoal: '#292929',
+            navyDeep: '#00234E',
+            navyRich: '#08346B',
+            navyDark: '#00142E',
+            ivoryWarm: '#FAF8F3',
+            ivorySoft: '#F2EFE8',
+            goldSoft: '#F4E3AD',
+            goldAccent: '#D8B45A',
+            charcoal: '#0F1C2E',
+            slateMuted: '#4D5D73',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 4px 20px -2px rgba(0, 35, 78, 0.06)',
+            card: '0 10px 30px -5px rgba(0, 35, 78, 0.08), 0 4px 10px -3px rgba(0, 35, 78, 0.03)',
           }
         }
       }
     };
   </script>
+
+  <style>
+    body {
+      background-color: #FAF8F3;
+      color: #0F1C2E;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4 {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+    .islamic-geo-bg {
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(0, 35, 78, 0.05) 0%, transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(216, 180, 90, 0.14) 0%, transparent 50%),
+        url("data:image/svg+xml,%3Csvg width='84' height='84' viewBox='0 0 84 84' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%2300234E' stroke-opacity='0.04' stroke-width='1'%3E%3Crect x='24' y='24' width='36' height='36'/%3E%3Crect x='24' y='24' width='36' height='36' transform='rotate(45 42 42)'/%3E%3Ccircle cx='42' cy='42' r='11'/%3E%3C/g%3E%3C/svg%3E");
+    }
+    .islamic-geo-dark {
+      background-image: url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23F4E3AD' stroke-opacity='0.09' stroke-width='1'%3E%3Crect x='20' y='20' width='32' height='32'/%3E%3Crect x='20' y='20' width='32' height='32' transform='rotate(45 36 36)'/%3E%3C/g%3E%3C/svg%3E");
+    }
+    .btn-navy-gradient {
+      background: linear-gradient(135deg, #08346B 0%, #00234E 55%, #00142E 100%);
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .btn-navy-gradient:hover {
+      background: linear-gradient(135deg, #0D4285 0%, #052D5E 55%, #001A3B 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 25px -5px rgba(0, 35, 78, 0.35);
+    }
+    :focus-visible {
+      outline: 2px solid #D8B45A;
+      outline-offset: 2px;
+    }
+  </style>
 </head>
-<body class="bg-ivoryWarm text-charcoal antialiased min-h-screen flex flex-col">
-  <header class="bg-white border-b border-[#E4E2DA]">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <a href="../index.html" class="font-bold text-base sm:text-lg text-charcoal" data-brand-name>Islamic Learning Academy</a>
-      <a href="../index.html" class="text-sm font-semibold text-emeraldDeep hover:underline">Back to Home</a>
+<body class="antialiased min-h-screen flex flex-col islamic-geo-bg selection:bg-navyDeep selection:text-goldSoft">
+
+  <!-- TOP NAVIGATION HEADER -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E2DDD2]/90 shadow-[0_2px_12px_rgba(0,35,78,0.04)]">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3">
+      <a href="../index.html" class="flex items-center gap-2.5 min-w-0 group rounded-xl focus:outline-none" aria-label="Nuriqra Academy Home">
+        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white flex items-center justify-center shrink-0 shadow-xs ring-1 ring-navyDeep/15 overflow-hidden group-hover:scale-105 transition-transform duration-300">
+          <img
+            src="../Nuriqra.png"
+            alt="Nuriqra Academy Logo"
+            class="w-full h-full object-contain p-0.5"
+            onerror="this.onerror=null; this.src='../Mainwhitelogo.png';"
+          />
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span class="font-display font-extrabold text-sm sm:text-base text-charcoal leading-tight tracking-tight truncate group-hover:text-navyDeep transition-colors">
+            Nuriqra Academy
+          </span>
+          <span class="text-[9px] sm:text-[10px] font-semibold text-navyDeep/80 tracking-wider uppercase truncate">
+            Authorized Ijazah Studies
+          </span>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <a href="./privacy.html" class="hidden sm:inline-flex items-center justify-center h-8 px-3 text-xs font-semibold text-navyDeep hover:bg-navyDeep/5 rounded-lg transition-colors">
+          Privacy Policy
+        </a>
+        <a href="../index.html" aria-label="Back to Home" title="Back to Home" class="inline-flex items-center justify-center p-1.5 text-black hover:opacity-70 transition-opacity">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+          </svg>
+        </a>
+      </div>
     </div>
   </header>
 
-  <main class="flex-1 max-w-4xl mx-auto px-4 sm:px-6 py-12">
-    <div class="bg-white rounded-2xl border border-[#E4E2DA] p-6 sm:p-10 space-y-6">
-      <div class="inline-block px-3 py-1 rounded-full bg-[#FFF8E6] border border-goldMuted/60 text-xs font-semibold text-[#5C410C]">
-        Draft Template — Customize with Official Legal Text Before Public Launch
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-9 space-y-6 relative z-10">
+
+    <!-- Compact Page Hero Banner -->
+    <section class="rounded-2xl sm:rounded-3xl bg-gradient-to-br from-navyRich via-navyDeep to-navyDark islamic-geo-dark text-white p-5 sm:p-8 shadow-card ring-1 ring-goldSoft/25 relative overflow-hidden">
+      <img
+        src="../Logowhite.png"
+        alt=""
+        aria-hidden="true"
+        class="hidden sm:block absolute -right-6 -bottom-6 w-40 h-40 object-contain opacity-10 pointer-events-none select-none"
+        onerror="this.style.display='none';"
+      />
+      <div class="relative z-10 space-y-2">
+        <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 border border-goldSoft/25 text-goldSoft text-[10px] sm:text-xs font-bold tracking-wider uppercase">
+          <span class="w-1.5 h-1.5 rounded-full bg-goldSoft"></span>
+          <span>Academic &amp; Platform Agreement</span>
+        </div>
+        <h1 class="text-xl sm:text-3xl font-extrabold text-white tracking-tight">
+          Terms &amp; Conditions
+        </h1>
+        <p class="text-xs sm:text-sm text-white/85 max-w-2xl leading-relaxed">
+          Please read these Terms &amp; Conditions carefully before registering for courses, applying for scholarships, or accessing study materials at <strong class="text-goldSoft">Nuriqra Academy</strong>.
+        </p>
+        <p class="text-[11px] sm:text-xs text-white/70 pt-0.5">
+          Effective Date: <span class="font-semibold text-white">December 2026</span> • Jurisdiction: <span class="font-semibold text-white">Kozhikode, Kerala</span>
+        </p>
       </div>
-      <h1 class="text-2xl sm:text-3xl font-bold">Terms and Conditions</h1>
-      <section class="space-y-2">
-        <h2 class="text-lg font-bold">1. Student Accounts</h2>
-        <p class="text-sm text-[#4A4F4D] leading-relaxed">
-          Students must provide accurate registration details and maintain the confidentiality of their login credentials. Each student account is for individual educational use only.
+    </section>
+
+    <!-- Terms Content Card -->
+    <article class="bg-white rounded-2xl sm:rounded-3xl border border-[#E2DDD2] p-5 sm:p-8 shadow-card space-y-6 text-xs sm:text-sm text-slateMuted leading-relaxed">
+      <div class="w-12 h-1 bg-gradient-to-r from-goldAccent to-goldSoft rounded-full"></div>
+
+      <!-- 1. Acceptance & Student Account -->
+      <section class="space-y-2.5">
+        <h2 class="text-base sm:text-lg font-bold text-charcoal flex items-center gap-2.5">
+          <span class="w-6 h-6 rounded-md bg-navyDeep/10 text-navyDeep text-[11px] font-extrabold flex items-center justify-center shrink-0">01</span>
+          <span>Acceptance &amp; Student Account Eligibility</span>
+        </h2>
+        <p>
+          By creating an account or accessing <strong class="text-charcoal">Nuriqra Academy</strong> (<span class="text-navyDeep font-medium">education.cltnorth.in</span>), you agree to abide by these Terms &amp; Conditions.
+        </p>
+        <ul class="space-y-2 pl-1">
+          <li class="flex items-start gap-2.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-goldAccent mt-1.5 shrink-0"></span>
+            <span><strong class="text-charcoal">Accurate Identity:</strong> Students must register with their true and accurate full name, as this name will be printed on official Ijazah documents and completion certificates.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-goldAccent mt-1.5 shrink-0"></span>
+            <span><strong class="text-charcoal">Account Confidentiality:</strong> Each student account is strictly personal. Sharing login credentials or course access with unauthorized individuals is prohibited and may result in account suspension.</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 2. Course Enrollment, Payments & Refund Policy -->
+      <section class="space-y-2.5 pt-5 border-t border-[#ECE7DC]">
+        <h2 class="text-base sm:text-lg font-bold text-charcoal flex items-center gap-2.5">
+          <span class="w-6 h-6 rounded-md bg-navyDeep/10 text-navyDeep text-[11px] font-extrabold flex items-center justify-center shrink-0">02</span>
+          <span>Course Enrollment, Payments &amp; Refund Policy</span>
+        </h2>
+        <ul class="space-y-2 pl-1">
+          <li class="flex items-start gap-2.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-navyDeep mt-1.5 shrink-0"></span>
+            <span><strong class="text-charcoal">Payment Verification:</strong> Course access is granted after verification of the submitted UPI transaction reference number, paid amount, and date. Submitting fabricated or invalid payment references will lead to immediate rejection and account termination.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-navyDeep mt-1.5 shrink-0"></span>
+            <span><strong class="text-charcoal">Conditional Refund Policy:</strong> As a general rule, course fees are non-refundable once enrollment is approved and digital course materials are accessed. However, if a student submits a valid and genuine reason (such as accidental duplicate payment or inability to continue due to verified exceptional circumstances), the academy administration will review the request and process an appropriate refund upon verification.</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 3. Scholarship Terms -->
+      <section class="space-y-2 pt-5 border-t border-[#ECE7DC]">
+        <h2 class="text-base sm:text-lg font-bold text-charcoal flex items-center gap-2.5">
+          <span class="w-6 h-6 rounded-md bg-navyDeep/10 text-navyDeep text-[11px] font-extrabold flex items-center justify-center shrink-0">03</span>
+          <span>Scholarship Applications</span>
+        </h2>
+        <p>
+          Scholarships at Nuriqra Academy are open to anyone facing financial constraints. Applicants must upload a clear, authentic image of their <strong class="text-charcoal">Income Certificate</strong> during enrollment. Any submission of forged, altered, or misleading documents will result in immediate cancellation of the scholarship and permanent disqualification from the portal. Approval decisions remain at the sole discretion of the Academy Admissions Committee.
         </p>
       </section>
-      <section class="space-y-2">
-        <h2 class="text-lg font-bold">2. Course Enrollment &amp; Verification</h2>
-        <p class="text-sm text-[#4A4F4D] leading-relaxed">
-          Submitting a UPI payment reference or a scholarship application places the request in a pending review state. Course access is granted only after an authorized administrator verifies the payment or approves the scholarship application.
+
+      <!-- 4. Intellectual Property Rights -->
+      <section class="space-y-2 pt-5 border-t border-[#ECE7DC]">
+        <h2 class="text-base sm:text-lg font-bold text-charcoal flex items-center gap-2.5">
+          <span class="w-6 h-6 rounded-md bg-navyDeep/10 text-navyDeep text-[11px] font-extrabold flex items-center justify-center shrink-0">04</span>
+          <span>Intellectual Property &amp; Course Materials</span>
+        </h2>
+        <p>
+          All video lectures, audio recordings, structured study notes, downloadable PDFs, curriculum outlines, and the <strong class="text-charcoal">Nuriqra Academy</strong> name and emblems are the exclusive intellectual property of Nuriqra Academy and its authorized faculties. Materials are provided strictly for personal educational study. Re-uploading, distributing, selling, or publicly broadcasting any course content without written permission is strictly prohibited.
         </p>
       </section>
-      <section class="space-y-2">
-        <h2 class="text-lg font-bold">3. Intellectual Property &amp; Course Materials</h2>
-        <p class="text-sm text-[#4A4F4D] leading-relaxed">
-          All video lessons, PDF notes, and course materials provided within the Student Portal are for personal study by enrolled students and may not be redistributed, downloaded for commercial sharing, or published publicly without written permission.
+
+      <!-- 5. Ijazah & Certification Rules -->
+      <section class="space-y-2 pt-5 border-t border-[#ECE7DC]">
+        <h2 class="text-base sm:text-lg font-bold text-charcoal flex items-center gap-2.5">
+          <span class="w-6 h-6 rounded-md bg-navyDeep/10 text-navyDeep text-[11px] font-extrabold flex items-center justify-center shrink-0">05</span>
+          <span>Ijazah &amp; Certificate Issuance</span>
+        </h2>
+        <p>
+          Official <strong class="text-charcoal">Ijazah</strong> and completion certificates are awarded only to students who fulfill all required modules, assessments, and academic standards set by the supervising faculty. Each certificate carries a unique verification code verifiable via our official portal. Nuriqra Academy reserves the right to <strong class="text-charcoal">revoke</strong> any issued certificate or Ijazah if academic dishonesty, misrepresentation, or breach of these terms is subsequently discovered.
         </p>
       </section>
-    </div>
+
+      <!-- 6. Governing Law & Jurisdiction -->
+      <section class="space-y-2.5 pt-5 border-t border-[#ECE7DC]">
+        <h2 class="text-base sm:text-lg font-bold text-charcoal flex items-center gap-2.5">
+          <span class="w-6 h-6 rounded-md bg-navyDeep/10 text-navyDeep text-[11px] font-extrabold flex items-center justify-center shrink-0">06</span>
+          <span>Governing Law &amp; Jurisdiction</span>
+        </h2>
+        <p>
+          These Terms &amp; Conditions shall be governed by and construed in accordance with the laws of India. Any disputes, claims, or legal proceedings arising out of or relating to the use of Nuriqra Academy services shall be subject to the exclusive jurisdiction of the competent courts in <strong class="text-charcoal">Kozhikode, Kerala</strong>.
+        </p>
+        <div class="p-3.5 sm:p-4 rounded-xl bg-ivoryWarm border border-[#E2DDD2] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
+          <div>
+            <span class="font-bold text-charcoal block">Questions regarding these Terms?</span>
+            <span class="text-slateMuted">Reach our Admissions &amp; Support Desk anytime.</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 font-semibold text-navyDeep">
+            <a href="mailto:Support@education.cltnorth.in" class="underline hover:text-navyRich break-all">Support@education.cltnorth.in</a>
+            <span class="hidden sm:inline">•</span>
+            <a href="tel:+919446220670" class="hover:underline">+91 9446220670</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Navigation Actions -->
+      <div class="pt-5 border-t border-[#ECE7DC] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
+        <a href="../index.html" class="btn-navy-gradient inline-flex items-center justify-center gap-2 h-10 px-5 rounded-xl text-white font-semibold text-xs sm:text-sm shadow-sm">
+          <svg class="w-4 h-4 text-goldSoft" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+          </svg>
+          <span>Back to Home</span>
+        </a>
+        <a href="./privacy.html" class="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-xl bg-ivoryWarm hover:bg-ivorySoft text-charcoal border border-[#D4CEC0] font-semibold text-xs sm:text-sm transition-colors">
+          <span>Privacy Policy</span>
+          <svg class="w-4 h-4 text-navyDeep" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+        </a>
+      </div>
+
+    </article>
   </main>
 
-  <script type="module">
-    import { SITE_SETTINGS } from "../assets/js/firebase-config.js";
-    document.querySelectorAll("[data-brand-name]").forEach((el) => el.textContent = SITE_SETTINGS.academyName);
+  <!-- FOOTER -->
+  <footer class="bg-gradient-to-b from-navyDeep to-navyDark text-white border-t border-navyRich/40 mt-auto">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-5 sm:py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] sm:text-xs text-white/80 text-center sm:text-left">
+      <div class="flex items-center justify-center sm:justify-start gap-2">
+        <img
+          src="../Nuriqra.png"
+          alt="Nuriqra Academy"
+          class="w-6 h-6 rounded-full bg-white p-0.5 object-contain shrink-0"
+          onerror="this.style.display='none';"
+        />
+        <span>&copy; <span id="current-year">2026</span> <strong class="text-white">Nuriqra Academy</strong>. All rights reserved.</span>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+        <a href="../index.html" class="hover:text-goldSoft transition-colors">Home</a>
+        <a href="./privacy.html" class="hover:text-goldSoft transition-colors">Privacy Policy</a>
+        <a href="./terms.html" class="text-goldSoft font-semibold">Terms &amp; Conditions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('current-year').textContent = String(new Date().getFullYear());
   </script>
 </body>
 </html>
