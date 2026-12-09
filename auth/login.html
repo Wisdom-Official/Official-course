@@ -1,75 +1,141 @@
+
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
   <!-- FILE PATH: auth/login.html -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Student Login — Islamic Learning Academy</title>
-  <meta name="description" content="Sign in to your Islamic Learning Academy student account or reset your password." />
+  <title>Student Login — Nuriqra Academy</title>
+  <meta name="description" content="Sign in to your Nuriqra Academy student account or reset your password." />
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23145A40'/%3E%3Crect x='18' y='18' width='28' height='28' fill='none' stroke='%23D6A641' stroke-width='3'/%3E%3Crect x='18' y='18' width='28' height='28' transform='rotate(45 32 32)' fill='none' stroke='%23D6A641' stroke-width='3'/%3E%3C/svg%3E" />
+  <!-- SVG Favicon matching index.html -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2300234E'/%3E%3Cstop offset='100%25' stop-color='%2300142E'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23F4E3AD' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='32' r='8' fill='none' stroke='%23F4E3AD' stroke-width='2'/%3E%3C/svg%3E" />
 
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            emeraldDeep: '#145A40',
-            forestGreen: '#1B5E20',
-            ivoryWarm: '#FAF9F6',
-            goldMuted: '#D6A641',
-            charcoal: '#292929',
+            navyDeep: '#00234E',
+            navyRich: '#08346B',
+            navyDark: '#00142E',
+            ivoryWarm: '#FAF8F3',
+            ivorySoft: '#F2EFE8',
+            goldSoft: '#F4E3AD',
+            goldAccent: '#D8B45A',
+            charcoal: '#0F1C2E',
+            slateMuted: '#4D5D73',
           },
           fontFamily: {
             sans: ['Inter', 'system-ui', 'sans-serif'],
             display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
           },
           boxShadow: {
-            card: '0 2px 10px rgba(20, 90, 64, 0.06)',
+            soft: '0 4px 20px -2px rgba(0, 35, 78, 0.06)',
+            card: '0 10px 30px -5px rgba(0, 35, 78, 0.08), 0 4px 10px -3px rgba(0, 35, 78, 0.03)',
+            goldGlow: '0 8px 24px -4px rgba(216, 180, 90, 0.35)',
           }
         }
       }
     };
   </script>
   <style>
+    :root {
+      --color-primary: #00234E;
+      --color-primary-dark: #00142E;
+      --color-bg-page: #FAF8F3;
+      --color-bg-surface: #FFFFFF;
+      --color-accent: #D8B45A;
+      --color-accent-light: #F4E3AD;
+      --color-text-primary: #0F1C2E;
+      --color-text-muted: #4D5D73;
+      --color-border: #E2DDD2;
+    }
+
     body {
-      background-color: #FAF9F6;
-      color: #292929;
+      background-color: var(--color-bg-page);
+      color: var(--color-text-primary);
       font-family: 'Inter', system-ui, sans-serif;
       overflow-x: hidden;
     }
+
     h1, h2, h3 {
       font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
     }
+
     :focus-visible {
-      outline: 2px solid #D6A641;
+      outline: 2px solid var(--color-accent);
       outline-offset: 2px;
+    }
+
+    .islamic-geo-bg {
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(0, 35, 78, 0.06) 0%, transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(216, 180, 90, 0.14) 0%, transparent 50%),
+        url("data:image/svg+xml,%3Csvg width='84' height='84' viewBox='0 0 84 84' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%2300234E' stroke-opacity='0.045' stroke-width='1'%3E%3Crect x='24' y='24' width='36' height='36'/%3E%3Crect x='24' y='24' width='36' height='36' transform='rotate(45 42 42)'/%3E%3Ccircle cx='42' cy='42' r='11'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .islamic-geo-dark {
+      background-image: url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23F4E3AD' stroke-opacity='0.09' stroke-width='1'%3E%3Crect x='20' y='20' width='32' height='32'/%3E%3Crect x='20' y='20' width='32' height='32' transform='rotate(45 36 36)'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .btn-navy-gradient {
+      background: linear-gradient(135deg, #08346B 0%, #00234E 55%, #00142E 100%);
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .btn-navy-gradient:hover:not(:disabled) {
+      background: linear-gradient(135deg, #0D4285 0%, #052D5E 55%, #001A3B 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 25px -5px rgba(0, 35, 78, 0.35);
+    }
+
+    .btn-gold-gradient {
+      background: linear-gradient(135deg, #F4E3AD 0%, #DFBC63 55%, #C9A143 100%);
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .btn-gold-gradient:hover:not(:disabled) {
+      background: linear-gradient(135deg, #F8EBC0 0%, #E7C673 55%, #D2AA4B 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 25px -5px rgba(216, 180, 90, 0.45);
     }
   </style>
 </head>
-<body class="antialiased min-h-screen flex flex-col">
+<body class="antialiased min-h-screen flex flex-col selection:bg-navyDeep selection:text-goldSoft">
 
-  <!-- Header -->
-  <header class="bg-white border-b border-[#E4E2DA]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <a href="../index.html" class="flex items-center gap-2.5 rounded-lg">
-        <div class="w-9 h-9 rounded-xl bg-emeraldDeep flex items-center justify-center text-goldMuted">
-          <svg class="w-5 h-5" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-            <rect x="7" y="7" width="18" height="18" stroke="currentColor" stroke-width="1.8" />
-            <rect x="7" y="7" width="18" height="18" transform="rotate(45 16 16)" stroke="currentColor" stroke-width="1.8" />
-          </svg>
+  <!-- Shared Public Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E2DDD2]/90 shadow-[0_2px_15px_rgba(0,35,78,0.04)]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <a href="../index.html" class="flex items-center gap-2.5 sm:gap-3.5 min-w-0 group rounded-xl focus:outline-none" aria-label="Nuriqra Academy Home">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white flex items-center justify-center shrink-0 shadow-xs ring-1 ring-navyDeep/15 overflow-hidden group-hover:scale-105 transition-transform duration-300">
+          <img
+            src="../Nuriqra.png"
+            alt="Nuriqra Academy Logo"
+            class="w-full h-full object-contain p-0.5"
+            onerror="this.onerror=null; this.src='../Mainwhitelogo.png';"
+          />
         </div>
-        <span data-brand-name class="font-display font-bold text-base sm:text-lg text-charcoal">Islamic Learning Academy</span>
+        <div class="flex flex-col min-w-0">
+          <span data-brand-name class="font-display font-extrabold text-base sm:text-lg text-charcoal leading-tight tracking-tight truncate group-hover:text-navyDeep transition-colors">
+            Nuriqra Academy
+          </span>
+          <span class="text-[10px] sm:text-[11px] font-semibold text-navyDeep/80 tracking-wider uppercase mt-0.5 truncate">
+            Authorized Ijazah Studies
+          </span>
+        </div>
       </a>
 
-      <div class="flex items-center gap-3">
-        <a href="../index.html" class="text-sm font-medium text-[#4A4F4D] hover:text-emeraldDeep hidden sm:inline">Home</a>
-        <a href="./register.html" class="px-4 py-2 rounded-xl bg-emeraldDeep hover:bg-forestGreen text-white text-sm font-semibold transition-colors">
+      <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
+        <a href="../index.html" class="inline-flex items-center justify-center h-10 px-3.5 text-sm font-semibold text-navyDeep hover:bg-navyDeep/5 rounded-xl transition-colors hidden sm:inline-flex">
+          Home
+        </a>
+        <a href="./register.html" class="btn-navy-gradient inline-flex items-center justify-center h-10 px-4 sm:px-5 rounded-xl text-white text-sm font-semibold shadow-sm">
           Get Started
         </a>
       </div>
@@ -77,159 +143,207 @@
   </header>
 
   <!-- Main Content -->
-  <main class="flex-1 py-10 sm:py-14 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-md mx-auto">
+  <main class="flex-1 islamic-geo-bg py-10 sm:py-16 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+    <div class="absolute -top-24 -left-24 w-96 h-96 bg-navyDeep/5 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
+    <div class="absolute -bottom-24 right-0 w-96 h-96 bg-goldSoft/25 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
 
-      <div class="text-center mb-8">
-        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emeraldDeep/10 text-emeraldDeep text-xs font-semibold">
-          <span class="w-2 h-2 rounded-full bg-goldMuted"></span>
-          <span>Single-Device Protected Login</span>
-        </span>
-        <h1 class="mt-3 text-2xl sm:text-3xl font-bold text-charcoal">Student Sign In</h1>
-        <p class="mt-2 text-sm text-[#4A4F4D]">
-          Signing in here will automatically sign out any other active device on your account.
-        </p>
-      </div>
+    <div class="max-w-5xl mx-auto relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
 
-      <div class="bg-white rounded-2xl border border-[#E4E2DA] p-6 sm:p-8 shadow-card">
+        <!-- Left Brand Showcase Panel (Matching Hero Visual Card from index.html) -->
+        <div class="hidden lg:block lg:col-span-5">
+          <div class="relative bg-white/95 backdrop-blur-sm rounded-3xl border border-[#E2DDD2] p-6 shadow-card">
+            <div class="w-16 h-1 bg-gradient-to-r from-goldAccent to-goldSoft rounded-full mb-4"></div>
 
-        <!-- Feedback Alert -->
-        <div id="auth-feedback" class="hidden mb-5 p-4 rounded-xl text-sm border" role="alert" aria-live="polite"></div>
-
-        <!-- Active Session Panel -->
-        <div id="active-session-panel" class="hidden space-y-4">
-          <div class="p-4 rounded-xl bg-ivoryWarm border border-[#E4E2DA] space-y-1.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-bold uppercase tracking-wider text-emeraldDeep">Authenticated Session</span>
-              <span id="verified-badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full"></span>
+            <div class="aspect-[4/3] rounded-2xl bg-gradient-to-br from-navyRich via-navyDeep to-navyDark islamic-geo-dark p-6 flex flex-col items-center justify-center text-center relative overflow-hidden shadow-inner ring-1 ring-inset ring-goldSoft/20">
+              <img
+                src="../Mainbluelogo.png"
+                alt="Nuriqra Academy Emblem"
+                class="w-36 h-36 object-contain drop-shadow-lg rounded-2xl"
+                onerror="this.onerror=null; this.src='../Logowhite.png';"
+              />
+              <p class="mt-3 text-[11px] tracking-[0.2em] uppercase text-goldSoft font-bold">
+                Student Portal Access
+              </p>
+              <p class="text-xs sm:text-sm text-white/95 font-medium mt-0.5">
+                Madinah &amp; Masjid al-Haram Lineage
+              </p>
             </div>
-            <p id="session-user-name" class="text-base font-bold text-charcoal"></p>
-            <p id="session-user-email" class="text-xs text-[#4A4F4D]"></p>
-            <p id="session-user-role" class="text-xs text-[#5A605D]"></p>
-          </div>
 
-          <!-- Email Verification Prompt if unverified -->
-          <div id="unverified-notice" class="hidden p-4 rounded-xl bg-[#FFF8E6] border border-goldMuted/60 space-y-3">
-            <p class="text-xs sm:text-sm text-[#5C410C] leading-relaxed">
-              Your email address has not been verified yet. Please click the verification link sent to your email, then refresh your status.
-            </p>
-            <div class="flex flex-wrap gap-2">
-              <button id="refresh-verification-btn" type="button" class="px-3.5 py-2 rounded-xl bg-emeraldDeep text-white text-xs font-semibold hover:bg-forestGreen transition-colors">
-                I've Verified — Refresh Status
-              </button>
-              <button id="resend-verification-btn" type="button" class="px-3.5 py-2 rounded-xl bg-white border border-[#D4D1C7] text-charcoal text-xs font-semibold hover:bg-ivoryWarm transition-colors">
-                Resend Verification Email
-              </button>
+            <div class="mt-5 space-y-3 pt-4 border-t border-[#ECE7DC]">
+              <div class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-lg bg-navyDeep/10 text-navyDeep flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                  </svg>
+                </span>
+                <div>
+                  <p class="text-xs font-bold text-charcoal">Single-Device Session Security</p>
+                  <p class="text-xs text-slateMuted mt-0.5 leading-relaxed">
+                    Your lessons, study PDFs, and Ijazah progress are protected to one active device at a time.
+                  </p>
+                </div>
+              </div>
             </div>
-          </div>
-
-          <div class="flex flex-col sm:flex-row gap-3 pt-1">
-            <a
-              href="../student/index.html"
-              class="flex-1 text-center py-2.5 px-4 rounded-xl bg-emeraldDeep hover:bg-forestGreen text-white text-sm font-semibold transition-colors"
-            >
-              Continue to Student Portal
-            </a>
-            <button
-              id="logout-btn"
-              type="button"
-              class="py-2.5 px-4 rounded-xl border border-[#D4D1C7] hover:bg-ivoryWarm text-charcoal text-sm font-semibold transition-colors"
-            >
-              Logout
-            </button>
           </div>
         </div>
 
-        <!-- Login Form -->
-        <form id="login-form" class="space-y-5" novalidate>
-          <div>
-            <label for="loginEmail" class="block text-sm font-semibold text-charcoal mb-1.5">
-              Email Address
-            </label>
-            <input
-              id="loginEmail"
-              name="email"
-              type="email"
-              required
-              autocomplete="email"
-              placeholder="name@example.com"
-              class="w-full px-4 py-2.5 rounded-xl border border-[#D4D1C7] bg-ivoryWarm/50 text-sm text-charcoal focus:bg-white focus:border-emeraldDeep focus:outline-none"
-            />
+        <!-- Right Login Form Card -->
+        <div class="lg:col-span-7 max-w-md w-full mx-auto">
+          <div class="text-center lg:text-left mb-6">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-navyDeep/10 text-navyDeep border border-navyDeep/15 text-xs font-bold">
+              <span class="w-2 h-2 rounded-full bg-goldAccent"></span>
+              <span>Single-Device Protected Login</span>
+            </span>
+            <h1 class="mt-3 text-2xl sm:text-3xl font-extrabold text-charcoal tracking-tight">Student Sign In</h1>
+            <p class="mt-1.5 text-sm text-slateMuted leading-relaxed">
+              Signing in here will automatically sign out any other active device on your account.
+            </p>
           </div>
 
-          <div>
-            <div class="flex items-center justify-between mb-1.5">
-              <label for="loginPassword" class="block text-sm font-semibold text-charcoal">
-                Password
-              </label>
-              <button
-                id="forgot-password-btn"
-                type="button"
-                class="text-xs font-semibold text-emeraldDeep hover:underline"
-              >
-                Forgot password?
-              </button>
+          <div class="bg-white rounded-3xl border border-[#E2DDD2] p-6 sm:p-8 shadow-card relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-navyDeep via-goldAccent to-navyRich"></div>
+
+            <!-- Feedback Alert -->
+            <div id="auth-feedback" class="hidden mb-5 p-4 rounded-xl text-sm border" role="alert" aria-live="polite"></div>
+
+            <!-- Active Session Panel -->
+            <div id="active-session-panel" class="hidden space-y-4">
+              <div class="p-4 rounded-2xl bg-ivoryWarm border border-[#E2DDD2] space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold uppercase tracking-wider text-navyDeep">Authenticated Session</span>
+                  <span id="verified-badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full"></span>
+                </div>
+                <p id="session-user-name" class="text-base font-bold text-charcoal"></p>
+                <p id="session-user-email" class="text-xs text-slateMuted"></p>
+                <p id="session-user-role" class="text-xs text-slateMuted"></p>
+              </div>
+
+              <!-- Email Verification Prompt if unverified -->
+              <div id="unverified-notice" class="hidden p-4 rounded-2xl bg-[#FFF8E6] border border-goldAccent/60 space-y-3">
+                <p class="text-xs sm:text-sm text-[#5C410C] leading-relaxed">
+                  Your email address has not been verified yet. Please click the verification link sent to your email, then refresh your status.
+                </p>
+                <div class="flex flex-wrap gap-2">
+                  <button id="refresh-verification-btn" type="button" class="btn-navy-gradient px-3.5 py-2 rounded-xl text-white text-xs font-semibold shadow-2xs">
+                    I've Verified — Refresh Status
+                  </button>
+                  <button id="resend-verification-btn" type="button" class="px-3.5 py-2 rounded-xl bg-white border border-[#D4CEC0] text-charcoal text-xs font-semibold hover:bg-ivoryWarm transition-colors">
+                    Resend Verification Email
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex flex-col sm:flex-row gap-3 pt-1">
+                <a
+                  href="../student/index.html"
+                  class="btn-navy-gradient flex-1 text-center py-2.5 px-4 rounded-xl text-white text-sm font-semibold shadow-sm"
+                >
+                  Continue to Student Portal
+                </a>
+                <button
+                  id="logout-btn"
+                  type="button"
+                  class="py-2.5 px-4 rounded-xl border border-[#D4CEC0] hover:bg-ivoryWarm text-charcoal text-sm font-semibold transition-colors"
+                >
+                  Logout
+                </button>
+              </div>
             </div>
-            <div class="relative">
-              <input
-                id="loginPassword"
-                name="password"
-                type="password"
-                required
-                autocomplete="current-password"
-                placeholder="Enter your password"
-                class="w-full px-4 py-2.5 pr-12 rounded-xl border border-[#D4D1C7] bg-ivoryWarm/50 text-sm text-charcoal focus:bg-white focus:border-emeraldDeep focus:outline-none"
-              />
+
+            <!-- Login Form -->
+            <form id="login-form" class="space-y-5" novalidate>
+              <div>
+                <label for="loginEmail" class="block text-sm font-semibold text-charcoal mb-1.5">
+                  Email Address
+                </label>
+                <input
+                  id="loginEmail"
+                  name="email"
+                  type="email"
+                  required
+                  autocomplete="email"
+                  placeholder="name@example.com"
+                  class="w-full px-4 py-2.5 rounded-xl border border-[#D4CEC0] bg-ivoryWarm/60 text-sm text-charcoal focus:bg-white focus:border-navyDeep focus:outline-none transition-colors"
+                />
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <label for="loginPassword" class="block text-sm font-semibold text-charcoal">
+                    Password
+                  </label>
+                  <button
+                    id="forgot-password-btn"
+                    type="button"
+                    class="text-xs font-semibold text-navyDeep hover:text-navyRich hover:underline"
+                  >
+                    Forgot password?
+                  </button>
+                </div>
+                <div class="relative">
+                  <input
+                    id="loginPassword"
+                    name="password"
+                    type="password"
+                    required
+                    autocomplete="current-password"
+                    placeholder="Enter your password"
+                    class="w-full px-4 py-2.5 pr-14 rounded-xl border border-[#D4CEC0] bg-ivoryWarm/60 text-sm text-charcoal focus:bg-white focus:border-navyDeep focus:outline-none transition-colors"
+                  />
+                  <button
+                    id="toggle-login-password"
+                    type="button"
+                    class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-slateMuted hover:text-navyDeep px-1.5 py-1"
+                  >
+                    Show
+                  </button>
+                </div>
+              </div>
+
               <button
-                id="toggle-login-password"
-                type="button"
-                class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-[#5A605D] hover:text-emeraldDeep px-1.5 py-1"
+                id="login-submit-btn"
+                type="submit"
+                class="btn-navy-gradient w-full py-3 px-6 rounded-xl text-white font-semibold text-sm sm:text-base shadow-sm disabled:opacity-60"
               >
-                Show
+                Sign In
               </button>
+
+              <p class="text-center text-sm text-slateMuted pt-2">
+                New to the academy?
+                <a href="./register.html" class="font-semibold text-navyDeep hover:underline">Create an Account</a>
+              </p>
+            </form>
+
+            <!-- Password Reset Panel -->
+            <div id="reset-panel" class="hidden mt-6 pt-6 border-t border-[#ECE7DC] space-y-4">
+              <div class="flex items-center justify-between">
+                <h2 class="text-base font-bold text-charcoal">Reset Password</h2>
+                <button id="close-reset-btn" type="button" class="text-xs font-semibold text-slateMuted hover:text-charcoal">
+                  Cancel
+                </button>
+              </div>
+              <p class="text-xs text-slateMuted leading-relaxed">
+                Enter your registered email address and Firebase will send a password reset link.
+              </p>
+              <div class="space-y-3">
+                <input
+                  id="resetEmail"
+                  type="email"
+                  autocomplete="email"
+                  placeholder="Enter registered email address"
+                  class="w-full px-4 py-2.5 rounded-xl border border-[#D4CEC0] bg-ivoryWarm/60 text-sm text-charcoal focus:bg-white focus:border-navyDeep focus:outline-none"
+                />
+                <button
+                  id="send-reset-btn"
+                  type="button"
+                  class="btn-gold-gradient w-full py-2.5 px-4 rounded-xl text-charcoal font-bold text-sm shadow-goldGlow"
+                >
+                  Send Reset Email
+                </button>
+              </div>
             </div>
-          </div>
 
-          <button
-            id="login-submit-btn"
-            type="submit"
-            class="w-full py-3 px-6 rounded-xl bg-emeraldDeep hover:bg-forestGreen text-white font-semibold text-sm sm:text-base shadow-sm transition-colors disabled:opacity-60"
-          >
-            Sign In
-          </button>
-
-          <p class="text-center text-sm text-[#4A4F4D] pt-2">
-            New to the academy?
-            <a href="./register.html" class="font-semibold text-emeraldDeep hover:underline">Create an Account</a>
-          </p>
-        </form>
-
-        <!-- Password Reset Panel -->
-        <div id="reset-panel" class="hidden mt-6 pt-6 border-t border-[#E4E2DA] space-y-4">
-          <div class="flex items-center justify-between">
-            <h2 class="text-base font-bold text-charcoal">Reset Password</h2>
-            <button id="close-reset-btn" type="button" class="text-xs font-semibold text-[#5A605D] hover:text-charcoal">
-              Cancel
-            </button>
-          </div>
-          <p class="text-xs text-[#4A4F4D] leading-relaxed">
-            Enter your registered email address and Firebase will send a password reset link.
-          </p>
-          <div class="space-y-3">
-            <input
-              id="resetEmail"
-              type="email"
-              autocomplete="email"
-              placeholder="Enter registered email address"
-              class="w-full px-4 py-2.5 rounded-xl border border-[#D4D1C7] bg-ivoryWarm/50 text-sm text-charcoal focus:bg-white focus:border-emeraldDeep focus:outline-none"
-            />
-            <button
-              id="send-reset-btn"
-              type="button"
-              class="w-full py-2.5 px-4 rounded-xl bg-goldMuted hover:bg-[#c59635] text-charcoal font-semibold text-sm transition-colors"
-            >
-              Send Reset Email
-            </button>
           </div>
         </div>
 
@@ -237,8 +351,26 @@
     </div>
   </main>
 
-  <footer class="bg-white border-t border-[#E4E2DA] py-6 text-center text-xs text-[#5A605D]">
-    <p>&copy; <span id="year"></span> <span data-brand-name>Islamic Learning Academy</span> • Interface in English • Lessons in Malayalam</p>
+  <!-- Shared Public Footer -->
+  <footer class="bg-gradient-to-b from-navyDeep to-navyDark text-white border-t border-navyRich/40 py-7 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/80">
+      <div class="flex items-center gap-2.5">
+        <div class="w-7 h-7 rounded-full bg-white ring-1 ring-goldSoft/40 flex items-center justify-center overflow-hidden shrink-0">
+          <img
+            src="../Nuriqra.png"
+            alt="Nuriqra Academy Logo"
+            class="w-full h-full object-contain p-0.5"
+            onerror="this.onerror=null; this.src='../Mainwhitelogo.png';"
+          />
+        </div>
+        <p>&copy; <span id="year"></span> <span data-brand-name>Nuriqra Academy</span> • Interface in English • Lessons in Malayalam</p>
+      </div>
+      <div class="flex items-center gap-4 text-goldSoft/90 font-medium">
+        <a href="../pages/privacy.html" class="hover:text-goldSoft transition-colors">Privacy Policy</a>
+        <span>•</span>
+        <a href="../pages/terms.html" class="hover:text-goldSoft transition-colors">Terms &amp; Conditions</a>
+      </div>
+    </div>
   </footer>
 
   <script type="module">
@@ -255,8 +387,12 @@
     import { getUserProfile } from "../assets/js/services/user-service.js";
     import { claimSingleDeviceSession, enforceSingleDeviceSession } from "../assets/js/services/storage-service.js";
 
+    const configuredName = (SITE_SETTINGS && SITE_SETTINGS.academyName || '').trim();
+    const academyName = (!configuredName || configuredName === 'Islamic Learning Academy')
+      ? 'Nuriqra Academy'
+      : configuredName;
     document.querySelectorAll("[data-brand-name]").forEach((el) => {
-      el.textContent = SITE_SETTINGS.academyName;
+      el.textContent = academyName;
     });
     document.getElementById("year").textContent = new Date().getFullYear();
 
@@ -277,9 +413,9 @@
 
     function showMessage(message, type = "error") {
       const styles = {
-        error: "bg-[#FDF4F4] border-[#E5B8B8] text-[#7A2020]",
+        error: "bg-[#FDF6F6] border-[#E2B8B8] text-[#7A2020]",
         success: "bg-[#EDF7F2] border-[#A8D5BE] text-[#0F5132]",
-        info: "bg-[#FFF8E6] border-goldMuted/60 text-[#5C410C]"
+        info: "bg-[#FFF8E6] border-goldAccent/60 text-[#5C410C]"
       };
       feedbackEl.className = `mb-5 p-4 rounded-xl text-sm border ${styles[type] || styles.error}`;
       feedbackEl.textContent = message;
@@ -353,7 +489,6 @@
         return;
       }
 
-      // Ensure local session ID is synced if user returned to login page while still authenticated
       if (!localStorage.getItem("ila_device_session_id")) {
         await claimSingleDeviceSession(user.uid);
       }
