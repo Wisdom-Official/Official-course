@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -163,19 +164,25 @@
 
     </div>
 
-    <!-- Student Learning Progress & Exam Scores -->
+    <!-- Real-Time Student Learning Progress & Exam Scores -->
     <section class="bg-white rounded-2xl border-2 border-emeraldDeep/20 p-5 sm:p-6 shadow-soft space-y-4">
-      <div class="border-b border-[#ECE8DF] pb-3">
-        <span class="text-[11px] font-bold uppercase tracking-wider text-emeraldDeep">Academic Tracker</span>
-        <h2 class="text-lg font-bold text-charcoal mt-0.5">Learning Progress &amp; Final Exam Scores</h2>
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#ECE8DF] pb-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-emeraldDeep flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span>Live Academic Tracker</span>
+          </span>
+          <h2 class="text-lg font-bold text-charcoal mt-0.5">Learning Progress, Completed Courses &amp; Certificate Queue</h2>
+        </div>
+        <span class="text-xs font-medium text-slateMuted">Updates automatically as students finish lessons &amp; final exams</span>
       </div>
       <div id="student-progress-table" class="divide-y divide-[#ECE8DF] text-sm">
-        <p class="py-3 text-slateMuted">Loading progress...</p>
+        <p class="py-3 text-slateMuted">Loading live student progress...</p>
       </div>
     </section>
 
     <!-- Certificate Controller -->
-    <section class="bg-white rounded-2xl border border-[#E5E1D8] p-5 sm:p-6 shadow-soft space-y-6">
+    <section id="certificate-controller-section" class="bg-white rounded-2xl border border-[#E5E1D8] p-5 sm:p-6 shadow-soft space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#ECE8DF] pb-3">
         <div>
           <h2 class="text-lg font-bold text-charcoal">Certificate Controller</h2>
@@ -233,6 +240,8 @@
   </main>
 
   <script type="module">
+    import { collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+    import { db } from "../assets/js/firebase.js";
     import { observeAuthState, logoutAccount } from "../assets/js/services/auth-service.js";
     import {
       verifyAdminAccess,
@@ -282,8 +291,16 @@
     });
 
     let adminUser = null;
+    let cachedUsers = [];
     let cachedStudents = [];
     let cachedCourses = [];
+    let cachedLessons = [];
+    let cachedEnrollments = [];
+    let cachedProgress = [];
+    let cachedExamResults = [];
+    let cachedCertificates = [];
+    let liveListenersStarted = false;
+
     const alertEl = document.getElementById("manage-alert");
 
     function notify(msg, ok = true) {
@@ -295,86 +312,109 @@
       alertEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
-    async function loadAll() {
-      const [users, courses, lessons, enrollments, progAndExams, certificates, logs, settings] = await Promise.all([
-        fetchAllUsers(),
-        fetchAllAdminCourses(),
-        fetchAllAdminLessons(),
-        fetchAllEnrollmentsAdmin(),
-        fetchAllAdminProgressAndExams().catch(() => ({ progress: [], examResults: [] })),
-        fetchAllCertificatesAdmin().catch(() => []),
-        fetchAuditLogsAdmin(50).catch(() => []),
-        getPlatformPublicSettings()
-      ]);
-
-      if (settings) {
-        document.getElementById("set-upi-id").value = settings.upiId || "";
-        document.getElementById("set-upi-name").value = settings.upiName || "";
-      }
-
-      cachedStudents = users.filter((u) => u.role !== "admin");
-      cachedCourses = courses;
-      const userMap = new Map(users.map((u) => [u.id, u]));
-      const courseMap = new Map(courses.map((c) => [c.courseId, c]));
-
-      document.getElementById("cert-student").innerHTML =
-        `<option value="">-- Select Student --</option>` +
-        cachedStudents.map((s) => `<option value="${s.id}">${s.fullName} (${s.email})</option>`).join("");
-
-      document.getElementById("cert-course").innerHTML =
-        `<option value="">-- Select Course --</option>` +
-        courses.map((c) => `<option value="${c.courseId}">${c.title}</option>`).join("");
+    function renderLiveProgressAndCertificates() {
+      const userMap = new Map(cachedUsers.map((u) => [u.id, u]));
+      const courseMap = new Map(cachedCourses.map((c) => [c.courseId, c]));
+      const certMap = new Map(cachedCertificates.map((c) => [`${c.studentUid}_${c.courseId}`, c]));
+      const examMap = new Map(cachedExamResults.map((ex) => [`${ex.studentUid}_${ex.courseId}`, ex]));
 
       const progTableEl = document.getElementById("student-progress-table");
-      if (enrollments.length === 0) {
+      if (cachedEnrollments.length === 0) {
         progTableEl.innerHTML = `<p class="py-3 text-slateMuted">No active enrollments yet.</p>`;
       } else {
-        const examMap = new Map(progAndExams.examResults.map((ex) => [`${ex.studentUid}_${ex.courseId}`, ex]));
-
-        progTableEl.innerHTML = enrollments.map((enr) => {
+        progTableEl.innerHTML = cachedEnrollments.map((enr) => {
           const st = userMap.get(enr.studentUid);
           const cr = courseMap.get(enr.courseId);
-          const totalCourseLessons = lessons.filter((l) => l.courseId === enr.courseId && l.published !== false).length;
-          const completedLessons = progAndExams.progress.filter(
+          const totalCourseLessons = cachedLessons.filter((l) => l.courseId === enr.courseId && l.published !== false).length;
+          const completedLessons = cachedProgress.filter(
             (p) => p.studentUid === enr.studentUid && p.courseId === enr.courseId && p.completed === true
           ).length;
-          const pct = totalCourseLessons > 0 ? Math.round((completedLessons / totalCourseLessons) * 100) : 0;
+
+          const effectiveTotal = totalCourseLessons || Number(enr.totalLessonsCount) || 0;
+          const effectiveCompleted = Math.max(completedLessons, Number(enr.completedLessonsCount) || 0);
+          const pct = effectiveTotal > 0 ? Math.min(100, Math.round((effectiveCompleted / effectiveTotal) * 100)) : 0;
+
           const exam = examMap.get(`${enr.studentUid}_${enr.courseId}`);
+          const existingCert = certMap.get(`${enr.studentUid}_${enr.courseId}`);
+          const isCourseCompleted = (exam && exam.percentage >= 80) || enr.status === "completed" || enr.courseCompleted === true;
 
           return `
-            <div class="py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div class="py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3 ${isCourseCompleted && !existingCert ? "bg-[#EDF7F2]/60 -mx-3 px-3 rounded-xl" : ""}">
               <div class="space-y-1">
-                <p class="font-bold text-charcoal">
-                  ${st?.fullName || enr.studentUid}
-                  ${st?.arabicName ? `<span class="text-emeraldDeep font-normal"> (${st.arabicName})</span>` : ""}
-                </p>
+                <div class="flex flex-wrap items-center gap-2">
+                  <p class="font-bold text-charcoal">
+                    ${st?.fullName || enr.studentUid}
+                    ${st?.arabicName ? `<span class="text-emeraldDeep font-normal"> (${st.arabicName})</span>` : ""}
+                  </p>
+                  ${st?.accountStatus === "suspended" ? `
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-100 text-red-800 uppercase">Suspended</span>
+                  ` : ""}
+                  ${isCourseCompleted ? `
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emeraldDeep text-white">
+                      Course Completed ✓
+                    </span>
+                  ` : ""}
+                </div>
                 <p class="text-xs text-slateMuted">
-                  Course: <strong class="text-charcoal">${cr?.title || enr.courseId}</strong> • Lessons: <strong class="text-charcoal">${completedLessons}/${totalCourseLessons} (${pct}%)</strong>
+                  Course: <strong class="text-charcoal">${cr?.title || enr.courseId}</strong> • Lessons Completed: <strong class="text-charcoal">${effectiveCompleted}/${effectiveTotal} (${pct}%)</strong>
                 </p>
               </div>
-              <div class="flex flex-wrap items-center gap-3">
-                <div class="w-28 sm:w-32 h-2.5 rounded-full bg-ivoryWarm border border-[#D8D3C8] overflow-hidden">
-                  <div class="h-full bg-emeraldDeep" style="width: ${pct}%"></div>
+
+              <div class="flex flex-wrap items-center gap-2.5">
+                <div class="w-24 sm:w-28 h-2.5 rounded-full bg-ivoryWarm border border-[#D8D3C8] overflow-hidden">
+                  <div class="h-full bg-emeraldDeep transition-all duration-300" style="width: ${pct}%"></div>
                 </div>
+
                 ${exam ? `
                   <span class="px-2.5 py-1 rounded-full text-xs font-bold ${exam.percentage >= 80 ? "bg-[#D1E7DD] text-[#0F5132]" : "bg-[#FFF3CD] text-[#664D03]"}">
-                    Exam: ${exam.percentage}% (${exam.percentage >= 80 ? "Qualified ✓" : "Below 80%"})
+                    Exam: ${exam.percentage}% (${exam.percentage >= 80 ? "Passed" : "Below 80%"})
                   </span>
                 ` : `
                   <span class="px-2.5 py-1 rounded-full text-xs bg-ivoryWarm border border-[#E5E1D8] text-slateMuted">
-                    Not Taken
+                    Exam Pending
                   </span>
                 `}
+
+                ${existingCert ? `
+                  <span class="px-3 py-1 rounded-xl text-xs font-bold bg-[#D1E7DD] text-[#0F5132] border border-[#A8D5BE]">
+                    Certificate Issued (${existingCert.verificationCode})
+                  </span>
+                ` : isCourseCompleted ? `
+                  <button
+                    type="button"
+                    data-issue-student="${enr.studentUid}"
+                    data-issue-course="${enr.courseId}"
+                    class="quick-issue-cert-btn px-3.5 py-1.5 rounded-xl bg-goldMuted hover:bg-[#c59635] text-charcoal text-xs font-bold shadow-xs transition-colors"
+                  >
+                    Issue Certificate &rarr;
+                  </button>
+                ` : ""}
               </div>
             </div>
           `;
         }).join("");
+
+        progTableEl.querySelectorAll(".quick-issue-cert-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const sUid = btn.getAttribute("data-issue-student");
+            const cId = btn.getAttribute("data-issue-course");
+            const studentSelect = document.getElementById("cert-student");
+            const courseSelect = document.getElementById("cert-course");
+            const driveInput = document.getElementById("cert-drive-link");
+
+            if (studentSelect) studentSelect.value = sUid;
+            if (courseSelect) courseSelect.value = cId;
+            document.getElementById("certificate-controller-section")?.scrollIntoView({ behavior: "smooth", block: "center" });
+            driveInput?.focus();
+            notify("Student & completed course selected in Certificate Controller. Paste Google Drive link (optional) and click Issue.");
+          });
+        });
       }
 
       const certsEl = document.getElementById("issued-certificates-list");
-      certsEl.innerHTML = certificates.length === 0
+      certsEl.innerHTML = cachedCertificates.length === 0
         ? `<p class="py-3 text-slateMuted">No certificates issued yet.</p>`
-        : certificates.map((cert) => {
+        : cachedCertificates.map((cert) => {
           const st = userMap.get(cert.studentUid);
           const cr = courseMap.get(cert.courseId);
           const sName = cert.studentName || st?.fullName || cert.studentUid;
@@ -425,40 +465,133 @@
           }
         });
       });
+    }
 
+    function renderStudentDirectory() {
       const studentsEl = document.getElementById("students-list");
       studentsEl.innerHTML = cachedStudents.length === 0
         ? `<p class="py-3 text-slateMuted">No registered students yet.</p>`
-        : cachedStudents.map((s) => `
-          <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <p class="font-bold text-charcoal">
-                ${s.fullName || "Unnamed"}
-                ${s.arabicName ? `<span class="text-emeraldDeep font-normal"> • ${s.arabicName}</span>` : ""}
-              </p>
-              <p class="text-xs text-slateMuted">
-                Father: <strong class="text-charcoal">${s.fatherName || "N/A"}</strong> • ${s.email} • ${s.mobile || "N/A"} • Status: <strong class="text-charcoal">${s.accountStatus || "active"}</strong>
-              </p>
+        : cachedStudents.map((s) => {
+          const isSuspended = s.accountStatus === "suspended";
+          return `
+            <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2">
+                  <p class="font-bold text-charcoal">
+                    ${s.fullName || "Unnamed"}
+                    ${s.arabicName ? `<span class="text-emeraldDeep font-normal"> • ${s.arabicName}</span>` : ""}
+                  </p>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${isSuspended ? "bg-red-100 text-red-800" : "bg-[#D1E7DD] text-[#0F5132]"}">
+                    ${s.accountStatus || "active"}
+                  </span>
+                </div>
+                <p class="text-xs text-slateMuted">
+                  Father: <strong class="text-charcoal">${s.fatherName || "N/A"}</strong> • ${s.email} • ${s.mobile || "N/A"}
+                </p>
+              </div>
+              <div class="flex gap-2 shrink-0">
+                <button type="button" data-user-uid="${s.id}" data-cur="${s.accountStatus || "active"}" data-next="active" class="user-state-btn px-3 py-1.5 rounded-xl bg-[#D1E7DD] hover:bg-[#badbcc] text-[#0F5132] text-xs font-semibold transition-colors">Activate</button>
+                <button type="button" data-user-uid="${s.id}" data-cur="${s.accountStatus || "active"}" data-next="suspended" class="user-state-btn px-3 py-1.5 rounded-xl bg-[#F8D7DA] hover:bg-[#f1aeb5] text-[#842029] text-xs font-semibold transition-colors">Suspend</button>
+              </div>
             </div>
-            <div class="flex gap-2 shrink-0">
-              <button type="button" data-user-uid="${s.id}" data-cur="${s.accountStatus || "active"}" data-next="active" class="user-state-btn px-3 py-1.5 rounded-xl bg-[#D1E7DD] hover:bg-[#badbcc] text-[#0F5132] text-xs font-semibold transition-colors">Activate</button>
-              <button type="button" data-user-uid="${s.id}" data-cur="${s.accountStatus || "active"}" data-next="suspended" class="user-state-btn px-3 py-1.5 rounded-xl bg-[#F8D7DA] hover:bg-[#f1aeb5] text-[#842029] text-xs font-semibold transition-colors">Suspend</button>
-            </div>
-          </div>
-        `).join("");
+          `;
+        }).join("");
 
       studentsEl.querySelectorAll(".user-state-btn").forEach((btn) => {
         btn.addEventListener("click", async () => {
-          await updateStudentAccountStatus(
-            adminUser.uid,
-            btn.getAttribute("data-user-uid"),
-            btn.getAttribute("data-next"),
-            btn.getAttribute("data-cur")
-          );
-          notify("Student account status updated.");
-          await loadAll();
+          const targetUid = btn.getAttribute("data-user-uid");
+          const nextState = btn.getAttribute("data-next");
+          const curState = btn.getAttribute("data-cur");
+          btn.disabled = true;
+          try {
+            await updateStudentAccountStatus(adminUser.uid, targetUid, nextState, curState);
+            notify(nextState === "suspended"
+              ? "Student account suspended immediately. Their active classroom access is now locked."
+              : "Student account reactivated.");
+          } catch (err) {
+            notify("Failed to update status: " + err.message, false);
+          } finally {
+            btn.disabled = false;
+          }
         });
       });
+    }
+
+    function startRealtimeTrackers() {
+      if (liveListenersStarted) return;
+      liveListenersStarted = true;
+
+      // Live listener for lesson completions
+      onSnapshot(collection(db, "progress"), (snap) => {
+        const list = [];
+        snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
+        cachedProgress = list;
+        renderLiveProgressAndCertificates();
+      });
+
+      // Live listener for final exam submissions
+      onSnapshot(collection(db, "examResults"), (snap) => {
+        const list = [];
+        snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
+        cachedExamResults = list;
+        renderLiveProgressAndCertificates();
+      });
+
+      // Live listener for enrollments (completion status & summary counts)
+      onSnapshot(collection(db, "enrollments"), (snap) => {
+        const list = [];
+        snap.forEach((d) => list.push({ enrollmentId: d.id, ...d.data() }));
+        cachedEnrollments = list;
+        renderLiveProgressAndCertificates();
+      });
+
+      // Live listener for user account status changes
+      onSnapshot(collection(db, "users"), (snap) => {
+        const list = [];
+        snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
+        cachedUsers = list;
+        cachedStudents = list.filter((u) => u.role !== "admin");
+        renderStudentDirectory();
+        renderLiveProgressAndCertificates();
+      });
+    }
+
+    async function loadAll() {
+      const [users, courses, lessons, enrollments, progAndExams, certificates, logs, settings] = await Promise.all([
+        fetchAllUsers(),
+        fetchAllAdminCourses(),
+        fetchAllAdminLessons(),
+        fetchAllEnrollmentsAdmin(),
+        fetchAllAdminProgressAndExams().catch(() => ({ progress: [], examResults: [] })),
+        fetchAllCertificatesAdmin().catch(() => []),
+        fetchAuditLogsAdmin(50).catch(() => []),
+        getPlatformPublicSettings()
+      ]);
+
+      if (settings) {
+        document.getElementById("set-upi-id").value = settings.upiId || "";
+        document.getElementById("set-upi-name").value = settings.upiName || "";
+      }
+
+      cachedUsers = users;
+      cachedStudents = users.filter((u) => u.role !== "admin");
+      cachedCourses = courses;
+      cachedLessons = lessons;
+      cachedEnrollments = enrollments;
+      cachedProgress = progAndExams.progress;
+      cachedExamResults = progAndExams.examResults;
+      cachedCertificates = certificates;
+
+      document.getElementById("cert-student").innerHTML =
+        `<option value="">-- Select Student --</option>` +
+        cachedStudents.map((s) => `<option value="${s.id}">${s.fullName} (${s.email})</option>`).join("");
+
+      document.getElementById("cert-course").innerHTML =
+        `<option value="">-- Select Course --</option>` +
+        courses.map((c) => `<option value="${c.courseId}">${c.title}</option>`).join("");
+
+      renderLiveProgressAndCertificates();
+      renderStudentDirectory();
 
       const logsEl = document.getElementById("audit-logs-list");
       logsEl.innerHTML = logs.length === 0
@@ -469,6 +602,8 @@
             <span>Actor: ${l.actorUid}</span>
           </div>
         `).join("");
+
+      startRealtimeTrackers();
     }
 
     document.getElementById("settings-form").addEventListener("submit", async (e) => {
